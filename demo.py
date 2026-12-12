@@ -1,4 +1,4 @@
-"""Show a scripted dial click in MuJoCo's local viewer."""
+"""Show the Shadow Hand clicking the dial in MuJoCo's local viewer."""
 
 import argparse
 import sys
@@ -14,17 +14,21 @@ from simulation import NOTCH_COUNT, ClickTrial
 
 def run_demo(trial, once):
     replay = Event()
+    toggle_contact = Event()
 
     def on_key(key):
         if key == ord("R"):
             replay.set()
+        if key == ord("C"):
+            toggle_contact.set()
 
-    # The viewer can perturb its own copy of the state. Only the script commands the trial.
+    # Render from a separate state so mouse perturbations cannot move the trial dial.
     display = mujoco.MjData(trial.model)
 
     def update_display():
         display.qpos[:] = trial.data.qpos
         display.qvel[:] = trial.data.qvel
+        display.ctrl[:] = trial.data.ctrl
         mujoco.mj_forward(trial.model, display)
 
     update_display()
@@ -32,19 +36,23 @@ def run_demo(trial, once):
         trial.model, display, key_callback=on_key, show_left_ui=False, show_right_ui=False
     ) as window:
         with window.lock():
-            window.cam.lookat[:] = (0.064, 0.0, 0.023)
-            window.cam.distance = 0.50
-            window.cam.azimuth = 90
-            window.cam.elevation = -67
+            window.cam.lookat[:] = (0.178, 0.006, 0.034)
+            window.cam.distance = 0.68
+            window.cam.azimuth = 81
+            window.cam.elevation = -57
         steps_per_frame = round(1 / (60 * trial.dt))
         start_at = monotonic() + 0.60
         finish_at = None
         while window.is_running():
             now = monotonic()
-            if replay.is_set():
+            if replay.is_set() or toggle_contact.is_set():
                 replay.clear()
                 result = trial.measurements
-                trial.reset(result.start_notch, result.contact_enabled)
+                enabled = result.contact_enabled
+                if toggle_contact.is_set():
+                    toggle_contact.clear()
+                    enabled = not enabled
+                trial.reset(result.start_notch, enabled)
                 start_at = now + 0.20
                 finish_at = None
             if now >= start_at and not trial.done:
@@ -72,7 +80,7 @@ def main():
 
     trial = ClickTrial(args.start, not args.no_contact)
     if not args.once:
-        print("Press R in the viewer to replay. Close the window to quit.", flush=True)
+        print("Press R to replay or C to toggle fingertip contact and replay. Close the window to quit.", flush=True)
     with trial.detents():
         run_demo(trial, args.once)
 

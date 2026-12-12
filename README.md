@@ -1,10 +1,18 @@
-# MuJoCo click dial
+# Shadow Hand manipulation in MuJoCo
 
-A fixed wrist and two articulated fingers sit beside a 12-notch dial. The index finger pushes a peg, then retracts. The dial completes the 30° click under its own detent and damping forces. The middle finger holds a parked pose.
+The current task trains the Shadow Hand to pour from a bottle into a cup across multiple starting positions. See the [pouring demo, training, and evaluation](pouring/README.md).
 
-## Run locally
+## Click-dial milestone
 
-Use Python 3.12. The project was verified with MuJoCo 3.1.6.
+MuJoCo Menagerie’s right Shadow Hand E3M5 turns a 12-notch dial with its index fingertip. The wrist is fixed. After the finger pushes the peg past the midpoint and lifts away, the dial settles into the next notch under passive hinge forces.
+
+## Open the demo
+
+From the project directory on macOS, run `.venv/bin/mjpython demo.py`. On Linux or Windows, run `python demo.py` with the virtual environment active. The teal fingertip is the index finger. Press **R** to replay or **C** to toggle fingertip collisions and replay from the same notch. The terminal prints the final angle, peak angle, last loaded contact, and contacting finger.
+
+Use `--start 11` to see the dial cross 360°, `--no-contact` to open with fingertip collisions disabled, or `--once` to close the viewer after one trial.
+
+To set up a fresh checkout on macOS or Linux, use Python 3.12.
 
 ```sh
 python3.12 -m venv .venv
@@ -13,27 +21,26 @@ python -m pip install -r requirements.txt
 python check.py --all-notches
 ```
 
-Open the local MuJoCo viewer with `mjpython demo.py` on macOS, or `python demo.py` on Linux or Windows. Press **R** in the viewer to replay and close the window to quit. Optional arguments include `--start 11` to watch the dial cross 360°, `--no-contact` to run the control, and `--once` to close the viewer after one trial.
+## Model and controller
 
-## Physics and controller
+[scene.xml](scene.xml) mounts the Shadow Hand beside the dial. The vendored model retains all 22 finger joints, 18 finger actuators, native distal meshes, and the four coupled finger tendons. The adaptation fixes both wrist joints, filters collisions on the fixed mount, adds a collision mask for fingertip–peg contact, increases the three index position gains, and colors the index tip teal. The contact toggle keeps the finger controls, hand self-collision, and detents active. See the [upstream source and license](vendor/shadow_hand/README.md).
 
-- [scene.xml](scene.xml) models a fixed wrist, two hinge joints per finger, and an unactuated dial hinge. Only fingertip and peg geoms participate in collisions.
-- [simulation.py](simulation.py) gives the dial 12 stable angles. The passive hinge torque is `-0.019 sin(12θ)` N·m, with viscous damping on the hinge. The detent calculation runs in MuJoCo's [passive force callback](https://mujoco.readthedocs.io/en/3.1.6/APIreference/APIglobals.html#mjcb-passive).
-- The scripted finger setpoints come from planar inverse kinematics. The index approaches through the gap, sweeps the peg past the midpoint between notches, then retracts. The same time-based motion runs at every starting notch and in the disabled-contact trial.
+[shadow_controller.py](shadow_controller.py) uses a time-based approach, sweep, and lift. Inverse kinematics turns the index path into targets for abduction, proximal flexion, and the combined distal tendon. The other fingers hold a parked pose. [simulation.py](simulation.py) applies the same state-dependent detent torque from the first milestone, `−0.019 sin(12θ)` N·m, through MuJoCo’s passive force callback. The dial hinge supplies viscous damping.
 
 ## Verification
 
-`python check.py` tests five starting notches plus a control at notch 0. `--all-notches` tests every starting notch plus the control. The check exits with status 1 on failure. It requires a final 0.30 seconds within 0.1° of the target and below 0.2°/s in absolute speed. Overshoot means the peak exceeds the target by more than 0.1°. A finger counts as touching when the normal force on a dial peg exceeds 1 mN. With fingertip collisions disabled, the drift limit is 0.000001° over the entire run.
+`python check.py` runs five starting notches in both contact modes. `python check.py --all-notches` runs all 12 in both modes and exits with status 1 on a failure. The check verifies that only the finger joints are actuated, only the intended peg is pushed, and the index fingertip releases within the target detent’s basin. A loaded contact has more than 1 mN of normal force.
 
-All 13 trials passed. Angles are unwrapped around the hinge, so 360° represents notch 0 after a full revolution.
+Settling requires the dial to stay within 0.1° of its expected angle and below 0.2°/s for the final 0.30 seconds. Overshoot means the peak exceeds the expected angle by more than 0.1°. The limit for drift with fingertip contact disabled is 0.000001° over the entire trial.
 
-| Contact | Start | Settled | Peak | Last loaded contact | Overshot | Finger |
-| --- | ---: | ---: | ---: | ---: | :---: | --- |
-| Enabled | 0° | 30.000° | 30.000° | 25.295° | No | Index |
-| Enabled | 60° | 90.000° | 90.000° | 85.295° | No | Index |
-| Enabled | 150° | 180.000° | 180.000° | 175.295° | No | Index |
-| Enabled | 240° | 270.000° | 270.000° | 265.295° | No | Index |
-| Enabled | 330° | 360.000° | 360.000° | 355.295° | No | Index |
-| Disabled | 0° | 0.000° | 0.000° | — | No | None |
+All 24 trials passed with MuJoCo 3.1.6. The dial peaked at its reported settled angle in all trials to 0.001°. Angles are unwrapped, so 360° is notch 0 after a full turn.
 
-Across all enabled trials, the dial traveled about 4.705° after the last loaded contact. The disabled-contact trial had zero measured drift.
+| Start | Settled with contact | Last loaded contact | Settled with contact disabled |
+| ---: | ---: | ---: | ---: |
+| 0° | 30.000° | 16.859° | 0.000° |
+| 60° | 90.000° | 76.859° | 60.000° |
+| 150° | 180.000° | 166.859° | 150.000° |
+| 240° | 270.000° | 256.859° | 240.000° |
+| 330° | 360.000° | 346.859° | 330.000° |
+
+Every enabled trial registered only the index finger, with about 13.141° of passive travel after its last loaded contact. Every disabled trial had zero measured drift and no fingertip contact. No trial overshot.

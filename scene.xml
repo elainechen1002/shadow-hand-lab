@@ -1,6 +1,6 @@
-<mujoco model="Two-finger click dial">
-  <compiler angle="radian"/>
-  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+<mujoco model="Shadow Hand click dial">
+  <compiler angle="radian" meshdir="vendor/shadow_hand/assets" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" impratio="10"/>
 
   <visual>
     <headlight ambient="0.25 0.25 0.25" diffuse="0.65 0.65 0.65" specular="0.15 0.15 0.15"/>
@@ -10,22 +10,17 @@
 
   <default>
     <geom contype="0" conaffinity="0"/>
-    <default class="finger">
-      <joint axis="0 0 1" damping="0.06" armature="0.001"/>
-      <position kp="18" forcerange="-1.5 1.5"/>
-    </default>
-    <default class="tip">
-      <geom type="sphere" size="0.009" contype="1" condim="1" solref="0.008 1"/>
-    </default>
     <default class="peg">
-      <geom type="cylinder" size="0.008 0.009" conaffinity="1" condim="1" rgba="0.73 0.82 0.87 1"/>
+      <geom type="cylinder" size="0.008 0.009" conaffinity="2" condim="1" rgba="0.73 0.82 0.87 1"/>
     </default>
   </default>
 
   <worldbody>
     <light directional="true" pos="0 -0.2 0.5" dir="0 0.4 -1"/>
     <geom name="floor" type="plane" pos="0 0 -0.002" size="1 1 0.01" rgba="0.09 0.12 0.16 1"/>
-    <geom name="base" type="box" pos="0.063 0 0.005" size="0.192 0.128 0.007" rgba="0.16 0.20 0.25 1"/>
+    <geom name="base" type="box" pos="0.191 0 0.005" size="0.322 0.128 0.007" rgba="0.24 0.29 0.34 1"/>
+    <geom name="forearm_mount" type="box" pos="0.480 0.025 0.019" size="0.021 0.070 0.012"
+      rgba="0.32 0.38 0.42 1"/>
     <geom name="dial_mount" type="cylinder" pos="0 0 0.016" size="0.107 0.010" rgba="0.26 0.33 0.38 1"/>
     <geom name="zero_mark" type="box" pos="0.111 0 0.026" size="0.007 0.003 0.001" rgba="1 0.63 0.23 1"/>
 
@@ -38,37 +33,7 @@
         <geom name="peg" class="peg" pos="0.078 0 0.017" mass="0.001"/>
       </replicate>
     </body>
-
-    <body name="wrist" pos="0.216 0 0.051" euler="0 0 3.14159265359">
-      <geom name="wrist_mount" type="box" pos="-0.004 0 -0.025" size="0.026 0.051 0.014" rgba="0.26 0.33 0.38 1"/>
-      <geom name="palm" type="box" pos="0 0 -0.003" size="0.033 0.058 0.011" rgba="0.69 0.75 0.79 1"/>
-
-      <body name="index" pos="0.026 0.035 0" childclass="finger">
-        <joint name="index_base" range="-1.5 2.4"/>
-        <geom type="capsule" fromto="0 0 0 0.080 0 0" size="0.008" rgba="0.32 0.81 0.79 1"/>
-        <body name="index_distal" pos="0.080 0 0">
-          <joint name="index_knuckle" range="-2.8 0.15"/>
-          <geom type="capsule" fromto="0 0 0 0.072 0 0" size="0.0065" rgba="0.32 0.81 0.79 1"/>
-          <geom name="index_tip" class="tip" pos="0.072 0 0" rgba="0.13 0.53 0.54 1"/>
-        </body>
-      </body>
-
-      <body name="middle" pos="0.026 -0.045 0" childclass="finger">
-        <joint name="middle_base" range="-2.4 1.5"/>
-        <geom type="capsule" fromto="0 0 0 0.080 0 0" size="0.008" rgba="0.51 0.65 0.90 1"/>
-        <body name="middle_distal" pos="0.080 0 0">
-          <joint name="middle_knuckle" range="-0.15 2.8"/>
-          <geom type="capsule" fromto="0 0 0 0.072 0 0" size="0.0065" rgba="0.51 0.65 0.90 1"/>
-          <geom name="middle_tip" class="tip" pos="0.072 0 0" rgba="0.33 0.48 0.76 1"/>
-        </body>
-      </body>
-    </body>
   </worldbody>
 
-  <actuator>
-    <position name="index_base_position" joint="index_base" class="finger"/>
-    <position name="index_knuckle_position" joint="index_knuckle" class="finger"/>
-    <position name="middle_base_position" joint="middle_base" class="finger"/>
-    <position name="middle_knuckle_position" joint="middle_knuckle" class="finger"/>
-  </actuator>
+  <include file="vendor/shadow_hand/right_hand.xml"/>
 </mujoco>

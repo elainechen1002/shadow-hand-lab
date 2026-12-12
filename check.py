@@ -5,10 +5,10 @@ from math import degrees
 
 import mujoco
 
+from shadow_controller import FINGER_JOINTS
 from simulation import (
     ANGLE_TOLERANCE,
     CLICK,
-    FINGERS,
     NOTCH_COUNT,
     SETTLE_SPEED,
     ClickTrial,
@@ -31,13 +31,25 @@ def print_results(results):
 
 
 def check_actuators(model):
-    joints = {model.joint(name).id for pair in FINGERS.values() for name in pair}
-    if (
-        model.nu != len(joints)
-        or set(model.actuator_trnid[:, 0]) != joints
-        or set(model.actuator_trntype) != {int(mujoco.mjtTrn.mjTRN_JOINT)}
-    ):
-        return ["Expected one actuator on each finger joint."]
+    fingers = {model.joint(name).id for joints in FINGER_JOINTS.values() for name in joints}
+    fixed_bodies = ("rh_forearm", "rh_wrist", "rh_palm")
+    if any(model.body(name).jntnum[0] for name in fixed_bodies):
+        return ["Expected the Shadow Hand forearm and wrist to be fixed."]
+
+    driven = []
+    for transmission, target in zip(model.actuator_trntype, model.actuator_trnid[:, 0]):
+        if transmission == mujoco.mjtTrn.mjTRN_JOINT:
+            driven.append(target)
+        elif transmission == mujoco.mjtTrn.mjTRN_TENDON:
+            start = model.tendon_adr[target]
+            end = start + model.tendon_num[target]
+            if set(model.wrap_type[start:end]) != {int(mujoco.mjtWrap.mjWRAP_JOINT)}:
+                return ["Expected tendons that wrap only finger joints."]
+            driven.extend(model.wrap_objid[start:end])
+        else:
+            return ["Expected only finger joint and tendon transmissions."]
+    if model.nu != 18 or len(driven) != len(fingers) or set(driven) != fingers:
+        return ["Expected the 18 Shadow Hand actuators to drive only the 22 finger joints."]
     return []
 
 
@@ -45,6 +57,10 @@ def check_trial(result):
     failures = []
     if result.external_force_seen:
         failures.append("direct external force was applied")
+    if result.physics_warning:
+        failures.append("MuJoCo emitted a physics warning or reset the simulation")
+    if result.unexpected_contact:
+        failures.append("a non-fingertip or non-peg collision loaded the dial")
     if result.max_settle_error > ANGLE_TOLERANCE or result.max_settle_speed > SETTLE_SPEED:
         failures.append("dial did not stay settled at the expected notch")
     if result.overshot:
@@ -54,6 +70,8 @@ def check_trial(result):
             failures.append("dial moved backwards during the click")
         if result.fingers != {"index"}:
             failures.append("expected loaded contact from the index finger only")
+        if result.loaded_pegs != {(-result.start_notch) % NOTCH_COUNT}:
+            failures.append("the index finger must push only the peg initially facing the hand")
         last_touch = result.last_contact_angle
         if last_touch is None or not (
             result.start_angle + degrees(CLICK) / 2 < last_touch < result.target_angle - ANGLE_TOLERANCE
@@ -71,11 +89,11 @@ def check_trial(result):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--all-notches", action="store_true", help="test contact at all 12 starting notches")
+    parser.add_argument("--all-notches", action="store_true", help="test both contact modes at all 12 starting notches")
     args = parser.parse_args()
 
     starts = range(NOTCH_COUNT) if args.all_notches else (0, 2, 5, 8, 11)
-    cases = [(notch, True) for notch in starts] + [(0, False)]
+    cases = [(notch, enabled) for enabled in (True, False) for notch in starts]
     trial = ClickTrial()
     failures = check_actuators(trial.model)
     results = []

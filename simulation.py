@@ -1,12 +1,14 @@
-"""Two-finger hand, scripted click, and measurement of each physics step."""
+"""Passive dial and measurement of each physics step."""
 
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-from math import acos, atan2, cos, degrees, hypot, pi, sin
+from math import degrees, pi, sin
 from pathlib import Path
 
 import mujoco
 import numpy as np
+
+from shadow_controller import FINGER_JOINTS, RETRACT_END, ShadowHandController
 
 
 NOTCH_COUNT = 12
@@ -16,22 +18,8 @@ ANGLE_TOLERANCE = 0.1  # degrees
 SETTLE_SPEED = 0.2  # degrees per second
 CONTACT_THRESHOLD = 0.001  # newtons
 SETTLE_WINDOW = 0.30  # seconds
-
-PEG_RADIUS = 0.078  # distance from dial center
-PARK_RADIUS = 0.130
-START_AZIMUTH = -CLICK / 2  # approach in the gap between pegs
-END_AZIMUTH = 0.125
-MIDDLE_PARK = (0.113, 0.086)
-APPROACH_TIME = 0.45
-PUSH_TIME = 0.95
-RELEASE_TIME = 0.35
-RELEASE_END = APPROACH_TIME + PUSH_TIME + RELEASE_TIME
-TRIAL_TIME = RELEASE_END + 1.45
-
-FINGERS = {
-    "index": ("index_base", "index_knuckle"),
-    "middle": ("middle_base", "middle_knuckle"),
-}
+DIAL_CONTACT_BIT = 2  # fingertips' bit 1 still allows hand self-contact
+TRIAL_TIME = RETRACT_END + 1.55
 
 
 @dataclass
@@ -45,10 +33,13 @@ class Measurements:
     max_settle_error: float = 0.0
     max_settle_speed: float = 0.0
     fingers: set[str] = field(default_factory=set)
+    loaded_pegs: set[int] = field(default_factory=set)
     last_contact_angle: float | None = None
     contacted_after_release: bool = False
     contact_pair_seen: bool = False
+    unexpected_contact: bool = False
     external_force_seen: bool = False
+    physics_warning: bool = False
 
     def __post_init__(self):
         self.angle = self.minimum = self.peak = self.start_angle
@@ -66,41 +57,20 @@ class Measurements:
         return self.peak > self.target_angle + ANGLE_TOLERANCE
 
 
-def smoothstep(fraction):
-    x = min(max(fraction, 0.0), 1.0)
-    return x * x * (3 - 2 * x)
-
-
-def index_path(time):
-    """Approach behind a peg, sweep counterclockwise, and retract radially."""
-    if time < APPROACH_TIME:
-        blend = smoothstep(time / APPROACH_TIME)
-        radius = PARK_RADIUS + blend * (PEG_RADIUS - PARK_RADIUS)
-        azimuth = START_AZIMUTH
-    elif time < APPROACH_TIME + PUSH_TIME:
-        blend = smoothstep((time - APPROACH_TIME) / PUSH_TIME)
-        radius = PEG_RADIUS
-        azimuth = START_AZIMUTH + blend * (END_AZIMUTH - START_AZIMUTH)
-    else:
-        blend = smoothstep((time - APPROACH_TIME - PUSH_TIME) / RELEASE_TIME)
-        radius = PEG_RADIUS + blend * (PARK_RADIUS - PEG_RADIUS)
-        azimuth = END_AZIMUTH
-    return radius * cos(azimuth), radius * sin(azimuth)
-
-
 class ClickTrial:
     def __init__(self, start_notch=0, contact_enabled=True):
         self.model = mujoco.MjModel.from_xml_path(str(Path(__file__).with_name("scene.xml")))
         self.data = mujoco.MjData(self.model)
-        self.hinge = self.model.joint("dial_hinge")
-        self.hinge_position = int(self.hinge.qposadr[0])
-        self.hinge_velocity = int(self.hinge.dofadr[0])
-        self.fingertips = {self.model.geom(f"{name}_tip").id: name for name in FINGERS}
-        self.pegs = {self.model.geom(f"peg_{i:02d}").id for i in range(NOTCH_COUNT)}
+        hinge = self.model.joint("dial_hinge")
+        self.hinge_position = int(hinge.qposadr[0])
+        self.hinge_velocity = int(hinge.dofadr[0])
+        self.fingertips = {self.model.geom(f"{name}_tip").id: name for name in FINGER_JOINTS}
+        self.pegs = {self.model.geom(f"peg_{i:02d}").id: i for i in range(NOTCH_COUNT)}
+        self.dial_geoms = set(np.flatnonzero(self.model.geom_bodyid == self.model.body("dial").id))
         self.contact_force = np.zeros(6)
         self.dt = self.model.opt.timestep
         self.total_steps = round(TRIAL_TIME / self.dt)
-        self.release_step = round(RELEASE_END / self.dt)
+        self.controller = ShadowHandController(self.model, self.data)
         self.settling_step = self.total_steps - round(SETTLE_WINDOW / self.dt) + 1
         self.reset(start_notch, contact_enabled)
 
@@ -108,16 +78,14 @@ class ClickTrial:
         if start_notch not in range(NOTCH_COUNT):
             raise ValueError(f"Start notch must be between 0 and {NOTCH_COUNT - 1}")
         for tip in self.fingertips:
-            self.model.geom_contype[tip] = int(contact_enabled)
+            self.model.geom_contype[tip] &= ~DIAL_CONTACT_BIT
+            if contact_enabled:
+                self.model.geom_contype[tip] |= DIAL_CONTACT_BIT
         mujoco.mj_resetData(self.model, self.data)
         self.measurements = Measurements(start_notch, contact_enabled)
         self.steps = 0
         self.data.qpos[self.hinge_position] = start_notch * CLICK
-        self.command_fingers(0.0)
-        for joints in FINGERS.values():
-            for name in joints:
-                position = self.model.joint(name).qposadr[0]
-                self.data.qpos[position] = self.data.actuator(f"{name}_position").ctrl[0]
+        self.controller.reset(self.data)
         mujoco.mj_forward(self.model, self.data)
 
     @contextmanager
@@ -138,35 +106,19 @@ class ClickTrial:
         finally:
             mujoco.set_mjcb_passive(previous)
 
-    def command_fingers(self, time):
-        self.place_finger("index", index_path(time), elbow_sign=-1)
-        self.place_finger("middle", MIDDLE_PARK, elbow_sign=1)
-
-    def place_finger(self, finger, target, elbow_sign):
-        base = self.model.body(finger)
-        # Both finger bases sit on the fixed palm, which faces along world -x.
-        wrist = self.model.body("wrist").pos
-        x = wrist[0] - base.pos[0] - target[0]
-        y = wrist[1] - base.pos[1] - target[1]
-        link = self.model.body(f"{finger}_distal").pos[0]
-        pad = self.model.geom(f"{finger}_tip").pos[0]
-        elbow_cos = (hypot(x, y) ** 2 - link**2 - pad**2) / (2 * link * pad)
-        elbow = elbow_sign * acos(elbow_cos)
-        shoulder = atan2(y, x) - atan2(pad * sin(elbow), link + pad * cos(elbow))
-        for name, angle in zip(FINGERS[finger], (shoulder, elbow)):
-            self.data.actuator(f"{name}_position").ctrl[0] = angle
-
     @property
     def done(self):
         return self.steps >= self.total_steps
 
     def step(self):
-        self.command_fingers(self.steps * self.dt)
+        self.controller.command(self.data, self.steps)
         contact_angle = degrees(self.data.qpos[self.hinge_position])
         mujoco.mj_step(self.model, self.data)
         self.steps += 1
 
         result = self.measurements
+        if np.any(self.data.warning.number) or abs(self.data.time - self.steps * self.dt) > self.dt / 2:
+            result.physics_warning = True
         result.angle = degrees(self.data.qpos[self.hinge_position])
         result.minimum = min(result.minimum, result.angle)
         result.peak = max(result.peak, result.angle)
@@ -182,12 +134,17 @@ class ClickTrial:
         # MuJoCo's contact forces refer to the state used to integrate this step.
         for i in range(self.data.ncon):
             geom1, geom2 = self.data.contact[i].geom
-            if geom1 in self.pegs:
+            if geom1 in self.dial_geoms:
                 geom1, geom2 = geom2, geom1
-            if geom1 in self.fingertips and geom2 in self.pegs:
-                result.contact_pair_seen = True
+            if geom2 in self.dial_geoms:
+                expected_pair = geom1 in self.fingertips and geom2 in self.pegs
+                result.contact_pair_seen |= expected_pair
                 mujoco.mj_contactForce(self.model, self.data, i, self.contact_force)
                 if self.contact_force[0] > CONTACT_THRESHOLD:
+                    if not expected_pair:
+                        result.unexpected_contact = True
+                        continue
                     result.fingers.add(self.fingertips[geom1])
+                    result.loaded_pegs.add(self.pegs[geom2])
                     result.last_contact_angle = contact_angle
-                    result.contacted_after_release |= self.steps > self.release_step
+                    result.contacted_after_release |= self.steps > self.controller.retract_step

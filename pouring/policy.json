@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "method": "episodic cross-entropy policy search",
+  "seed": 17,
+  "iterations": 8,
+  "population": 10,
+  "cases_per_candidate": 3,
+  "simulated_episodes": 384,
+  "mean_selection_return": 1.0,
+  "parameters": {
+    "aim_x_m": -0.007071862794995752,
+    "aim_y_m": -0.007600759499347688,
+    "pour_height_m": -0.03263429612750203,
+    "pitch_rad": 0.2769549032778165,
+    "tendon_squeeze_rad": -0.04508042598095839
+  }
+}

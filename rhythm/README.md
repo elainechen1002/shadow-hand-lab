@@ -26,6 +26,12 @@ The [trained checkpoint](checkpoint_trained.json) combines policy search on comp
 
 The original [benchmark checkpoint](checkpoint.json) and the earlier [composed checkpoint](checkpoint_composed.json) are available for comparison. See the [recorded metrics](experiments/results_summary.json) and [experiment notes](experiments/NOTES.md) for the charts, seeds, and mechanics settings. The local `experiments/runs` directory holds full traces, optimizer states, and saved sources. Use `python -m rhythm.experiments.resume` with a saved source directory when continuing a run after the code has changed.
 
+The [precision checkpoint](checkpoint_precision.json) uses a more open initial away-flick pose. At a 0.25 ms physics step it recovered all five misses on this replay. The controller still updates every 4 ms.
+
+```sh
+.venv/bin/python -m rhythm.demo --chart flick_repeats --bpm 185 --seed 16938500 --timestep-ms .25 --checkpoint rhythm/checkpoint_precision.json
+```
+
 ## Composed charts checkpoint
 
 The [composed checkpoint](checkpoint_composed.json) plays short-offset opposite flicks and uses active finger retraction after a completed gesture. Wrist-rate feedback also helps sustain holds when other fingers move. The controller still drives only the finger joints. The [experiment notes](experiments/NOTES.md) cover matched comparisons across three training seeds and changes in panel friction and passive wrist stiffness.

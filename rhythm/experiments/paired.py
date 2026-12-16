@@ -45,6 +45,8 @@ def collect(game, chart, policy):
         "hit_errors_ms": {str(result.index): round(result.timing_ms, 5) for result in judge.results
                           if result.outcome == "hit"},
         "wrist_pitch_deg": np.round(np.rad2deg((game.wrist_min, game.wrist_max)), 5).tolist(),
+        "mujoco_warnings": {mujoco.mjtWarning(index).name: int(count)
+                            for index, count in enumerate(game.data.warning.number) if count},
         "failures": dict(failures),
     }
 
@@ -83,9 +85,12 @@ def summary(rows):
         totals["timing_mae_ms"] = round(sum(i["abs_timing_error_sum_ms"] for i in items) /
                                         max(1, totals["hits"]), 4)
         failures = Counter()
+        warnings = Counter()
         for item in items:
             failures.update(item["failures"])
+            warnings.update(item.get("mujoco_warnings", {}))
         totals["failures"] = dict(sorted(failures.items()))
+        totals["mujoco_warnings"] = dict(sorted(warnings.items()))
         deltas = [row["arms"][arm]["hits"] - row["arms"]["baseline"]["hits"] for row in rows]
         totals["paired_chart_wins"] = sum(d > 0 for d in deltas)
         totals["paired_chart_losses"] = sum(d < 0 for d in deltas)

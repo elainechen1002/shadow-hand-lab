@@ -221,6 +221,7 @@ def main():
     parser.add_argument("--phrases", type=int)
     parser.add_argument("--friction-factor", type=float, default=1.)
     parser.add_argument("--wrist-stiffness-factor", type=float, default=1.)
+    parser.add_argument("--timestep-ms", type=float, help="Physics timestep for replay, in milliseconds")
     parser.add_argument("--speed", type=float, default=1.0)
     parser.add_argument("--headless", action="store_true")
     parser.add_argument("--once", action="store_true")
@@ -231,6 +232,11 @@ def main():
         parser.error("Use speed .1–4×, tempo 60–220 BPM, and a nonnegative snapshot time.")
     if args.seed < 0 or args.phrases is not None and args.phrases < 1:
         parser.error("Use a nonnegative seed and at least one phrase.")
+    try:
+        factors = Factors(args.friction_factor, args.wrist_stiffness_factor,
+                          timestep_s=None if args.timestep_ms is None else args.timestep_ms / 1000.)
+    except ValueError as error:
+        parser.error(str(error))
     rng = np.random.default_rng(args.seed)
     if args.chart in STAGES:
         chart = STAGES[args.chart]
@@ -244,7 +250,7 @@ def main():
         chart = stress_chart(rng, args.bpm, args.chart, args.phrases or 4)
     policy = load_policy(args.checkpoint) if args.checkpoint else FingerPolicy(SCRIPT_WEIGHTS)
     game = Game()
-    Dynamics(game).apply(Factors(args.friction_factor, args.wrist_stiffness_factor))
+    Dynamics(game).apply(factors)
     if args.headless:
         judge = game.run(chart, policy)
         print(chart.name, json.dumps(judge.score.record()))

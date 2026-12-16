@@ -97,7 +97,10 @@ class Evaluation:
             reference = next(iter(self.policies.values()))["baseline"]
             output[factor] = {"effective_sliding_friction": panel_friction(self.game, reference),
                               "finger_gain": self.game.model.actuator_gainprm[:, 0].tolist(),
+                              "mount_height_m": float(self.game.model.body("rh_forearm").pos[2]),
                               "physics_timestep_s": self.game.model.opt.timestep,
+                              "solver": mujoco.mjtSolver(self.game.model.opt.solver).name,
+                              "solver_iterations": self.game.model.opt.iterations,
                               "control_interval_s": self.game.control_steps * self.game.model.opt.timestep}
             for seed, arms in self.policies.items():
                 for name, policy in arms.items():

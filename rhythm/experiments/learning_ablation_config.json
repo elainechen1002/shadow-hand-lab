@@ -1,0 +1,139 @@
+{
+  "factors": {
+    "nominal": {},
+    "quarter": {
+      "timestep_s": 0.00025
+    },
+    "grippy_soft": {
+      "friction": 1.25,
+      "wrist_stiffness": 0.8
+    }
+  },
+  "phrases": {
+    "standard": 4,
+    "flick_repeats": 4,
+    "two_holds": 4,
+    "parallel_flicks": 4,
+    "mixed_phrases": 4
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/learning-ablation/scripted.json"
+      },
+      "trained": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {}
+      },
+      "zero": {
+        "checkpoint": "rhythm/experiments/runs/learning-ablation/zero.json"
+      },
+      "original": {
+        "checkpoint": "rhythm/experiments/runs/learning-ablation/original.json"
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/learning-ablation/scripted.json"
+      },
+      "trained": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {}
+      },
+      "zero": {
+        "checkpoint": "rhythm/experiments/runs/learning-ablation/zero.json"
+      },
+      "original": {
+        "checkpoint": "rhythm/experiments/runs/learning-ablation/original.json"
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/learning-ablation/scripted.json"
+      },
+      "trained": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {}
+      },
+      "zero": {
+        "checkpoint": "rhythm/experiments/runs/learning-ablation/zero.json"
+      },
+      "original": {
+        "checkpoint": "rhythm/experiments/runs/learning-ablation/original.json"
+      }
+    }
+  },
+  "seeds": {
+    "standard": {
+      "100": [
+        20090000,
+        20090001
+      ],
+      "145": [
+        20094500,
+        20094501
+      ],
+      "185": [
+        20098500,
+        20098501
+      ]
+    },
+    "flick_repeats": {
+      "100": [
+        20190000,
+        20190001
+      ],
+      "145": [
+        20194500,
+        20194501
+      ],
+      "185": [
+        20198500,
+        20198501
+      ]
+    },
+    "two_holds": {
+      "100": [
+        20290000,
+        20290001
+      ],
+      "145": [
+        20294500,
+        20294501
+      ],
+      "185": [
+        20298500,
+        20298501
+      ]
+    },
+    "parallel_flicks": {
+      "100": [
+        20390000,
+        20390001
+      ],
+      "145": [
+        20394500,
+        20394501
+      ],
+      "185": [
+        20398500,
+        20398501
+      ]
+    },
+    "mixed_phrases": {
+      "100": [
+        20490000,
+        20490001
+      ],
+      "145": [
+        20494500,
+        20494501
+      ],
+      "185": [
+        20498500,
+        20498501
+      ]
+    }
+  },
+  "bootstrap_seed": 99128
+}

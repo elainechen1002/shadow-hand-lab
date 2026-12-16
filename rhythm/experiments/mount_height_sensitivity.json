@@ -1,0 +1,122 @@
+{
+  "factors": {
+    "nominal": {},
+    "higher_mount": {
+      "hand_height_m": 0.00075
+    },
+    "lower_mount": {
+      "hand_height_m": -0.00075
+    },
+    "higher_grippy": {
+      "hand_height_m": 0.00075,
+      "friction": 1.25
+    },
+    "lower_grippy": {
+      "hand_height_m": -0.00075,
+      "friction": 1.25
+    }
+  },
+  "phrases": {
+    "standard": 4,
+    "flick_repeats": 4,
+    "hold_with_flicks": 4,
+    "parallel_flicks": 4
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {}
+      },
+      "start_110": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1
+        }
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {}
+      },
+      "start_110": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1
+        }
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {}
+      },
+      "start_110": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1
+        }
+      }
+    }
+  },
+  "seeds": {
+    "standard": {
+      "100": [
+        19620000,
+        19620001
+      ],
+      "145": [
+        19624500,
+        19624501
+      ],
+      "185": [
+        19628500,
+        19628501
+      ]
+    },
+    "flick_repeats": {
+      "100": [
+        19720000,
+        19720001
+      ],
+      "145": [
+        19724500,
+        19724501
+      ],
+      "185": [
+        19728500,
+        19728501
+      ]
+    },
+    "hold_with_flicks": {
+      "100": [
+        19820000,
+        19820001
+      ],
+      "145": [
+        19824500,
+        19824501
+      ],
+      "185": [
+        19828500,
+        19828501
+      ]
+    },
+    "parallel_flicks": {
+      "100": [
+        19920000,
+        19920001
+      ],
+      "145": [
+        19924500,
+        19924501
+      ],
+      "185": [
+        19928500,
+        19928501
+      ]
+    }
+  },
+  "bootstrap_seed": 99128
+}

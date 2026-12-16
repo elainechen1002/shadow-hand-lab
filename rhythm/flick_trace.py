@@ -104,6 +104,16 @@ def trace_chart(game, chart, policy, hold_events=None):
                 "reason": "hit" if result.outcome == "hit" else
                           ("timed_out" if same_lane[-1] and result.time - onset > FLICK_WINDOW else "contact_lost"),
             })
+            record["early_slide"] = []
+            for milliseconds in (12, 20, 28, 36):
+                time = onset + milliseconds / 1000
+                if time > times[end]:
+                    continue
+                sample = int(np.argmin(abs(times[window] - time)))
+                if same_lane[sample]:
+                    record["early_slide"].append({"elapsed_ms": milliseconds,
+                                                  "travel_mm": round(float(y_mm[sample]), 4),
+                                                  "normal_load_n": round(float(loads[start + sample, finger]), 4)})
             if result.outcome != "hit":
                 record["trace_columns"] = ["t_ms", "lane", "travel_mm", "pad_z_mm", "wrist_deg",
                                            "proximal_command_rad", "distal_command_rad",

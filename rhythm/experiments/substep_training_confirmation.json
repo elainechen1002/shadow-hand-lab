@@ -1,0 +1,171 @@
+{
+  "factors": {
+    "nominal": {},
+    "quarter": {
+      "timestep_s": 0.00025
+    },
+    "grippy_soft": {
+      "friction": 1.25,
+      "wrist_stiffness": 0.8
+    },
+    "quarter_grippy_soft": {
+      "friction": 1.25,
+      "wrist_stiffness": 0.8,
+      "timestep_s": 0.00025
+    },
+    "slick": {
+      "friction": 0.75
+    }
+  },
+  "phrases": {
+    "standard": 4,
+    "hold_with_flicks": 4,
+    "flick_repeats": 4,
+    "variable_repeats": 4,
+    "parallel_flicks": 4,
+    "two_holds": 4
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {}
+      },
+      "pose_110": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1
+        }
+      },
+      "nominal": {
+        "checkpoint": "rhythm/experiments/runs/substep-train-nominal-41/checkpoint.json"
+      },
+      "variable": {
+        "checkpoint": "rhythm/experiments/runs/substep-train-variable-41/checkpoint.json"
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {}
+      },
+      "pose_110": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1
+        }
+      },
+      "nominal": {
+        "checkpoint": "rhythm/experiments/runs/substep-train-nominal-137/checkpoint.json"
+      },
+      "variable": {
+        "checkpoint": "rhythm/experiments/runs/substep-train-variable-137/checkpoint.json"
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {}
+      },
+      "pose_110": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1
+        }
+      },
+      "nominal": {
+        "checkpoint": "rhythm/experiments/runs/substep-train-nominal-509/checkpoint.json"
+      },
+      "variable": {
+        "checkpoint": "rhythm/experiments/runs/substep-train-variable-509/checkpoint.json"
+      }
+    }
+  },
+  "seeds": {
+    "standard": {
+      "100": [
+        20750000,
+        20750001
+      ],
+      "145": [
+        20754500,
+        20754501
+      ],
+      "185": [
+        20758500,
+        20758501
+      ]
+    },
+    "hold_with_flicks": {
+      "100": [
+        20850000,
+        20850001
+      ],
+      "145": [
+        20854500,
+        20854501
+      ],
+      "185": [
+        20858500,
+        20858501
+      ]
+    },
+    "flick_repeats": {
+      "100": [
+        20950000,
+        20950001
+      ],
+      "145": [
+        20954500,
+        20954501
+      ],
+      "185": [
+        20958500,
+        20958501
+      ]
+    },
+    "variable_repeats": {
+      "100": [
+        21050000,
+        21050001
+      ],
+      "145": [
+        21054500,
+        21054501
+      ],
+      "185": [
+        21058500,
+        21058501
+      ]
+    },
+    "parallel_flicks": {
+      "100": [
+        21150000,
+        21150001
+      ],
+      "145": [
+        21154500,
+        21154501
+      ],
+      "185": [
+        21158500,
+        21158501
+      ]
+    },
+    "two_holds": {
+      "100": [
+        21250000,
+        21250001
+      ],
+      "145": [
+        21254500,
+        21254501
+      ],
+      "185": [
+        21258500,
+        21258501
+      ]
+    }
+  },
+  "bootstrap_seed": 99128
+}

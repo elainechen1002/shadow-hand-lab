@@ -1,0 +1,107 @@
+{
+  "factors": {
+    "nominal": {},
+    "newton_limit_4": {
+      "solver_iterations": 4
+    },
+    "conjugate_gradient": {
+      "solver": "cg"
+    },
+    "cg_half_step": {
+      "solver": "cg",
+      "timestep_s": 0.0005
+    },
+    "projected_gauss_seidel": {
+      "solver": "pgs",
+      "solver_iterations": 150
+    }
+  },
+  "phrases": {
+    "hold_with_flicks": 4,
+    "flick_repeats": 4,
+    "parallel_flicks": 4
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {}
+      },
+      "start_110": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1
+        }
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {}
+      },
+      "start_110": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1
+        }
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {}
+      },
+      "start_110": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1
+        }
+      }
+    }
+  },
+  "seeds": {
+    "hold_with_flicks": {
+      "100": [
+        22060000,
+        22060001
+      ],
+      "145": [
+        22064500,
+        22064501
+      ],
+      "185": [
+        22068500,
+        22068501
+      ]
+    },
+    "flick_repeats": {
+      "100": [
+        22160000,
+        22160001
+      ],
+      "145": [
+        22164500,
+        22164501
+      ],
+      "185": [
+        22168500,
+        22168501
+      ]
+    },
+    "parallel_flicks": {
+      "100": [
+        22260000,
+        22260001
+      ],
+      "145": [
+        22264500,
+        22264501
+      ],
+      "185": [
+        22268500,
+        22268501
+      ]
+    }
+  },
+  "bootstrap_seed": 99128
+}

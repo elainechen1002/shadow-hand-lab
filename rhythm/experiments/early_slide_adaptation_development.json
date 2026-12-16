@@ -1,0 +1,173 @@
+{
+  "factors": {
+    "nominal": {},
+    "quarter": {
+      "timestep_s": 0.00025
+    },
+    "quarter_grippy_soft": {
+      "friction": 1.25,
+      "wrist_stiffness": 0.8,
+      "timestep_s": 0.00025
+    },
+    "slick": {
+      "friction": 0.75
+    }
+  },
+  "phrases": {
+    "flick_repeats": 4,
+    "variable_repeats": 4
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1
+        }
+      },
+      "mm15_ms8": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "slow_away_threshold_m": 0.0015,
+          "slow_away_advance_s": 0.008
+        }
+      },
+      "mm15_ms12": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "slow_away_threshold_m": 0.0015,
+          "slow_away_advance_s": 0.012
+        }
+      },
+      "mm18_ms8": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "slow_away_threshold_m": 0.0018,
+          "slow_away_advance_s": 0.008
+        }
+      },
+      "mm18_ms12": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "slow_away_threshold_m": 0.0018,
+          "slow_away_advance_s": 0.012
+        }
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1
+        }
+      },
+      "mm15_ms8": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "slow_away_threshold_m": 0.0015,
+          "slow_away_advance_s": 0.008
+        }
+      },
+      "mm15_ms12": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "slow_away_threshold_m": 0.0015,
+          "slow_away_advance_s": 0.012
+        }
+      },
+      "mm18_ms8": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "slow_away_threshold_m": 0.0018,
+          "slow_away_advance_s": 0.008
+        }
+      },
+      "mm18_ms12": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "slow_away_threshold_m": 0.0018,
+          "slow_away_advance_s": 0.012
+        }
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1
+        }
+      },
+      "mm15_ms8": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "slow_away_threshold_m": 0.0015,
+          "slow_away_advance_s": 0.008
+        }
+      },
+      "mm15_ms12": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "slow_away_threshold_m": 0.0015,
+          "slow_away_advance_s": 0.012
+        }
+      },
+      "mm18_ms8": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "slow_away_threshold_m": 0.0018,
+          "slow_away_advance_s": 0.008
+        }
+      },
+      "mm18_ms12": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "slow_away_threshold_m": 0.0018,
+          "slow_away_advance_s": 0.012
+        }
+      }
+    }
+  },
+  "seeds": {
+    "flick_repeats": {
+      "100": [
+        22840000,
+        22840001
+      ],
+      "145": [
+        22844500,
+        22844501
+      ],
+      "185": [
+        22848500,
+        22848501
+      ]
+    },
+    "variable_repeats": {
+      "100": [
+        22940000,
+        22940001
+      ],
+      "145": [
+        22944500,
+        22944501
+      ],
+      "185": [
+        22948500,
+        22948501
+      ]
+    }
+  },
+  "bootstrap_seed": 99128
+}

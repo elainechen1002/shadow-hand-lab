@@ -1,0 +1,195 @@
+{
+  "factors": {
+    "nominal": {},
+    "grippy_soft": {
+      "friction": 1.25,
+      "wrist_stiffness": 0.8
+    },
+    "quarter_grippy_soft": {
+      "friction": 1.25,
+      "wrist_stiffness": 0.8,
+      "timestep_s": 0.00025
+    },
+    "slick": {
+      "friction": 0.75
+    }
+  },
+  "phrases": {
+    "hold_with_flicks": 4,
+    "parallel_flicks": 4,
+    "two_holds": 4,
+    "flick_repeats": 4
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {}
+      },
+      "global_110": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1
+        }
+      },
+      "held_112": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "away_hold_start_tendon_rad": 1.12
+        }
+      },
+      "held_114": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "away_hold_start_tendon_rad": 1.14
+        }
+      },
+      "held_116": {
+        "checkpoint": "rhythm/checkpoint_trained.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "away_hold_start_tendon_rad": 1.16
+        }
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {}
+      },
+      "global_110": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1
+        }
+      },
+      "held_112": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "away_hold_start_tendon_rad": 1.12
+        }
+      },
+      "held_114": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "away_hold_start_tendon_rad": 1.14
+        }
+      },
+      "held_116": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "away_hold_start_tendon_rad": 1.16
+        }
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {}
+      },
+      "global_110": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1
+        }
+      },
+      "held_112": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "away_hold_start_tendon_rad": 1.12
+        }
+      },
+      "held_114": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "away_hold_start_tendon_rad": 1.14
+        }
+      },
+      "held_116": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json",
+        "motion": {
+          "away_start_tendon_rad": 1.1,
+          "away_hold_start_tendon_rad": 1.16
+        }
+      }
+    }
+  },
+  "seeds": {
+    "hold_with_flicks": {
+      "100": [
+        21260000,
+        21260001,
+        21260002
+      ],
+      "145": [
+        21264500,
+        21264501,
+        21264502
+      ],
+      "185": [
+        21268500,
+        21268501,
+        21268502
+      ]
+    },
+    "parallel_flicks": {
+      "100": [
+        21360000,
+        21360001,
+        21360002
+      ],
+      "145": [
+        21364500,
+        21364501,
+        21364502
+      ],
+      "185": [
+        21368500,
+        21368501,
+        21368502
+      ]
+    },
+    "two_holds": {
+      "100": [
+        21460000,
+        21460001,
+        21460002
+      ],
+      "145": [
+        21464500,
+        21464501,
+        21464502
+      ],
+      "185": [
+        21468500,
+        21468501,
+        21468502
+      ]
+    },
+    "flick_repeats": {
+      "100": [
+        21560000,
+        21560001,
+        21560002
+      ],
+      "145": [
+        21564500,
+        21564501,
+        21564502
+      ],
+      "185": [
+        21568500,
+        21568501,
+        21568502
+      ]
+    }
+  },
+  "bootstrap_seed": 99128
+}

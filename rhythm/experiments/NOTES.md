@@ -769,3 +769,101 @@ Compare a faster start to the away sweep, two extended end poses, and a slightly
 The normal checkpoint and the experimental wrapper produced identical trial records on all 144 paired cases. The seed-41 portable checkpoint is `rhythm/checkpoint_trained.json`. Its original benchmark score was 272/272, its signature played 4/4 at 3.75 ms mean timing error, and its contact-off replay scored 0/4. The 185 BPM parallel case scored 22/24 with zero extra touches or broken holds.
 
 On the new conservative-selection test the warm, fixed, learned, and reranked controllers hit 21,999, 22,225, 22,289, and 22,210 of 23,910. The rerank recovered hits versus the warm starts but had 13 more broken holds than fixed training and 68 more extra touches. Fixed training is the current replay. Learned and reranked checkpoints remain saved as experimental alternatives.
+
+### Away sweep range development completed
+
+At 0.25 ms physics resolution, the 1.10 rad starting tendon target raised the repeated-flick result from 923/1,080 to 1,080/1,080 and removed all 150 away timeouts. At 0.5 ms the score rose from 985 to 1,080. The same setting improved nominal hits 1,065 → 1,076 and grippy/soft hits 993 → 1,038. Earlier sweep timing helped less, and extending the end pose had little effect. These tests used fresh repeats but were limited to two chart families.
+
+### Initial away pose confirmation started
+
+Freeze the 1.10 rad pose and compare it with earlier sweep timing and their combination on a fresh chart bank across three seeds. Include normal and finer physics steps, high-friction conditions and a slick control. Verify ordinary patterns and multi-finger holds as well as repeats. The current packaged checkpoint stays available as the reference.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/away_pose_confirmation.json --out rhythm/experiments/runs/away-pose-confirm --workers 6
+```
+
+### Fixed mount clearance comparison started
+
+Shift the fixed forearm by ±0.75 mm relative to the panel to test sensitivity to scene calibration. A direct check at reset measured the exact shift at all four fingertip sites and verified return to the original position. The forearm has no added joint and the policy receives no height setting. Compare the current initial away pose and the shorter curl with three independent checkpoints, and include high-friction cases.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/mount_height_sensitivity.json --out rhythm/experiments/runs/mount-height-sensitivity --workers 5
+```
+
+### Learning contribution ablation started
+
+Compare the trained seed checkpoints with zero weights, the calibrated scripted weights, and the original learned weights under the same new fixed coordination commands. This separates the contribution of the learned timing and feedback from active retraction and paired-flick scheduling. Compare fresh ordinary and composed charts at 100, 145, and 185 BPM under nominal, grippy/soft and quarter-step conditions. The script and untrained arms use the same contact judge and finger actuators.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/learning_ablation_config.json --out rhythm/experiments/runs/learning-ablation/trials --workers 5
+```
+
+A clean archive of the pushed checkpoint reproduced the 4/4 signature and 22/24 parallel chart using the existing project Python environment.
+
+### Initial away pose confirmed and finer-step training completed
+
+The 1.10 rad start improved 12,133 → 12,539 of 13,125 hits on the independent pose bank, with extra touches 391 → 346 and mean timing error 4.470 → 4.435 ms. Broken holds rose 47 → 56. At 0.25 ms the score rose 2,386 → 2,520 of 2,625 and all 156 away timeouts cleared. Under a combination of 0.25 ms, high friction, and a soft wrist, away timeouts fell 230 → 131. The mount-height bank gained 166 hits with two added broken holds. Each seed improved in aggregate. Most additional broken holds were in paths with a hold and flick together, so keep both poses for the next comparison.
+
+The two finer-step training arms completed 1,574–1,640 rollouts per seed. Variable-step selection reward was 1.832, 1.828, and 1.859 for seeds 41, 137, and 509, versus 1.819, 1.824, and 1.855 with nominal steps. Compare both against the motion-only fix and the current trained replay on independent chart seeds. The 0.25 ms conditions are unseen in training and checkpoint selection.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/substep_training_confirmation.json --out rhythm/experiments/runs/substep-training-confirm --workers 7
+```
+
+### Hold-sensitive away pose development started
+
+The shorter away curl recovered 406 hits, with nine additional broken holds. Test a different initial curl only when another finger is scheduled to hold. Keep the 1.10 rad pose on ordinary reversals and separate flicks. Test 1.12, 1.14, and 1.16 rad during overlapping holds, with the same mechanics and scoring. Compare the hit and broken-hold tradeoff on fresh charts across three seeds.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/held_away_pose_development.json --out rhythm/experiments/runs/held-away-pose-development --workers 5
+```
+
+### Learned timing ablation completed
+
+With the same advanced motion settings, calibrated scripted weights scored 5,994/6,786 and trained weights scored 6,054/6,786. Timing MAE fell 8.086 → 4.600 ms and broken holds 30 → 21, with extras 291 → 312. The zero-weight and original trained weights scored 5,937 and 5,925. This separates the contribution of training from the manually designed coordination commands.
+
+### Contact solver sensitivity started
+
+The pose correction addresses the observed step-size sensitivity. Check if it also generalizes across Newton, conjugate gradient, and projected Gauss–Seidel, with a separate Newton iteration cap and one finer-step CG condition. The score and nominal model stay unchanged. Track solver warnings, configured iterations and measured contact results. These solver cases are validation settings, not inputs to the controller.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/contact_solver_sensitivity.json --out rhythm/experiments/runs/contact-solver-sensitivity --workers 5
+```
+
+### Feedback-advanced away sweep started
+
+Across two exact fast-repeat charts, median travel after 20 ms of contact was 2.27 mm nominal, 2.56 mm slick, and 1.31 mm under fine-step grippy/soft physics. Loads at that moment were broadly similar. Use the early fingertip displacement itself to choose a faster sweep only when the loaded pad moves slowly. The early sample is taken 20 ms after physical onset and stays fixed for that contact. Test 1.5 and 1.8 mm thresholds and advances of 8 and 12 ms. Physics conditions and judge state are unavailable to the controller.
+
+The contact-solver comparison independently improved 5,516 → 5,623 hits out of 5,760 with the 1.10 rad curl and the same ten broken holds. Newton, its four-iteration cap, CG, and PGS were within one note of each other at 1 ms in these cases. The larger loss was the finer CG step, where the pose fix recovered 53 hits. No solver warning was recorded.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/early_slide_adaptation_development.json --out rhythm/experiments/runs/early-slide-adaptation-development --workers 5
+```
+
+### Hold-sensitive away pose confirmation started
+
+The global 1.10 rad curl added 328 hits and 26 broken holds on the held-pose development bank. Retaining 1.16 rad during overlaps added 95 hits and preserved the original 29 broken holds. A 1.14 rad overlap pose added 192 hits and ten broken holds. Lock these three choices for independent validation. The physical signature gate, contact-off control, and time-based flick rules remain unchanged.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/held_away_pose_confirmation.json --out rhythm/experiments/runs/held-away-pose-confirm --workers 6
+```
+
+### Early-displacement controller confirmation started
+
+In development, advancing the sweep by 12 ms after less than 1.5 mm of real travel at the 20 ms sample recovered 17 notes, all in the quarter-step grippy/soft condition. Extras and broken holds were unchanged. It left the nominal, isolated quarter-step, and slick scores unchanged. Freeze this threshold and compare it with the global shorter pose, the hold-preserving pose, and the packaged reference on fresh standard, repeat, and overlapping charts. For the feedback arm, skip the advance during overlapping holds so that its hold-specific pose remains the only change there.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/measured_slide_confirmation.json --out rhythm/experiments/runs/measured-slide-confirm --workers 6
+```
+
+### Finer-step and hold-preserving pose results
+
+In the independent finer-step training test, fixed starting weights hit 10,394/11,325, nominal-resolution training hit 10,485, and variable-resolution training hit 10,519. The motion-only 1.10 rad change reached 10,837, with 194 extra touches and 40 broken holds versus 287 extra touches and 32 broken holds for the reference. Quarter-step hits rose 2,042 → 2,189. On the hold-focused confirmation, the global pose reached 5,945/6,336 versus 5,597 for the reference, with fewer broken holds (33 → 28). Nominal hits in that bank fell by six. The 1.14 rad overlap-specific alternative reached 5,835 with the same 28 broken holds and ten fewer nominal misses than the global pose.
+
+The optional `rhythm/checkpoint_precision.json` uses the validated 1.10 rad global start. It keeps 272/272 on the initial chart bank and raises the reproducible quarter-step 185 BPM repeat replay from 15/20 to 20/20. Keep `rhythm/checkpoint_trained.json` for the nominal replay. Across physics steps of 1.0, 0.5, and 0.25 ms, physical controls accepted only fresh taps, broke early-released holds, and rejected reverse-direction flicks. The candidate signature scored 4/4 with the ring fully clear for about 241 ms between taps. The scripted Switchback scored 8/8, 7/8, and 6/8 as the step decreased, and the refined controller scored 8/8 at each resolution.
+
+### Precision checkpoint selected
+
+On the last independent bank, the earlier controller scored 5,181/5,697, the globally shorter pose scored 5,409, the hold-specific pose scored 5,301 and its feedback variant scored 5,317. The global pose reduced extras 47 → 46 and broken holds 12 → 11. At 0.25 ms with grippy/soft mechanics it scored 1,748/1,899 versus 1,638, with five versus six broken holds. Its nominal timing MAE rose from 3.947 to 4.140 ms on that bank. The delay feedback helped its own narrow control but did not beat the global pose. Keep the global pose in the precision replay and preserve the earlier trained checkpoint and all tested variants.
+
+The precision replay scored 20/20 at 185 BPM and 0.25 ms on chart 16938500, with zero extra touches and broken holds. The earlier trained checkpoint scored 15/20. The signature and physical controls passed at all three resolutions, and the original judge and scene XML assembly are unchanged.

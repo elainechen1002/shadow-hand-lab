@@ -13,6 +13,7 @@ from .model import DT, FINGERS, LANE_WIDTH, PANEL_BIT, WRIST_JOINT, make_model
 CONTROL_INTERVAL = .004
 LOOKAHEAD = .20
 CONTACT_FORCE = .010
+EARLY_SLIDE_SAMPLE = .020
 REST = np.array((0., .22, .28))
 FLAT = np.array((0., .46, .46))
 AWAY_END = np.array((0., .51, .34))
@@ -43,6 +44,7 @@ class Observation:
     contact_y_bounds: np.ndarray
     prior_notes: tuple = (None,) * 4
     flick_travel_time: np.ndarray | None = None
+    early_slide_y: np.ndarray | None = None
 
 
 class FingerPolicy:
@@ -58,9 +60,12 @@ class FingerPolicy:
         self.toward_sweep, self.away_sweep = .046 + .015*w[8:]
         self.toward_sweep_weight = float(w[8])
         self.away_start = CURL
+        self.away_hold_start = None
         self.away_prep = PREP
         self.away_end = AWAY_END
         self.away_wait = .045
+        self.slow_away_threshold = .0016
+        self.slow_away_advance = 0.
         self.repeat_away_wait = None
         self.repeat_toward_pressure = 0.
         self.away_release = .143
@@ -92,11 +97,13 @@ class FingerPolicy:
     def configure_flicks(self, motion):
         tendons = {
             "away_start_tendon_rad": ("away_start", CURL),
+            "away_hold_start_tendon_rad": ("away_hold_start", CURL),
             "away_prep_tendon_rad": ("away_prep", PREP),
             "away_end_tendon_rad": ("away_end", AWAY_END),
         }
         timings = {"away_wait_s": "away_wait", "away_release_s": "away_release",
                    "repeat_away_wait_s": "repeat_away_wait",
+                   "slow_away_advance_s": "slow_away_advance",
                    "opposed_support_window_s": "opposed_support_window",
                    "early_toward_delay_s": "early_toward_delay",
                    "two_hold_toward_delay_s": "two_hold_toward_delay",
@@ -121,7 +128,7 @@ class FingerPolicy:
         switches = {"hold_preload_away_only": "hold_preload_away_only",
                     "flick_retract_during_two_holds": "flick_retract_during_two_holds",
                     "parallel_away_requires_hold": "parallel_away_requires_hold"}
-        allowed = ({"toward_min_s", "toward_range_s", "flick_release_m", "flick_retract_rad"}
+        allowed = ({"toward_min_s", "toward_range_s", "flick_release_m", "flick_retract_rad", "slow_away_threshold_m"}
                    | switches.keys() | tendons.keys() | timings.keys() | adjustments.keys())
         if motion.keys() - allowed:
             raise ValueError(f"Unknown motion settings: {motion}")
@@ -165,6 +172,11 @@ class FingerPolicy:
             if not -.25 <= value <= REST[1]:
                 raise ValueError("Flick retraction must be within the extension range.")
             self.flick_retract = value
+        if "slow_away_threshold_m" in motion:
+            value = motion["slow_away_threshold_m"]
+            if not 0. <= value <= FLICK_DISTANCE:
+                raise ValueError("The early slide threshold must be within the physical flick distance.")
+            self.slow_away_threshold = value
         for key, attribute in switches.items():
             if key in motion:
                 if type(motion[key]) is not bool:
@@ -249,6 +261,10 @@ class FingerPolicy:
                                     break
                             continue
                         first, last = (FLAT, CURL) if note.direction == 1 else (self.away_start, self.away_end)
+                        held_away = (note.direction == -1 and self.away_hold_start is not None
+                                     and self.other_holds(observation, lane, note.time))
+                        if held_away:
+                            first = self.away_hold_start
                         sweep_time = self.toward_sweep if note.direction == 1 else self.away_sweep
                         wait = .045 if note.direction == 1 else self.away_wait
                         quick_reversal = (previous is not None and previous.kind == "flick"
@@ -256,6 +272,13 @@ class FingerPolicy:
                                           and note.time - previous.time <= .210)
                         if quick_reversal and note.direction == -1 and self.repeat_away_wait is not None:
                             wait = self.repeat_away_wait
+                        if (note.direction == -1 and not held_away and self.slow_away_advance
+                                and observation.early_slide_y is not None
+                                and observation.contacts[lane] == lane and observation.contact_lane[lane] == lane
+                                and abs(observation.contact_start[lane] - note.time) <= HIT_WINDOW):
+                            early_travel = observation.contact_start_y[lane] - observation.early_slide_y[lane]
+                            if early_travel < self.slow_away_threshold:
+                                wait = max(0., wait - self.slow_away_advance)
                         blend = min(max((age + lead - wait) / sweep_time, 0.), 1.)
                         command = first + blend * (last - first)
                         if (quick_reversal and note.direction == 1 and self.repeat_toward_pressure
@@ -325,6 +348,7 @@ class Game:
         self.contact_start_y = np.zeros(4)
         self.contact_y_bounds = np.zeros((4, 2))
         self.flick_travel_time = np.full((4, 2), np.inf)
+        self.early_slide_y = np.full(4, np.nan)
         self.notes = tuple(tuple(note for note in chart.notes if note.lane == lane) for lane in range(4))
         self.cursors = [0] * 4
         self.wrist_min = self.wrist_max = self.wrist_pitch
@@ -361,7 +385,7 @@ class Game:
                            self.data.qvel[self.finger_qvel].reshape(4, 4), self.lanes,
                            tuple(preview), self.wrist_pitch, float(self.data.qvel[self.wrist_dof]),
                            self.contact_start, self.contact_lane, self.contact_start_y, self.contact_y_bounds,
-                           tuple(prior), self.flick_travel_time)
+                           tuple(prior), self.flick_travel_time, self.early_slide_y)
 
     def contacts(self):
         lanes = [-1] * 4
@@ -410,6 +434,7 @@ class Game:
                 self.contact_start_y[finger] = y
                 self.contact_y_bounds[finger] = y
                 self.flick_travel_time[finger] = np.inf
+                self.early_slide_y[finger] = np.nan
             elif lane == self.contact_lane[finger]:
                 lower, upper = self.contact_y_bounds[finger]
                 self.contact_y_bounds[finger] = min(lower, y), max(upper, y)
@@ -417,6 +442,8 @@ class Game:
                 if abs(travel) >= FLICK_DISTANCE:
                     column = int(travel >= 0.)
                     self.flick_travel_time[finger, column] = min(self.flick_travel_time[finger, column], sample_time)
+                if np.isnan(self.early_slide_y[finger]) and sample_time >= self.contact_start[finger] + EARLY_SLIDE_SAMPLE - 1e-9:
+                    self.early_slide_y[finger] = y
         self.judge.sample(sample_time, self.lanes, pad_y)
 
     def run(self, chart, controller, *, contact=True):

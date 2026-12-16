@@ -14,10 +14,15 @@ HERE = Path(__file__).resolve().parent
 SHADOW = HERE.parent / "vendor" / "shadow_hand"
 ASSETS = HERE / "assets"
 
-HAND_BIT, WATER_BIT, BOTTLE_BIT = 1, 2, 4
-MUG_RADIUS, MUG_RIM = 0.039, 0.071
-BOTTLE_MOUTH = 0.068
-WATER_COUNT = 24
+HAND_BIT, WATER_BIT, BOTTLE_BIT, MUG_BIT = 1, 2, 4, 8
+MUG_SCALE = .92
+MUG_RADIUS, MUG_FLOOR, MUG_RIM = (dimension * MUG_SCALE for dimension in (.039, .0052, .071))
+MUG_VOLUME_ML = pi * MUG_RADIUS**2 * (MUG_RIM - MUG_FLOOR) * 1e6
+MUG_CAPACITY = 48  # equal-volume parcels at the rim
+BOTTLE_MOUTH, BOTTLE_REST = 0.068, 0.06825
+BOTTLE_FLOOR = -.062
+BOTTLE_PROFILE = ((BOTTLE_FLOOR, .0285), (.026, .0285), (.048, .011), (BOTTLE_MOUTH, .011))
+WATER_COUNT = 50
 GRIP_CENTER = (0.129, 0.040, 0.0)  # palm position relative to the bottle center
 
 
@@ -55,17 +60,22 @@ def add_shadow_hand(root, rig):
 
 def add_mug(root, world):
     mug = ET.parse(ASSETS / "mug" / "mug.xml").getroot()
-    root.find("asset").extend(deepcopy([element for element in mug.find("asset") if element.get("name") != "floor"]))
+    assets = deepcopy([element for element in mug.find("asset") if element.get("name") != "floor"])
+    cup_mesh = next(element for element in assets if element.tag == "mesh")
+    cup_mesh.set("scale", xyz([.01 * MUG_SCALE] * 3))
+    root.find("asset").extend(assets)
     cup_defaults = deepcopy(mug.find("default/default[@class='collision']"))
     cup_defaults.find("geom").attrib.update({
-        "contype": "0", "conaffinity": str(HAND_BIT | WATER_BIT | BOTTLE_BIT), "condim": "3",
+        "contype": str(MUG_BIT), "conaffinity": str(HAND_BIT | WATER_BIT | BOTTLE_BIT), "condim": "3",
         "friction": "0.18 0.002 0.0001", "solref": "0.006 1",
     })
     root.find("default").append(cup_defaults)
     cup = deepcopy(mug.find("worldbody/body[@name='mug']"))
-    cup.remove(cup.find("freejoint"))
-    cup.set("mocap", "true")
-    for element in cup.iter():
+    cup.find("freejoint").set("name", "mug_free")
+    for element in (*cup_defaults.iter("geom"), *cup.iter()):
+        for attribute in ("pos", "size"):
+            if attribute in element.attrib:
+                element.set(attribute, xyz([float(n) * MUG_SCALE for n in element.get(attribute).split()]))
         if "euler" in element.attrib:
             element.set("euler", xyz(np.deg2rad([float(n) for n in element.get("euler").split()])))
     world.append(cup)
@@ -73,18 +83,19 @@ def add_mug(root, world):
 
 def add_bottle(root, world):
     ET.SubElement(root.find("asset"), "mesh", name="waterbottle", file="waterbottle_open.stl")
-    bottle = ET.SubElement(world, "body", name="bottle", pos="0 0 0.22")
+    bottle = ET.SubElement(world, "body", name="bottle", pos=f"0 0 {BOTTLE_REST}")
     ET.SubElement(bottle, "freejoint", name="bottle_free")
     ET.SubElement(bottle, "inertial", pos="0 0 -0.01", mass=".075", diaginertia=".00013 .00013 .000041")
     ET.SubElement(bottle, "geom", type="mesh", mesh="waterbottle", group="1", mass="0", rgba=".24 .63 .74 .52")
     ET.SubElement(bottle, "geom", name="bottle_grip", type="cylinder", size=".0301 .047", pos="0 0 -.018",
                   group="3", mass="0", contype=str(BOTTLE_BIT), conaffinity=str(HAND_BIT), friction="1.5 .02 .002",
                   priority="1", condim="4", solref=".007 1")
+    ET.SubElement(bottle, "geom", name="bottle_foot", type="cylinder", size=".027 .002",
+                  pos=f"0 0 {-BOTTLE_REST + .002}", group="3", mass="0", contype=str(BOTTLE_BIT),
+                  friction=".9 .003 .0001")
     ET.SubElement(bottle, "geom", type="cylinder", size=".030 .002", pos="0 0 -.064", **{"class": "bottle_wall"})
     # Tangential boxes form overlapping rings, with a tapered shoulder and an open mouth.
-    for ring, (z0, z1, r0, r1) in enumerate((
-        (-.064, .026, .0285, .0285), (.026, .048, .0285, .011), (.048, BOTTLE_MOUTH, .011, .011)
-    )):
+    for ring, ((z0, r0), (z1, r1)) in enumerate(zip(BOTTLE_PROFILE, BOTTLE_PROFILE[1:])):
         tilt = atan2(r1 - r0, z1 - z0)
         radius = (r0 + r1) / 2 + .0018 * cos(tilt)
         height = (z0 + z1) / 2 - .0018 * sin(tilt)
@@ -103,8 +114,8 @@ def add_bottle(root, world):
 
 
 def make_model():
-    root = ET.fromstring("""
-    <mujoco model="Shadow Hand | Pouring">
+    root = ET.fromstring(f"""
+    <mujoco model="Shadow Hand | Pick up and pour">
       <compiler angle="radian" autolimits="true"/>
       <option timestep=".002" integrator="implicitfast" cone="elliptic" iterations="25"/>
       <visual>
@@ -115,10 +126,10 @@ def make_model():
       <default>
         <geom contype="0" conaffinity="0"/>
         <default class="bottle_wall">
-          <geom contype="0" conaffinity="2" group="3" mass="0" friction=".045 .001 .0001" solref=".006 1"/>
+          <geom contype="0" conaffinity="{WATER_BIT}" group="3" mass="0" friction=".045 .001 .0001" solref=".006 1"/>
         </default>
         <default class="water">
-          <geom type="sphere" size=".0033" density="1000" contype="2" conaffinity="2"
+          <geom type="sphere" size=".0033" density="1000" contype="{WATER_BIT}" conaffinity="{WATER_BIT}"
             rgba=".21 .69 1 1" friction=".025 .001 .0001" solref=".006 1"/>
           <joint type="slide" damping=".00003"/>
         </default>
@@ -129,22 +140,20 @@ def make_model():
       </asset>
       <worldbody>
         <light directional="true" pos="0 -.35 .70" dir="-.3 .4 -1"/>
-        <geom name="table" type="plane" size=".6 .45 .03" rgba=".20 .27 .31 1" conaffinity="7"/>
+        <geom name="table" type="plane" size=".6 .45 .03" rgba=".20 .27 .31 1"
+          conaffinity="{HAND_BIT | WATER_BIT | BOTTLE_BIT | MUG_BIT}"/>
         <body name="wrist_rig" pos="0 0 .22">
           <inertial pos="0 0 0" mass=".65" diaginertia=".014 .016 .012"/>
           <joint name="rig_x" type="slide" axis="1 0 0" damping="24" range="-.48 .26"/>
           <joint name="rig_y" type="slide" axis="0 1 0" damping="24" range="-.26 .26"/>
-          <joint name="rig_z" type="slide" axis="0 0 1" damping="24" range="-.07 .23"/>
+          <joint name="rig_z" type="slide" axis="0 0 1" damping="24" range="-.185 .23"/>
           <joint name="rig_tilt" axis="0 -1 0" damping="1.9" range="-.10 2.90"/>
         </body>
       </worldbody>
-      <equality>
-        <weld name="pregrasp" body1="wrist_rig" body2="bottle" active="false" solref=".009 1"/>
-      </equality>
       <actuator>
         <position name="move_x" joint="rig_x" kp="950" forcerange="-100 100" ctrlrange="-.48 .26"/>
         <position name="move_y" joint="rig_y" kp="950" forcerange="-100 100" ctrlrange="-.26 .26"/>
-        <position name="move_z" joint="rig_z" kp="950" forcerange="-100 100" ctrlrange="-.07 .23"/>
+        <position name="move_z" joint="rig_z" kp="950" forcerange="-100 100" ctrlrange="-.185 .23"/>
         <position name="tilt" joint="rig_tilt" kp="85" forcerange="-22 22" ctrlrange="-.10 2.90"/>
       </actuator>
     </mujoco>

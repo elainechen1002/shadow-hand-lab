@@ -1,0 +1,491 @@
+{
+  "evaluation_seed": 44117,
+  "selected_seed": 113,
+  "seeds": [
+    {
+      "seed": 71,
+      "feedback": {
+        "trials": 60,
+        "successes": 60,
+        "success_rate": 1.0,
+        "mean_error_pp": 1.9791666666666667,
+        "spilled_parcels": 0,
+        "trials_with_spills": 0,
+        "missed_pickups": 0,
+        "drops": 0,
+        "unstable": 0,
+        "mean_seconds": 8.275666666666668
+      },
+      "replayed_scale": {
+        "trials": 60,
+        "successes": 25,
+        "success_rate": 0.4166666666666667,
+        "mean_error_pp": 6.666666666666667,
+        "spilled_parcels": 0,
+        "trials_with_spills": 0,
+        "missed_pickups": 0,
+        "drops": 0,
+        "unstable": 0,
+        "mean_seconds": 8.493333333333332
+      },
+      "by_target_percent": {
+        "25": {
+          "trials": 20,
+          "successes": 20,
+          "success_rate": 1.0,
+          "mean_error_pp": 1.9791666666666667,
+          "spilled_parcels": 0,
+          "trials_with_spills": 0,
+          "missed_pickups": 0,
+          "drops": 0,
+          "unstable": 0,
+          "mean_seconds": 7.377
+        },
+        "50": {
+          "trials": 20,
+          "successes": 20,
+          "success_rate": 1.0,
+          "mean_error_pp": 2.1875,
+          "spilled_parcels": 0,
+          "trials_with_spills": 0,
+          "missed_pickups": 0,
+          "drops": 0,
+          "unstable": 0,
+          "mean_seconds": 7.517
+        },
+        "75": {
+          "trials": 20,
+          "successes": 20,
+          "success_rate": 1.0,
+          "mean_error_pp": 1.7708333333333333,
+          "spilled_parcels": 0,
+          "trials_with_spills": 0,
+          "missed_pickups": 0,
+          "drops": 0,
+          "unstable": 0,
+          "mean_seconds": 9.933
+        }
+      }
+    },
+    {
+      "seed": 113,
+      "feedback": {
+        "trials": 60,
+        "successes": 60,
+        "success_rate": 1.0,
+        "mean_error_pp": 2.1180555555555554,
+        "spilled_parcels": 0,
+        "trials_with_spills": 0,
+        "missed_pickups": 0,
+        "drops": 0,
+        "unstable": 0,
+        "mean_seconds": 8.881666666666668
+      },
+      "replayed_scale": {
+        "trials": 60,
+        "successes": 31,
+        "success_rate": 0.5166666666666667,
+        "mean_error_pp": 6.527777777777778,
+        "spilled_parcels": 0,
+        "trials_with_spills": 0,
+        "missed_pickups": 0,
+        "drops": 0,
+        "unstable": 0,
+        "mean_seconds": 9.68
+      },
+      "by_target_percent": {
+        "25": {
+          "trials": 20,
+          "successes": 20,
+          "success_rate": 1.0,
+          "mean_error_pp": 2.7083333333333335,
+          "spilled_parcels": 0,
+          "trials_with_spills": 0,
+          "missed_pickups": 0,
+          "drops": 0,
+          "unstable": 0,
+          "mean_seconds": 7.752
+        },
+        "50": {
+          "trials": 20,
+          "successes": 20,
+          "success_rate": 1.0,
+          "mean_error_pp": 2.0833333333333335,
+          "spilled_parcels": 0,
+          "trials_with_spills": 0,
+          "missed_pickups": 0,
+          "drops": 0,
+          "unstable": 0,
+          "mean_seconds": 8.253000000000002
+        },
+        "75": {
+          "trials": 20,
+          "successes": 20,
+          "success_rate": 1.0,
+          "mean_error_pp": 1.5625,
+          "spilled_parcels": 0,
+          "trials_with_spills": 0,
+          "missed_pickups": 0,
+          "drops": 0,
+          "unstable": 0,
+          "mean_seconds": 10.64
+        }
+      }
+    },
+    {
+      "seed": 227,
+      "feedback": {
+        "trials": 60,
+        "successes": 60,
+        "success_rate": 1.0,
+        "mean_error_pp": 2.256944444444444,
+        "spilled_parcels": 0,
+        "trials_with_spills": 0,
+        "missed_pickups": 0,
+        "drops": 0,
+        "unstable": 0,
+        "mean_seconds": 8.246333333333334
+      },
+      "replayed_scale": {
+        "trials": 60,
+        "successes": 29,
+        "success_rate": 0.48333333333333334,
+        "mean_error_pp": 6.180555555555556,
+        "spilled_parcels": 0,
+        "trials_with_spills": 0,
+        "missed_pickups": 0,
+        "drops": 0,
+        "unstable": 0,
+        "mean_seconds": 7.873333333333333
+      },
+      "by_target_percent": {
+        "25": {
+          "trials": 20,
+          "successes": 20,
+          "success_rate": 1.0,
+          "mean_error_pp": 2.0833333333333335,
+          "spilled_parcels": 0,
+          "trials_with_spills": 0,
+          "missed_pickups": 0,
+          "drops": 0,
+          "unstable": 0,
+          "mean_seconds": 8.009
+        },
+        "50": {
+          "trials": 20,
+          "successes": 20,
+          "success_rate": 1.0,
+          "mean_error_pp": 1.875,
+          "spilled_parcels": 0,
+          "trials_with_spills": 0,
+          "missed_pickups": 0,
+          "drops": 0,
+          "unstable": 0,
+          "mean_seconds": 7.617
+        },
+        "75": {
+          "trials": 20,
+          "successes": 20,
+          "success_rate": 1.0,
+          "mean_error_pp": 2.8125,
+          "spilled_parcels": 0,
+          "trials_with_spills": 0,
+          "missed_pickups": 0,
+          "drops": 0,
+          "unstable": 0,
+          "mean_seconds": 9.113
+        }
+      }
+    },
+    {
+      "seed": 379,
+      "feedback": {
+        "trials": 60,
+        "successes": 57,
+        "success_rate": 0.95,
+        "mean_error_pp": 2.8125,
+        "spilled_parcels": 1,
+        "trials_with_spills": 1,
+        "missed_pickups": 0,
+        "drops": 0,
+        "unstable": 0,
+        "mean_seconds": 7.609333333333335
+      },
+      "replayed_scale": {
+        "trials": 60,
+        "successes": 25,
+        "success_rate": 0.4166666666666667,
+        "mean_error_pp": 7.1875,
+        "spilled_parcels": 1,
+        "trials_with_spills": 1,
+        "missed_pickups": 0,
+        "drops": 0,
+        "unstable": 0,
+        "mean_seconds": 8.073333333333332
+      },
+      "by_target_percent": {
+        "25": {
+          "trials": 20,
+          "successes": 20,
+          "success_rate": 1.0,
+          "mean_error_pp": 2.5,
+          "spilled_parcels": 0,
+          "trials_with_spills": 0,
+          "missed_pickups": 0,
+          "drops": 0,
+          "unstable": 0,
+          "mean_seconds": 7.2219999999999995
+        },
+        "50": {
+          "trials": 20,
+          "successes": 17,
+          "success_rate": 0.85,
+          "mean_error_pp": 3.2291666666666665,
+          "spilled_parcels": 1,
+          "trials_with_spills": 1,
+          "missed_pickups": 0,
+          "drops": 0,
+          "unstable": 0,
+          "mean_seconds": 6.821000000000001
+        },
+        "75": {
+          "trials": 20,
+          "successes": 20,
+          "success_rate": 1.0,
+          "mean_error_pp": 2.7083333333333335,
+          "spilled_parcels": 0,
+          "trials_with_spills": 0,
+          "missed_pickups": 0,
+          "drops": 0,
+          "unstable": 0,
+          "mean_seconds": 8.785
+        }
+      }
+    },
+    {
+      "seed": 521,
+      "feedback": {
+        "trials": 60,
+        "successes": 60,
+        "success_rate": 1.0,
+        "mean_error_pp": 2.256944444444444,
+        "spilled_parcels": 0,
+        "trials_with_spills": 0,
+        "missed_pickups": 0,
+        "drops": 0,
+        "unstable": 0,
+        "mean_seconds": 8.648666666666665
+      },
+      "replayed_scale": {
+        "trials": 60,
+        "successes": 26,
+        "success_rate": 0.43333333333333335,
+        "mean_error_pp": 7.152777777777778,
+        "spilled_parcels": 0,
+        "trials_with_spills": 0,
+        "missed_pickups": 0,
+        "drops": 0,
+        "unstable": 0,
+        "mean_seconds": 7.113333333333332
+      },
+      "by_target_percent": {
+        "25": {
+          "trials": 20,
+          "successes": 20,
+          "success_rate": 1.0,
+          "mean_error_pp": 2.395833333333333,
+          "spilled_parcels": 0,
+          "trials_with_spills": 0,
+          "missed_pickups": 0,
+          "drops": 0,
+          "unstable": 0,
+          "mean_seconds": 7.675000000000002
+        },
+        "50": {
+          "trials": 20,
+          "successes": 20,
+          "success_rate": 1.0,
+          "mean_error_pp": 1.7708333333333333,
+          "spilled_parcels": 0,
+          "trials_with_spills": 0,
+          "missed_pickups": 0,
+          "drops": 0,
+          "unstable": 0,
+          "mean_seconds": 8.286
+        },
+        "75": {
+          "trials": 20,
+          "successes": 20,
+          "success_rate": 1.0,
+          "mean_error_pp": 2.6041666666666665,
+          "spilled_parcels": 0,
+          "trials_with_spills": 0,
+          "missed_pickups": 0,
+          "drops": 0,
+          "unstable": 0,
+          "mean_seconds": 9.985
+        }
+      }
+    }
+  ],
+  "mean_success_rate": 0.99,
+  "seed_std": 0.022360679774997918,
+  "selected_wilson_95": [
+    0.9398260695220669,
+    0.9999999999999999
+  ],
+  "legacy": {
+    "trials": 60,
+    "successes": 43,
+    "success_rate": 0.7166666666666667,
+    "mean_error_pp": 2.8819444444444446,
+    "spilled_parcels": 25,
+    "trials_with_spills": 9,
+    "missed_pickups": 0,
+    "drops": 5,
+    "unstable": 0,
+    "mean_seconds": 5.899999999999998
+  },
+  "factor_sweep": {
+    "flow": {
+      "trials": 9,
+      "successes": 9,
+      "success_rate": 1.0,
+      "mean_error_pp": 3.240740740740741,
+      "spilled_parcels": 0,
+      "trials_with_spills": 0,
+      "missed_pickups": 0,
+      "drops": 0,
+      "unstable": 0,
+      "mean_seconds": 8.195555555555554
+    },
+    "starting volume": {
+      "trials": 9,
+      "successes": 9,
+      "success_rate": 1.0,
+      "mean_error_pp": 2.7777777777777772,
+      "spilled_parcels": 0,
+      "trials_with_spills": 0,
+      "missed_pickups": 0,
+      "drops": 0,
+      "unstable": 0,
+      "mean_seconds": 9.055555555555555
+    },
+    "bottle mass": {
+      "trials": 9,
+      "successes": 9,
+      "success_rate": 1.0,
+      "mean_error_pp": 2.314814814814815,
+      "spilled_parcels": 0,
+      "trials_with_spills": 0,
+      "missed_pickups": 0,
+      "drops": 0,
+      "unstable": 0,
+      "mean_seconds": 9.122222222222222
+    },
+    "grip friction": {
+      "trials": 9,
+      "successes": 9,
+      "success_rate": 1.0,
+      "mean_error_pp": 2.7777777777777772,
+      "spilled_parcels": 0,
+      "trials_with_spills": 0,
+      "missed_pickups": 0,
+      "drops": 0,
+      "unstable": 0,
+      "mean_seconds": 8.871111111111112
+    },
+    "scale delay": {
+      "trials": 9,
+      "successes": 9,
+      "success_rate": 1.0,
+      "mean_error_pp": 1.8518518518518519,
+      "spilled_parcels": 0,
+      "trials_with_spills": 0,
+      "missed_pickups": 0,
+      "drops": 0,
+      "unstable": 0,
+      "mean_seconds": 9.157777777777778
+    },
+    "scale noise": {
+      "trials": 9,
+      "successes": 9,
+      "success_rate": 1.0,
+      "mean_error_pp": 2.314814814814815,
+      "spilled_parcels": 0,
+      "trials_with_spills": 0,
+      "missed_pickups": 0,
+      "drops": 0,
+      "unstable": 0,
+      "mean_seconds": 9.16
+    },
+    "bottle pose": {
+      "trials": 9,
+      "successes": 8,
+      "success_rate": 0.8888888888888888,
+      "mean_error_pp": 3.240740740740741,
+      "spilled_parcels": 0,
+      "trials_with_spills": 0,
+      "missed_pickups": 0,
+      "drops": 1,
+      "unstable": 0,
+      "mean_seconds": 8.38888888888889
+    },
+    "mug pose": {
+      "trials": 9,
+      "successes": 9,
+      "success_rate": 1.0,
+      "mean_error_pp": 2.0833333333333335,
+      "spilled_parcels": 0,
+      "trials_with_spills": 0,
+      "missed_pickups": 0,
+      "drops": 0,
+      "unstable": 0,
+      "mean_seconds": 9.764444444444443
+    },
+    "bottle placement": {
+      "trials": 9,
+      "successes": 9,
+      "success_rate": 1.0,
+      "mean_error_pp": 2.5462962962962963,
+      "spilled_parcels": 0,
+      "trials_with_spills": 0,
+      "missed_pickups": 0,
+      "drops": 0,
+      "unstable": 0,
+      "mean_seconds": 8.902222222222221
+    },
+    "mug placement": {
+      "trials": 9,
+      "successes": 9,
+      "success_rate": 1.0,
+      "mean_error_pp": 2.314814814814815,
+      "spilled_parcels": 0,
+      "trials_with_spills": 0,
+      "missed_pickups": 0,
+      "drops": 0,
+      "unstable": 0,
+      "mean_seconds": 8.615555555555554
+    }
+  },
+  "paired_flow": {
+    "flow speeds up": {
+      "fill_percent": 45.833333333333336,
+      "spilled": 0,
+      "returns_s": [
+        4.18
+      ],
+      "success": true
+    },
+    "flow slows down": {
+      "fill_percent": 47.916666666666664,
+      "spilled": 0,
+      "returns_s": [
+        4.18,
+        7.24,
+        10.44
+      ],
+      "success": true
+    }
+  }
+}

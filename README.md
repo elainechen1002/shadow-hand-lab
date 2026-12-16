@@ -1,6 +1,6 @@
 # Shadow Hand manipulation in MuJoCo
 
-The current task trains the Shadow Hand to pour from a bottle into a cup across multiple starting positions. See the [pouring demo, training, and evaluation](pouring/README.md).
+The current task trains the Shadow Hand to pick up a full bottle from the table and pour until the mug is half full. Both objects start at randomized positions. See the [pouring demo, training, and evaluation](pouring/README.md).
 
 ## Click-dial milestone
 

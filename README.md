@@ -1,6 +1,8 @@
 # Shadow Hand manipulation in MuJoCo
 
-The current task trains the Shadow Hand to pick up a full bottle from the table and pour until the mug is half full. Both objects start at randomized positions. See the [pouring demo, training, and evaluation](pouring/README.md).
+**Touch Circuit** is a four-lane touchscreen rhythm game played by the fixed-wrist Shadow Hand. See the [rhythm demo, checkpoint, and evaluation](rhythm/README.md).
+
+The [pouring task](pouring/README.md) trains the Shadow Hand to pick up a bottle from the table and fill a mug halfway. Both objects start at randomized positions.
 
 ## Click-dial milestone
 

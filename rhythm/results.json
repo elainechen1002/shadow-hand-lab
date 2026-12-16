@@ -1,0 +1,679 @@
+{
+  "physical_checks": {
+    "basics": {
+      "score": {
+        "hits": 8,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 1.5,
+        "return": 15.76
+      },
+      "touches": [
+        {
+          "time": 0.7500000000000006,
+          "finger": 0,
+          "lane": 0,
+          "down": true
+        },
+        {
+          "time": 0.7870000000000006,
+          "finger": 0,
+          "lane": 0,
+          "down": false
+        },
+        {
+          "time": 1.1019999999999894,
+          "finger": 1,
+          "lane": 1,
+          "down": true
+        },
+        {
+          "time": 1.1389999999999854,
+          "finger": 1,
+          "lane": 1,
+          "down": false
+        },
+        {
+          "time": 1.449999999999951,
+          "finger": 2,
+          "lane": 2,
+          "down": true
+        },
+        {
+          "time": 1.486999999999947,
+          "finger": 2,
+          "lane": 2,
+          "down": false
+        },
+        {
+          "time": 1.8019999999999123,
+          "finger": 3,
+          "lane": 3,
+          "down": true
+        },
+        {
+          "time": 1.8389999999999083,
+          "finger": 3,
+          "lane": 3,
+          "down": false
+        },
+        {
+          "time": 2.2029999999998684,
+          "finger": 0,
+          "lane": 0,
+          "down": true
+        },
+        {
+          "time": 2.2029999999998684,
+          "finger": 3,
+          "lane": 3,
+          "down": true
+        },
+        {
+          "time": 2.2379999999998645,
+          "finger": 0,
+          "lane": 0,
+          "down": false
+        },
+        {
+          "time": 2.2379999999998645,
+          "finger": 3,
+          "lane": 3,
+          "down": false
+        },
+        {
+          "time": 2.6309999999998213,
+          "finger": 1,
+          "lane": 1,
+          "down": true
+        },
+        {
+          "time": 2.6309999999998213,
+          "finger": 2,
+          "lane": 2,
+          "down": true
+        },
+        {
+          "time": 2.6659999999998174,
+          "finger": 1,
+          "lane": 1,
+          "down": false
+        },
+        {
+          "time": 2.6659999999998174,
+          "finger": 2,
+          "lane": 2,
+          "down": false
+        }
+      ],
+      "results": [
+        {
+          "index": 0,
+          "outcome": "hit",
+          "time": 0.7500000000000006,
+          "finger": 0,
+          "timing_ms": 5.551115123125783e-13,
+          "travel_mm": null
+        },
+        {
+          "index": 1,
+          "outcome": "hit",
+          "time": 1.1019999999999894,
+          "finger": 1,
+          "timing_ms": 1.9999999999893436,
+          "travel_mm": null
+        },
+        {
+          "index": 2,
+          "outcome": "hit",
+          "time": 1.449999999999951,
+          "finger": 2,
+          "timing_ms": -4.884981308350689e-11,
+          "travel_mm": null
+        },
+        {
+          "index": 3,
+          "outcome": "hit",
+          "time": 1.8019999999999123,
+          "finger": 3,
+          "timing_ms": 1.9999999999122942,
+          "travel_mm": null
+        },
+        {
+          "index": 4,
+          "outcome": "hit",
+          "time": 2.2029999999998684,
+          "finger": 0,
+          "timing_ms": 2.999999999868219,
+          "travel_mm": null
+        },
+        {
+          "index": 5,
+          "outcome": "hit",
+          "time": 2.2029999999998684,
+          "finger": 3,
+          "timing_ms": 2.999999999868219,
+          "travel_mm": null
+        },
+        {
+          "index": 6,
+          "outcome": "hit",
+          "time": 2.6309999999998213,
+          "finger": 1,
+          "timing_ms": 0.999999999821366,
+          "travel_mm": null
+        },
+        {
+          "index": 7,
+          "outcome": "hit",
+          "time": 2.6309999999998213,
+          "finger": 2,
+          "timing_ms": 0.999999999821366,
+          "travel_mm": null
+        }
+      ],
+      "chord_skew_ms": [
+        0.0,
+        0.0
+      ]
+    },
+    "signature": {
+      "score": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 2.5,
+        "return": 7.8
+      },
+      "touches": [
+        {
+          "time": 0.8220000000000006,
+          "finger": 0,
+          "lane": 0,
+          "down": true
+        },
+        {
+          "time": 1.0819999999999916,
+          "finger": 1,
+          "lane": 1,
+          "down": true
+        },
+        {
+          "time": 1.0819999999999916,
+          "finger": 2,
+          "lane": 2,
+          "down": true
+        },
+        {
+          "time": 1.1189999999999876,
+          "finger": 1,
+          "lane": 1,
+          "down": false
+        },
+        {
+          "time": 1.1189999999999876,
+          "finger": 2,
+          "lane": 2,
+          "down": false
+        },
+        {
+          "time": 1.3639999999999606,
+          "finger": 2,
+          "lane": 2,
+          "down": true
+        },
+        {
+          "time": 1.3979999999999568,
+          "finger": 2,
+          "lane": 2,
+          "down": false
+        },
+        {
+          "time": 1.7579999999999172,
+          "finger": 0,
+          "lane": 0,
+          "down": false
+        }
+      ],
+      "results": [
+        {
+          "index": 0,
+          "outcome": "hit",
+          "time": 1.7399999999999192,
+          "finger": 0,
+          "timing_ms": 2.000000000000668,
+          "travel_mm": null
+        },
+        {
+          "index": 1,
+          "outcome": "hit",
+          "time": 1.0819999999999916,
+          "finger": 1,
+          "timing_ms": 1.999999999991564,
+          "travel_mm": null
+        },
+        {
+          "index": 2,
+          "outcome": "hit",
+          "time": 1.0819999999999916,
+          "finger": 2,
+          "timing_ms": 1.999999999991564,
+          "travel_mm": null
+        },
+        {
+          "index": 3,
+          "outcome": "hit",
+          "time": 1.3639999999999606,
+          "finger": 2,
+          "timing_ms": 3.9999999999604796,
+          "travel_mm": null
+        }
+      ],
+      "index_loaded_ms": 936.0,
+      "ring_lift_ms": 245.0
+    },
+    "flicks": {
+      "score": {
+        "hits": 8,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 3.875,
+        "return": 15.38
+      },
+      "touches": [
+        {
+          "time": 0.7500000000000006,
+          "finger": 0,
+          "lane": 0,
+          "down": true
+        },
+        {
+          "time": 0.9000000000000007,
+          "finger": 0,
+          "lane": 0,
+          "down": false
+        },
+        {
+          "time": 1.0499999999999952,
+          "finger": 1,
+          "lane": 1,
+          "down": true
+        },
+        {
+          "time": 1.2009999999999785,
+          "finger": 1,
+          "lane": 1,
+          "down": false
+        },
+        {
+          "time": 1.3499999999999621,
+          "finger": 3,
+          "lane": 3,
+          "down": true
+        },
+        {
+          "time": 1.4999999999999456,
+          "finger": 3,
+          "lane": 3,
+          "down": false
+        },
+        {
+          "time": 1.6219999999999322,
+          "finger": 2,
+          "lane": 2,
+          "down": true
+        },
+        {
+          "time": 1.7699999999999159,
+          "finger": 2,
+          "lane": 2,
+          "down": false
+        },
+        {
+          "time": 1.8669999999999052,
+          "finger": 0,
+          "lane": 0,
+          "down": true
+        },
+        {
+          "time": 1.867999999999905,
+          "finger": 3,
+          "lane": 3,
+          "down": true
+        },
+        {
+          "time": 1.8969999999999019,
+          "finger": 0,
+          "lane": 0,
+          "down": false
+        },
+        {
+          "time": 1.8979999999999018,
+          "finger": 3,
+          "lane": 3,
+          "down": false
+        },
+        {
+          "time": 2.0559999999998846,
+          "finger": 0,
+          "lane": 0,
+          "down": true
+        },
+        {
+          "time": 2.0849999999998814,
+          "finger": 0,
+          "lane": 0,
+          "down": false
+        },
+        {
+          "time": 2.18799999999987,
+          "finger": 0,
+          "lane": 0,
+          "down": true
+        },
+        {
+          "time": 2.2179999999998667,
+          "finger": 0,
+          "lane": 0,
+          "down": false
+        }
+      ],
+      "results": [
+        {
+          "index": 0,
+          "outcome": "hit",
+          "time": 0.8190000000000006,
+          "finger": 0,
+          "timing_ms": 5.551115123125783e-13,
+          "travel_mm": 7.257787833740537
+        },
+        {
+          "index": 1,
+          "outcome": "hit",
+          "time": 1.1829999999999805,
+          "finger": 1,
+          "timing_ms": -4.884981308350689e-12,
+          "travel_mm": 7.031154526283085
+        },
+        {
+          "index": 2,
+          "outcome": "hit",
+          "time": 1.4189999999999545,
+          "finger": 3,
+          "timing_ms": -3.7969627442180354e-11,
+          "travel_mm": 7.164966806236461
+        },
+        {
+          "index": 3,
+          "outcome": "hit",
+          "time": 1.7539999999999176,
+          "finger": 2,
+          "timing_ms": 1.9999999999320561,
+          "travel_mm": 7.049963685770266
+        },
+        {
+          "index": 4,
+          "outcome": "hit",
+          "time": 1.8669999999999052,
+          "finger": 0,
+          "timing_ms": 6.999999999905082,
+          "travel_mm": null
+        },
+        {
+          "index": 5,
+          "outcome": "hit",
+          "time": 1.867999999999905,
+          "finger": 3,
+          "timing_ms": 7.999999999904972,
+          "travel_mm": null
+        },
+        {
+          "index": 6,
+          "outcome": "hit",
+          "time": 2.0559999999998846,
+          "finger": 0,
+          "timing_ms": 5.999999999884764,
+          "travel_mm": null
+        },
+        {
+          "index": 7,
+          "outcome": "hit",
+          "time": 2.18799999999987,
+          "finger": 0,
+          "timing_ms": 7.999999999869889,
+          "travel_mm": null
+        }
+      ]
+    },
+    "contact_disabled": {
+      "score": {
+        "hits": 0,
+        "misses": 4,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": null,
+        "return": -4.0
+      }
+    },
+    "lift_required": {
+      "score": {
+        "hits": 1,
+        "misses": 1,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 2.0,
+        "return": 0.96
+      }
+    },
+    "early_hold_release": {
+      "score": {
+        "hits": 0,
+        "misses": 1,
+        "extra_touches": 0,
+        "broken_holds": 1,
+        "failed_flicks": 0,
+        "timing_mae_ms": null,
+        "return": -1.6
+      }
+    },
+    "wrong_flick_direction": {
+      "score": {
+        "hits": 0,
+        "misses": 1,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 1,
+        "timing_mae_ms": null,
+        "return": -1.4
+      }
+    }
+  },
+  "checkpoint_signature": {
+    "hits": 4,
+    "misses": 0,
+    "extra_touches": 0,
+    "broken_holds": 0,
+    "failed_flicks": 0,
+    "timing_mae_ms": 1.75,
+    "return": 7.86
+  },
+  "held_out": {
+    "untrained": {
+      "100": {
+        "charts": 4,
+        "notes": 89,
+        "hits": 85,
+        "misses": 4,
+        "extra_touches": 2,
+        "broken_holds": 0,
+        "failed_flicks": 4,
+        "timing_mae_ms": 6.576,
+        "timing_p95_ms": 10.0,
+        "failures": {
+          "flick/failed_flick": 4
+        },
+        "flick_failures": {
+          "away/timed out": 2,
+          "toward/contact lost": 2
+        }
+      },
+      "145": {
+        "charts": 4,
+        "notes": 87,
+        "hits": 82,
+        "misses": 5,
+        "extra_touches": 2,
+        "broken_holds": 0,
+        "failed_flicks": 5,
+        "timing_mae_ms": 7.485,
+        "timing_p95_ms": 12.207,
+        "failures": {
+          "flick/failed_flick": 5
+        },
+        "flick_failures": {
+          "away/timed out": 3,
+          "toward/contact lost": 2
+        }
+      },
+      "185": {
+        "charts": 4,
+        "notes": 96,
+        "hits": 91,
+        "misses": 5,
+        "extra_touches": 2,
+        "broken_holds": 0,
+        "failed_flicks": 5,
+        "timing_mae_ms": 7.466,
+        "timing_p95_ms": 12.378,
+        "failures": {
+          "flick/failed_flick": 5
+        },
+        "flick_failures": {
+          "away/timed out": 3,
+          "toward/contact lost": 2
+        }
+      }
+    },
+    "trained": {
+      "100": {
+        "charts": 4,
+        "notes": 89,
+        "hits": 86,
+        "misses": 3,
+        "extra_touches": 1,
+        "broken_holds": 0,
+        "failed_flicks": 3,
+        "timing_mae_ms": 1.465,
+        "timing_p95_ms": 3.0,
+        "failures": {
+          "flick/failed_flick": 3
+        },
+        "flick_failures": {
+          "away/timed out": 2,
+          "toward/contact lost": 1
+        }
+      },
+      "145": {
+        "charts": 4,
+        "notes": 87,
+        "hits": 84,
+        "misses": 3,
+        "extra_touches": 1,
+        "broken_holds": 0,
+        "failed_flicks": 3,
+        "timing_mae_ms": 2.011,
+        "timing_p95_ms": 5.028,
+        "failures": {
+          "flick/failed_flick": 3
+        },
+        "flick_failures": {
+          "away/timed out": 2,
+          "toward/contact lost": 1
+        }
+      },
+      "185": {
+        "charts": 4,
+        "notes": 96,
+        "hits": 92,
+        "misses": 4,
+        "extra_touches": 2,
+        "broken_holds": 0,
+        "failed_flicks": 4,
+        "timing_mae_ms": 2.17,
+        "timing_p95_ms": 5.891,
+        "failures": {
+          "flick/failed_flick": 4
+        },
+        "flick_failures": {
+          "away/timed out": 2,
+          "toward/contact lost": 2
+        }
+      }
+    },
+    "scripted": {
+      "100": {
+        "charts": 4,
+        "notes": 89,
+        "hits": 87,
+        "misses": 2,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 2,
+        "timing_mae_ms": 4.943,
+        "timing_p95_ms": 8.0,
+        "failures": {
+          "flick/failed_flick": 2
+        },
+        "flick_failures": {
+          "away/contact lost": 2
+        }
+      },
+      "145": {
+        "charts": 4,
+        "notes": 87,
+        "hits": 84,
+        "misses": 3,
+        "extra_touches": 1,
+        "broken_holds": 0,
+        "failed_flicks": 3,
+        "timing_mae_ms": 4.497,
+        "timing_p95_ms": 8.091,
+        "failures": {
+          "flick/failed_flick": 3
+        },
+        "flick_failures": {
+          "away/contact lost": 1,
+          "away/timed out": 1,
+          "toward/contact lost": 1
+        }
+      },
+      "185": {
+        "charts": 4,
+        "notes": 96,
+        "hits": 92,
+        "misses": 4,
+        "extra_touches": 2,
+        "broken_holds": 0,
+        "failed_flicks": 4,
+        "timing_mae_ms": 4.673,
+        "timing_p95_ms": 8.754,
+        "failures": {
+          "flick/failed_flick": 4
+        },
+        "flick_failures": {
+          "away/contact lost": 1,
+          "toward/contact lost": 2,
+          "away/timed out": 1
+        }
+      }
+    }
+  }
+}

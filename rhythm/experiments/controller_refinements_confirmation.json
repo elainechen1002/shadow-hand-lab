@@ -1,0 +1,257 @@
+{
+  "factors": {
+    "nominal": {},
+    "grippy": {
+      "friction": 1.25
+    },
+    "grippy_soft": {
+      "friction": 1.25,
+      "wrist_stiffness": 0.8
+    },
+    "grippy_firm": {
+      "friction": 1.25,
+      "wrist_stiffness": 1.25
+    }
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05
+        }
+      },
+      "window": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036
+        }
+      },
+      "retract": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "flick_retract_rad": 0.0
+        }
+      },
+      "combined": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0
+        }
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05
+        }
+      },
+      "window": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036
+        }
+      },
+      "retract": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "flick_retract_rad": 0.0
+        }
+      },
+      "combined": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0
+        }
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05
+        }
+      },
+      "window": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036
+        }
+      },
+      "retract": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "flick_retract_rad": 0.0
+        }
+      },
+      "combined": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0
+        }
+      }
+    }
+  },
+  "phrases": {
+    "standard": 4,
+    "opposed_flicks": 4,
+    "hold_with_flicks": 4,
+    "flick_repeats": 4,
+    "staggered_flicks": 5,
+    "two_holds": 5,
+    "variable_repeats": 5,
+    "wide_chords": 5
+  },
+  "seeds": {
+    "standard": {
+      "100": [
+        9040000,
+        9040001,
+        9040002
+      ],
+      "145": [
+        9044500,
+        9044501,
+        9044502
+      ],
+      "185": [
+        9048500,
+        9048501,
+        9048502
+      ]
+    },
+    "opposed_flicks": {
+      "100": [
+        9140000,
+        9140001,
+        9140002
+      ],
+      "145": [
+        9144500,
+        9144501,
+        9144502
+      ],
+      "185": [
+        9148500,
+        9148501,
+        9148502
+      ]
+    },
+    "hold_with_flicks": {
+      "100": [
+        9240000,
+        9240001,
+        9240002
+      ],
+      "145": [
+        9244500,
+        9244501,
+        9244502
+      ],
+      "185": [
+        9248500,
+        9248501,
+        9248502
+      ]
+    },
+    "flick_repeats": {
+      "100": [
+        9340000,
+        9340001,
+        9340002
+      ],
+      "145": [
+        9344500,
+        9344501,
+        9344502
+      ],
+      "185": [
+        9348500,
+        9348501,
+        9348502
+      ]
+    },
+    "staggered_flicks": {
+      "100": [
+        9440000,
+        9440001,
+        9440002
+      ],
+      "145": [
+        9444500,
+        9444501,
+        9444502
+      ],
+      "185": [
+        9448500,
+        9448501,
+        9448502
+      ]
+    },
+    "two_holds": {
+      "100": [
+        9540000,
+        9540001,
+        9540002
+      ],
+      "145": [
+        9544500,
+        9544501,
+        9544502
+      ],
+      "185": [
+        9548500,
+        9548501,
+        9548502
+      ]
+    },
+    "variable_repeats": {
+      "100": [
+        9640000,
+        9640001,
+        9640002
+      ],
+      "145": [
+        9644500,
+        9644501,
+        9644502
+      ],
+      "185": [
+        9648500,
+        9648501,
+        9648502
+      ]
+    },
+    "wide_chords": {
+      "100": [
+        9740000,
+        9740001,
+        9740002
+      ],
+      "145": [
+        9744500,
+        9744501,
+        9744502
+      ],
+      "185": [
+        9748500,
+        9748501,
+        9748502
+      ]
+    }
+  },
+  "bootstrap_seed": 93804
+}

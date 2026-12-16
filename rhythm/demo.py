@@ -9,6 +9,10 @@ import mujoco
 import numpy as np
 
 from .charts import STAGES, generated_chart
+from .dynamics import Dynamics, Factors
+from .experiments.challenge_charts import CHALLENGE_FAMILIES, challenge_chart
+from .experiments.holdout_charts import HOLDOUT_FAMILIES, holdout_chart
+from .experiments.stress_charts import STRESS_FAMILIES, stress_chart
 from .judge import OPEN, TRACKING
 from .model import COLORS, FINGERS
 from .play import Game, FingerPolicy, SCRIPT_WEIGHTS
@@ -209,10 +213,14 @@ def run_window(game, controller, label, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--chart", choices=(*STAGES, "generated"), default="signature")
+    parser.add_argument("--chart", choices=(*STAGES, "generated", *STRESS_FAMILIES, *CHALLENGE_FAMILIES, *HOLDOUT_FAMILIES),
+                        default="signature")
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--bpm", type=int, default=145)
     parser.add_argument("--seed", type=int, default=917401)
+    parser.add_argument("--phrases", type=int)
+    parser.add_argument("--friction-factor", type=float, default=1.)
+    parser.add_argument("--wrist-stiffness-factor", type=float, default=1.)
     parser.add_argument("--speed", type=float, default=1.0)
     parser.add_argument("--headless", action="store_true")
     parser.add_argument("--once", action="store_true")
@@ -221,10 +229,22 @@ def main():
     args = parser.parse_args()
     if not .10 <= args.speed <= 4 or not 60 <= args.bpm <= 220 or not np.isfinite(args.at) or args.at < 0:
         parser.error("Use speed .1–4×, tempo 60–220 BPM, and a nonnegative snapshot time.")
-    chart = (generated_chart(np.random.default_rng(args.seed), args.bpm)
-             if args.chart == "generated" else STAGES[args.chart])
+    if args.seed < 0 or args.phrases is not None and args.phrases < 1:
+        parser.error("Use a nonnegative seed and at least one phrase.")
+    rng = np.random.default_rng(args.seed)
+    if args.chart in STAGES:
+        chart = STAGES[args.chart]
+    elif args.chart == "generated":
+        chart = generated_chart(rng, args.bpm, phrases=args.phrases or 5)
+    elif args.chart in CHALLENGE_FAMILIES:
+        chart = challenge_chart(rng, args.bpm, args.chart, args.phrases or 5)
+    elif args.chart in HOLDOUT_FAMILIES:
+        chart = holdout_chart(rng, args.bpm, args.chart, args.phrases or 4)
+    else:
+        chart = stress_chart(rng, args.bpm, args.chart, args.phrases or 4)
     policy = load_policy(args.checkpoint) if args.checkpoint else FingerPolicy(SCRIPT_WEIGHTS)
     game = Game()
+    Dynamics(game).apply(Factors(args.friction_factor, args.wrist_stiffness_factor))
     if args.headless:
         judge = game.run(chart, policy)
         print(chart.name, json.dumps(judge.score.record()))

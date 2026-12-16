@@ -1,0 +1,34 @@
+{
+  "away_start_tendon_rad": [
+    1.1,
+    1.23
+  ],
+  "away_wait_s": [
+    0.032,
+    0.051
+  ],
+  "repeat_away_wait_s": [
+    0.026,
+    0.046
+  ],
+  "opposed_toward_wrist_gain": [
+    2.6,
+    4.8
+  ],
+  "early_toward_delay_s": [
+    0.008,
+    0.034
+  ],
+  "two_hold_toward_delay_s": [
+    0.008,
+    0.03
+  ],
+  "hold_velocity_gain_s": [
+    0.025,
+    0.08
+  ],
+  "repeat_toward_pressure_rad": [
+    0.006,
+    0.028
+  ]
+}

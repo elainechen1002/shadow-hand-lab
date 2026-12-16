@@ -1,0 +1,109 @@
+{
+  "factors": {
+    "nominal": {},
+    "grippy_soft": {
+      "friction": 1.25,
+      "wrist_stiffness": 0.8
+    }
+  },
+  "phrases": {
+    "mixed_phrases": 4,
+    "parallel_flicks": 4,
+    "opposed_flicks": 4,
+    "two_holds": 4
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-41/checkpoint.json",
+        "parallel_toward_wrist_gain": 2.0,
+        "parallel_away_stagger_s": 0.024,
+        "parallel_away_requires_hold": true
+      },
+      "packaged": {
+        "checkpoint": "rhythm/checkpoint_trained.json"
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-137/checkpoint.json",
+        "parallel_toward_wrist_gain": 2.0,
+        "parallel_away_stagger_s": 0.024,
+        "parallel_away_requires_hold": true
+      },
+      "packaged": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-137.json"
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-509/checkpoint.json",
+        "parallel_toward_wrist_gain": 2.0,
+        "parallel_away_stagger_s": 0.024,
+        "parallel_away_requires_hold": true
+      },
+      "packaged": {
+        "checkpoint": "rhythm/experiments/runs/packaged-controlllers/checkpoint-509.json"
+      }
+    }
+  },
+  "seeds": {
+    "mixed_phrases": {
+      "100": [
+        15530000,
+        15530001
+      ],
+      "145": [
+        15534500,
+        15534501
+      ],
+      "185": [
+        15538500,
+        15538501
+      ]
+    },
+    "parallel_flicks": {
+      "100": [
+        15630000,
+        15630001
+      ],
+      "145": [
+        15634500,
+        15634501
+      ],
+      "185": [
+        15638500,
+        15638501
+      ]
+    },
+    "opposed_flicks": {
+      "100": [
+        15730000,
+        15730001
+      ],
+      "145": [
+        15734500,
+        15734501
+      ],
+      "185": [
+        15738500,
+        15738501
+      ]
+    },
+    "two_holds": {
+      "100": [
+        15830000,
+        15830001
+      ],
+      "145": [
+        15834500,
+        15834501
+      ],
+      "185": [
+        15838500,
+        15838501
+      ]
+    }
+  },
+  "bootstrap_seed": 99128
+}

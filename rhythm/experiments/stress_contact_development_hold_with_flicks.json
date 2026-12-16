@@ -1,0 +1,87 @@
+{
+  "checkpoints": {
+    "saved": "rhythm/checkpoint.json",
+    "137": "rhythm/experiments/checkpoint-seed-137.json",
+    "509": "rhythm/experiments/checkpoint-seed-509.json"
+  },
+  "profiles": {
+    "baseline": {},
+    "refined": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16
+    },
+    "pulse_long": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "hold_flick_preload_rad": 0.1
+    },
+    "away_pulse_35": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "hold_flick_preload_rad": 0.1,
+      "hold_preload_end_s": 0.035,
+      "hold_preload_away_only": true
+    },
+    "away_pulse_55": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "hold_flick_preload_rad": 0.1,
+      "hold_preload_end_s": 0.055,
+      "hold_preload_away_only": true
+    },
+    "away_pulse_55_strong": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "hold_flick_preload_rad": 0.12,
+      "hold_preload_end_s": 0.055,
+      "hold_preload_away_only": true
+    },
+    "away_pulse_75": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "hold_flick_preload_rad": 0.08,
+      "hold_preload_end_s": 0.075,
+      "hold_preload_away_only": true
+    },
+    "away_pulse_55_release": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "hold_flick_preload_rad": 0.1,
+      "hold_preload_end_s": 0.055,
+      "hold_preload_away_only": true,
+      "flick_release_m": 0.007
+    }
+  },
+  "phrases": 4,
+  "chart_seeds": {
+    "100": [
+      2410000,
+      2410001,
+      2410002,
+      2410003,
+      2410004,
+      2410005,
+      2410006
+    ],
+    "145": [
+      2414500,
+      2414501,
+      2414502,
+      2414503,
+      2414504,
+      2414505,
+      2414506
+    ],
+    "185": [
+      2418500,
+      2418501,
+      2418502,
+      2418503,
+      2418504,
+      2418505,
+      2418506
+    ]
+  },
+  "bootstrap_seed": 773031,
+  "chart_family": "hold_with_flicks"
+}

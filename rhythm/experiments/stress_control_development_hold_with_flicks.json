@@ -1,0 +1,86 @@
+{
+  "checkpoints": {
+    "saved": "rhythm/checkpoint.json",
+    "137": "rhythm/experiments/checkpoint-seed-137.json",
+    "509": "rhythm/experiments/checkpoint-seed-509.json"
+  },
+  "profiles": {
+    "baseline": {},
+    "refined": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16
+    },
+    "hold_wrist_08": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "hold_wrist_gain": 0.8
+    },
+    "hold_wrist_15": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "hold_wrist_gain": 1.5
+    },
+    "hold_velocity_010": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "hold_velocity_gain_s": 0.01
+    },
+    "hold_velocity_024": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "hold_velocity_gain_s": 0.024
+    },
+    "hold_pulse_03": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "hold_flick_preload_rad": 0.03
+    },
+    "hold_pulse_06": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "hold_flick_preload_rad": 0.06
+    },
+    "hold_pulse_10": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "hold_flick_preload_rad": 0.1
+    },
+    "release_73": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "flick_release_m": 0.0073
+    }
+  },
+  "phrases": 4,
+  "chart_seeds": {
+    "100": [
+      2410000,
+      2410001,
+      2410002,
+      2410003,
+      2410004,
+      2410005,
+      2410006
+    ],
+    "145": [
+      2414500,
+      2414501,
+      2414502,
+      2414503,
+      2414504,
+      2414505,
+      2414506
+    ],
+    "185": [
+      2418500,
+      2418501,
+      2418502,
+      2418503,
+      2418504,
+      2418505,
+      2418506
+    ]
+  },
+  "bootstrap_seed": 772970,
+  "chart_family": "hold_with_flicks"
+}

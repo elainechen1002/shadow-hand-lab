@@ -1,0 +1,61 @@
+{
+  "checkpoints": {
+    "saved": "rhythm/checkpoint.json",
+    "137": "rhythm/experiments/checkpoint-seed-137.json",
+    "509": "rhythm/experiments/checkpoint-seed-509.json"
+  },
+  "profiles": {
+    "baseline": {},
+    "refined": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16
+    },
+    "release_70": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "flick_release_m": 0.007
+    },
+    "release_73": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "flick_release_m": 0.0073
+    },
+    "release_78": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "flick_release_m": 0.0078
+    }
+  },
+  "phrases": 4,
+  "chart_seeds": {
+    "100": [
+      2510000,
+      2510001,
+      2510002,
+      2510003,
+      2510004,
+      2510005,
+      2510006
+    ],
+    "145": [
+      2514500,
+      2514501,
+      2514502,
+      2514503,
+      2514504,
+      2514505,
+      2514506
+    ],
+    "185": [
+      2518500,
+      2518501,
+      2518502,
+      2518503,
+      2518504,
+      2518505,
+      2518506
+    ]
+  },
+  "bootstrap_seed": 772971,
+  "chart_family": "flick_repeats"
+}

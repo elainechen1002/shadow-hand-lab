@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "method": "episodic cross-entropy policy search with reward from physical contacts",
+  "seed": 137,
+  "iterations": 7,
+  "population": 12,
+  "cases_per_iteration": 3,
+  "episodes": 324,
+  "iteration_scores": [
+    {
+      "iteration": 1,
+      "stage": 2,
+      "best_reward_per_note": 1.95062
+    },
+    {
+      "iteration": 2,
+      "stage": 2,
+      "best_reward_per_note": 1.93853
+    },
+    {
+      "iteration": 3,
+      "stage": 3,
+      "best_reward_per_note": 1.94304
+    },
+    {
+      "iteration": 4,
+      "stage": 3,
+      "best_reward_per_note": 1.74918
+    },
+    {
+      "iteration": 5,
+      "stage": 3,
+      "best_reward_per_note": 1.79975
+    },
+    {
+      "iteration": 6,
+      "stage": 3,
+      "best_reward_per_note": 1.76557
+    },
+    {
+      "iteration": 7,
+      "stage": 3,
+      "best_reward_per_note": 1.85654
+    }
+  ],
+  "validation_reward_per_note": 1.88062,
+  "untrained_validation_reward_per_note": 1.71125,
+  "parameters": {
+    "tap_lead": -0.2900704390629323,
+    "hold_lead": -0.5089648819971184,
+    "toward_lead": 0.43535972241718884,
+    "away_lead": 0.1776342987556533,
+    "tap_dwell": 0.20788465492623676,
+    "joint_feedback": -0.5352444251667632,
+    "velocity_feedback": 0.2402043523633513,
+    "contact_feedback": 0.17067491733283732,
+    "toward_sweep": 0.47994401467928505,
+    "away_sweep": 0.17048483028066175
+  }
+}

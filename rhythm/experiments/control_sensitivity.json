@@ -1,0 +1,167 @@
+{
+  "factors": {
+    "nominal": {},
+    "softer_fingers": {
+      "finger_gain": 0.82
+    },
+    "firmer_fingers": {
+      "finger_gain": 1.18
+    },
+    "fast_control": {
+      "control_steps": 3
+    },
+    "slow_control": {
+      "control_steps": 6
+    },
+    "firm_slow": {
+      "finger_gain": 1.18,
+      "control_steps": 6
+    },
+    "soft_fast": {
+      "finger_gain": 0.82,
+      "control_steps": 3
+    }
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        }
+      },
+      "fixed": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-41/checkpoint.json"
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        }
+      },
+      "fixed": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-137/checkpoint.json"
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        }
+      },
+      "fixed": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-509/checkpoint.json"
+      }
+    }
+  },
+  "phrases": {
+    "standard": 4,
+    "flick_repeats": 4,
+    "hold_with_flicks": 4,
+    "staggered_flicks": 4,
+    "two_holds": 4,
+    "parallel_flicks": 4
+  },
+  "seeds": {
+    "standard": {
+      "100": [
+        16180000,
+        16180001
+      ],
+      "145": [
+        16184500,
+        16184501
+      ],
+      "185": [
+        16188500,
+        16188501
+      ]
+    },
+    "flick_repeats": {
+      "100": [
+        16280000,
+        16280001
+      ],
+      "145": [
+        16284500,
+        16284501
+      ],
+      "185": [
+        16288500,
+        16288501
+      ]
+    },
+    "hold_with_flicks": {
+      "100": [
+        16380000,
+        16380001
+      ],
+      "145": [
+        16384500,
+        16384501
+      ],
+      "185": [
+        16388500,
+        16388501
+      ]
+    },
+    "staggered_flicks": {
+      "100": [
+        16480000,
+        16480001
+      ],
+      "145": [
+        16484500,
+        16484501
+      ],
+      "185": [
+        16488500,
+        16488501
+      ]
+    },
+    "two_holds": {
+      "100": [
+        16580000,
+        16580001
+      ],
+      "145": [
+        16584500,
+        16584501
+      ],
+      "185": [
+        16588500,
+        16588501
+      ]
+    },
+    "parallel_flicks": {
+      "100": [
+        16680000,
+        16680001
+      ],
+      "145": [
+        16684500,
+        16684501
+      ],
+      "185": [
+        16688500,
+        16688501
+      ]
+    }
+  },
+  "bootstrap_seed": 99808
+}

@@ -1,0 +1,143 @@
+{
+  "factors": {
+    "nominal": {},
+    "half_step": {
+      "timestep_s": 0.0005
+    },
+    "quarter_step": {
+      "timestep_s": 0.00025
+    },
+    "half_step_grippy_soft": {
+      "timestep_s": 0.0005,
+      "friction": 1.25,
+      "wrist_stiffness": 0.8
+    }
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        }
+      },
+      "fixed": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-41/checkpoint.json"
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        }
+      },
+      "fixed": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-137/checkpoint.json"
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        }
+      },
+      "fixed": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-509/checkpoint.json"
+      }
+    }
+  },
+  "phrases": {
+    "standard": 4,
+    "flick_repeats": 4,
+    "hold_with_flicks": 4,
+    "parallel_flicks": 4,
+    "mixed_phrases": 3
+  },
+  "seeds": {
+    "standard": {
+      "100": [
+        16830000,
+        16830001
+      ],
+      "145": [
+        16834500,
+        16834501
+      ],
+      "185": [
+        16838500,
+        16838501
+      ]
+    },
+    "flick_repeats": {
+      "100": [
+        16930000,
+        16930001
+      ],
+      "145": [
+        16934500,
+        16934501
+      ],
+      "185": [
+        16938500,
+        16938501
+      ]
+    },
+    "hold_with_flicks": {
+      "100": [
+        17030000,
+        17030001
+      ],
+      "145": [
+        17034500,
+        17034501
+      ],
+      "185": [
+        17038500,
+        17038501
+      ]
+    },
+    "parallel_flicks": {
+      "100": [
+        17130000,
+        17130001
+      ],
+      "145": [
+        17134500,
+        17134501
+      ],
+      "185": [
+        17138500,
+        17138501
+      ]
+    },
+    "mixed_phrases": {
+      "100": [
+        17230000,
+        17230001
+      ],
+      "145": [
+        17234500,
+        17234501
+      ],
+      "185": [
+        17238500,
+        17238501
+      ]
+    }
+  },
+  "bootstrap_seed": 99808
+}

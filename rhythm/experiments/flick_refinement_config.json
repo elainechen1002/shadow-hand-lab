@@ -1,0 +1,103 @@
+{
+  "checkpoints": {
+    "saved": "rhythm/checkpoint.json",
+    "137": "rhythm/experiments/checkpoint-seed-137.json",
+    "509": "rhythm/experiments/checkpoint-seed-509.json"
+  },
+  "profiles": {
+    "baseline": {},
+    "fixed": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.25
+    },
+    "start_116": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16
+    },
+    "start_120": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.2
+    },
+    "prep_175": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.25,
+      "away_prep_tendon_rad": 1.75
+    },
+    "prep_163": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.25,
+      "away_prep_tendon_rad": 1.63
+    },
+    "endpoint_23": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.25,
+      "away_end_tendon_rad": 0.23
+    },
+    "wait_30": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.25,
+      "away_wait_s": 0.03
+    },
+    "wait_54": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.25,
+      "away_wait_s": 0.054
+    },
+    "release_126": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.25,
+      "away_release_s": 0.126
+    },
+    "release_155": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.25,
+      "away_release_s": 0.155
+    },
+    "toward_82": {
+      "toward_min_s": 0.082,
+      "away_start_tendon_rad": 1.25
+    },
+    "hold_105": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.25,
+      "hold_flexion_rad": 0.105
+    },
+    "hold_115": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.25,
+      "hold_flexion_rad": 0.115
+    }
+  },
+  "phrases": 6,
+  "chart_seeds": {
+    "100": [
+      1875000,
+      1875001,
+      1875002,
+      1875003,
+      1875004,
+      1875005
+    ],
+    "145": [
+      1879500,
+      1879501,
+      1879502,
+      1879503,
+      1879504,
+      1879505,
+      794510
+    ],
+    "185": [
+      1883500,
+      1883501,
+      1883502,
+      1883503,
+      1883504,
+      1883505,
+      1661500,
+      1661501,
+      1661508
+    ]
+  },
+  "bootstrap_seed": 997261
+}

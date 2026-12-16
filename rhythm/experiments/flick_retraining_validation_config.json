@@ -1,0 +1,68 @@
+{
+  "checkpoints": {
+    "saved": "rhythm/checkpoint.json",
+    "137": "rhythm/experiments/checkpoint-seed-137.json",
+    "509": "rhythm/experiments/checkpoint-seed-509.json"
+  },
+  "profiles": {
+    "baseline": {},
+    "retargeted": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.25
+    },
+    "retrained": {}
+  },
+  "phrases": 6,
+  "chart_seeds": {
+    "100": [
+      1653000,
+      1653001,
+      1653002,
+      1653003,
+      1653004,
+      1653005,
+      1653006,
+      1653007,
+      1653008,
+      1653009,
+      1653010,
+      1653011
+    ],
+    "145": [
+      1657500,
+      1657501,
+      1657502,
+      1657503,
+      1657504,
+      1657505,
+      1657506,
+      1657507,
+      1657508,
+      1657509,
+      1657510,
+      1657511
+    ],
+    "185": [
+      1661500,
+      1661501,
+      1661502,
+      1661503,
+      1661504,
+      1661505,
+      1661506,
+      1661507,
+      1661508,
+      1661509,
+      1661510,
+      1661511
+    ]
+  },
+  "bootstrap_seed": 831293,
+  "checkpoint_overrides": {
+    "retrained": {
+      "saved": "rhythm/experiments/runs/flick-train-41/checkpoint.json",
+      "137": "rhythm/experiments/runs/flick-train-137/checkpoint.json",
+      "509": "rhythm/experiments/runs/flick-train-509/checkpoint.json"
+    }
+  }
+}

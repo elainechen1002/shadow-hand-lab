@@ -1,0 +1,289 @@
+{
+  "factors": {
+    "nominal": {},
+    "grippy_soft": {
+      "friction": 1.25,
+      "wrist_stiffness": 0.8
+    },
+    "slick": {
+      "friction": 0.75
+    }
+  },
+  "phrases": {
+    "mixed_phrases": 4,
+    "parallel_flicks": 4
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        }
+      },
+      "stagger_8": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_stagger_s": 0.008
+      },
+      "stagger_16": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_stagger_s": 0.016
+      },
+      "stagger_24": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_stagger_s": 0.024
+      },
+      "stagger_-16": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_stagger_s": -0.016
+      },
+      "wrist_2": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_toward_wrist_gain": 2.0
+      },
+      "wrist_35": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_toward_wrist_gain": 3.5
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        }
+      },
+      "stagger_8": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_stagger_s": 0.008
+      },
+      "stagger_16": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_stagger_s": 0.016
+      },
+      "stagger_24": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_stagger_s": 0.024
+      },
+      "stagger_-16": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_stagger_s": -0.016
+      },
+      "wrist_2": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_toward_wrist_gain": 2.0
+      },
+      "wrist_35": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_toward_wrist_gain": 3.5
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        }
+      },
+      "stagger_8": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_stagger_s": 0.008
+      },
+      "stagger_16": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_stagger_s": 0.016
+      },
+      "stagger_24": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_stagger_s": 0.024
+      },
+      "stagger_-16": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_stagger_s": -0.016
+      },
+      "wrist_2": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_toward_wrist_gain": 2.0
+      },
+      "wrist_35": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        },
+        "parallel_toward_wrist_gain": 3.5
+      }
+    }
+  },
+  "seeds": {
+    "mixed_phrases": {
+      "100": [
+        14650000,
+        14650001,
+        14650002
+      ],
+      "145": [
+        14654500,
+        14654501,
+        14654502
+      ],
+      "185": [
+        14658500,
+        14658501,
+        14658502
+      ]
+    },
+    "parallel_flicks": {
+      "100": [
+        14750000,
+        14750001,
+        14750002
+      ],
+      "145": [
+        14754500,
+        14754501,
+        14754502
+      ],
+      "185": [
+        14758500,
+        14758501,
+        14758502
+      ]
+    }
+  },
+  "bootstrap_seed": 99128
+}

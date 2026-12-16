@@ -1,0 +1,592 @@
+{
+  "settings": {
+    "baseline_hash": "3a4925b5589820d82ce599d8f932dea49797e43ee7aca78e586989e5cfd96e12",
+    "training_seeds": [
+      137,
+      509
+    ],
+    "toward_min_s": 0.07,
+    "training": {
+      "iterations": 7,
+      "population": 12,
+      "cases": 3
+    },
+    "charts": {
+      "100": [
+        741000,
+        741001,
+        741002,
+        741003,
+        741004,
+        741005,
+        741006,
+        741007
+      ],
+      "145": [
+        741450,
+        741451,
+        741452,
+        741453,
+        741454,
+        741455,
+        741456,
+        741457
+      ],
+      "185": [
+        741850,
+        741851,
+        741852,
+        741853,
+        741854,
+        741855,
+        741856,
+        741857
+      ]
+    }
+  },
+  "runs": {
+    "saved": {
+      "checkpoint_sha256": "3a4925b5589820d82ce599d8f932dea49797e43ee7aca78e586989e5cfd96e12",
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "contact_disabled": {
+        "hits": 0,
+        "misses": 4,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": null,
+        "return": -4.0
+      },
+      "held_out": {
+        "learned": {
+          "100": {
+            "charts": 8,
+            "notes": 184,
+            "hits": 177,
+            "misses": 7,
+            "extra_touches": 7,
+            "broken_holds": 0,
+            "failed_flicks": 7,
+            "timing_mae_ms": 1.881,
+            "timing_p95_ms": 4.2,
+            "wrist_pitch_deg": [
+              -3.256,
+              0.043
+            ],
+            "failures": {
+              "flick/failed_flick": 7
+            },
+            "flick_failures": {
+              "toward/contact lost": 4,
+              "away/timed out": 3
+            }
+          },
+          "145": {
+            "charts": 8,
+            "notes": 182,
+            "hits": 177,
+            "misses": 5,
+            "extra_touches": 3,
+            "broken_holds": 0,
+            "failed_flicks": 5,
+            "timing_mae_ms": 2.51,
+            "timing_p95_ms": 6.428,
+            "wrist_pitch_deg": [
+              -3.32,
+              0.042
+            ],
+            "failures": {
+              "flick/failed_flick": 5
+            },
+            "flick_failures": {
+              "away/timed out": 2,
+              "toward/contact lost": 3
+            }
+          },
+          "185": {
+            "charts": 8,
+            "notes": 177,
+            "hits": 170,
+            "misses": 7,
+            "extra_touches": 6,
+            "broken_holds": 0,
+            "failed_flicks": 7,
+            "timing_mae_ms": 2.786,
+            "timing_p95_ms": 7.681,
+            "wrist_pitch_deg": [
+              -3.178,
+              0.041
+            ],
+            "failures": {
+              "flick/failed_flick": 7
+            },
+            "flick_failures": {
+              "away/timed out": 4,
+              "toward/contact lost": 3
+            }
+          }
+        },
+        "minimum_toward_sweep": {
+          "100": {
+            "charts": 8,
+            "notes": 184,
+            "hits": 180,
+            "misses": 4,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 4,
+            "timing_mae_ms": 1.878,
+            "timing_p95_ms": 4.05,
+            "wrist_pitch_deg": [
+              -3.256,
+              0.043
+            ],
+            "failures": {
+              "flick/failed_flick": 4
+            },
+            "flick_failures": {
+              "toward/contact lost": 1,
+              "away/timed out": 3
+            }
+          },
+          "145": {
+            "charts": 8,
+            "notes": 182,
+            "hits": 180,
+            "misses": 2,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 2,
+            "timing_mae_ms": 2.485,
+            "timing_p95_ms": 6.34,
+            "wrist_pitch_deg": [
+              -3.321,
+              0.042
+            ],
+            "failures": {
+              "flick/failed_flick": 2
+            },
+            "flick_failures": {
+              "away/timed out": 2
+            }
+          },
+          "185": {
+            "charts": 8,
+            "notes": 177,
+            "hits": 172,
+            "misses": 5,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 5,
+            "timing_mae_ms": 2.779,
+            "timing_p95_ms": 7.67,
+            "wrist_pitch_deg": [
+              -3.178,
+              0.041
+            ],
+            "failures": {
+              "flick/failed_flick": 5
+            },
+            "flick_failures": {
+              "away/timed out": 4,
+              "toward/contact lost": 1
+            }
+          }
+        }
+      }
+    },
+    "137": {
+      "checkpoint_sha256": "339077d18922e1654aa75671863218653c10bb8d7c23cb1583887f57fcdebc8e",
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.5,
+        "return": 7.96
+      },
+      "contact_disabled": {
+        "hits": 0,
+        "misses": 4,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": null,
+        "return": -4.0
+      },
+      "held_out": {
+        "learned": {
+          "100": {
+            "charts": 8,
+            "notes": 184,
+            "hits": 179,
+            "misses": 5,
+            "extra_touches": 1,
+            "broken_holds": 0,
+            "failed_flicks": 5,
+            "timing_mae_ms": 3.469,
+            "timing_p95_ms": 15.1,
+            "wrist_pitch_deg": [
+              -3.206,
+              0.043
+            ],
+            "failures": {
+              "flick/failed_flick": 5
+            },
+            "flick_failures": {
+              "away/timed out": 4,
+              "toward/contact lost": 1
+            }
+          },
+          "145": {
+            "charts": 8,
+            "notes": 182,
+            "hits": 178,
+            "misses": 4,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 3,
+            "timing_mae_ms": 3.833,
+            "timing_p95_ms": 18.524,
+            "wrist_pitch_deg": [
+              -3.317,
+              0.042
+            ],
+            "failures": {
+              "flick/failed_flick": 3,
+              "tap/miss": 1
+            },
+            "flick_failures": {
+              "away/timed out": 3
+            }
+          },
+          "185": {
+            "charts": 8,
+            "notes": 177,
+            "hits": 172,
+            "misses": 5,
+            "extra_touches": 1,
+            "broken_holds": 0,
+            "failed_flicks": 4,
+            "timing_mae_ms": 4.069,
+            "timing_p95_ms": 20.973,
+            "wrist_pitch_deg": [
+              -3.139,
+              0.034
+            ],
+            "failures": {
+              "flick/failed_flick": 4,
+              "tap/miss": 1
+            },
+            "flick_failures": {
+              "away/timed out": 4
+            }
+          }
+        },
+        "minimum_toward_sweep": {
+          "100": {
+            "charts": 8,
+            "notes": 184,
+            "hits": 180,
+            "misses": 4,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 4,
+            "timing_mae_ms": 3.528,
+            "timing_p95_ms": 15.05,
+            "wrist_pitch_deg": [
+              -3.207,
+              0.043
+            ],
+            "failures": {
+              "flick/failed_flick": 4
+            },
+            "flick_failures": {
+              "away/timed out": 4
+            }
+          },
+          "145": {
+            "charts": 8,
+            "notes": 182,
+            "hits": 178,
+            "misses": 4,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 3,
+            "timing_mae_ms": 3.833,
+            "timing_p95_ms": 18.524,
+            "wrist_pitch_deg": [
+              -3.317,
+              0.042
+            ],
+            "failures": {
+              "flick/failed_flick": 3,
+              "tap/miss": 1
+            },
+            "flick_failures": {
+              "away/timed out": 3
+            }
+          },
+          "185": {
+            "charts": 8,
+            "notes": 177,
+            "hits": 172,
+            "misses": 5,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 4,
+            "timing_mae_ms": 4.027,
+            "timing_p95_ms": 20.973,
+            "wrist_pitch_deg": [
+              -3.14,
+              0.034
+            ],
+            "failures": {
+              "flick/failed_flick": 4,
+              "tap/miss": 1
+            },
+            "flick_failures": {
+              "away/timed out": 4
+            }
+          }
+        }
+      }
+    },
+    "509": {
+      "checkpoint_sha256": "dcfbc2e7969167a39eb5692e5b7879239ec85e091656c4eeacf6610398872d36",
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 1.5,
+        "return": 7.88
+      },
+      "contact_disabled": {
+        "hits": 0,
+        "misses": 4,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": null,
+        "return": -4.0
+      },
+      "held_out": {
+        "learned": {
+          "100": {
+            "charts": 8,
+            "notes": 184,
+            "hits": 179,
+            "misses": 5,
+            "extra_touches": 1,
+            "broken_holds": 1,
+            "failed_flicks": 4,
+            "timing_mae_ms": 2.223,
+            "timing_p95_ms": 5.0,
+            "wrist_pitch_deg": [
+              -3.244,
+              0.043
+            ],
+            "failures": {
+              "flick/failed_flick": 4,
+              "hold/broken_hold": 1
+            },
+            "flick_failures": {
+              "away/timed out": 4
+            }
+          },
+          "145": {
+            "charts": 8,
+            "notes": 182,
+            "hits": 177,
+            "misses": 5,
+            "extra_touches": 4,
+            "broken_holds": 1,
+            "failed_flicks": 3,
+            "timing_mae_ms": 2.56,
+            "timing_p95_ms": 5.862,
+            "wrist_pitch_deg": [
+              -3.356,
+              0.042
+            ],
+            "failures": {
+              "flick/failed_flick": 3,
+              "hold/broken_hold": 1,
+              "tap/miss": 1
+            },
+            "flick_failures": {
+              "away/timed out": 3
+            }
+          },
+          "185": {
+            "charts": 8,
+            "notes": 177,
+            "hits": 172,
+            "misses": 5,
+            "extra_touches": 2,
+            "broken_holds": 0,
+            "failed_flicks": 4,
+            "timing_mae_ms": 3.273,
+            "timing_p95_ms": 11.568,
+            "wrist_pitch_deg": [
+              -3.23,
+              0.034
+            ],
+            "failures": {
+              "flick/failed_flick": 4,
+              "tap/miss": 1
+            },
+            "flick_failures": {
+              "away/timed out": 4
+            }
+          }
+        },
+        "minimum_toward_sweep": {
+          "100": {
+            "charts": 8,
+            "notes": 184,
+            "hits": 179,
+            "misses": 5,
+            "extra_touches": 1,
+            "broken_holds": 1,
+            "failed_flicks": 4,
+            "timing_mae_ms": 2.223,
+            "timing_p95_ms": 5.0,
+            "wrist_pitch_deg": [
+              -3.244,
+              0.043
+            ],
+            "failures": {
+              "flick/failed_flick": 4,
+              "hold/broken_hold": 1
+            },
+            "flick_failures": {
+              "away/timed out": 4
+            }
+          },
+          "145": {
+            "charts": 8,
+            "notes": 182,
+            "hits": 177,
+            "misses": 5,
+            "extra_touches": 1,
+            "broken_holds": 1,
+            "failed_flicks": 3,
+            "timing_mae_ms": 2.56,
+            "timing_p95_ms": 5.862,
+            "wrist_pitch_deg": [
+              -3.357,
+              0.042
+            ],
+            "failures": {
+              "flick/failed_flick": 3,
+              "hold/broken_hold": 1,
+              "tap/miss": 1
+            },
+            "flick_failures": {
+              "away/timed out": 3
+            }
+          },
+          "185": {
+            "charts": 8,
+            "notes": 177,
+            "hits": 171,
+            "misses": 6,
+            "extra_touches": 1,
+            "broken_holds": 1,
+            "failed_flicks": 4,
+            "timing_mae_ms": 3.297,
+            "timing_p95_ms": 11.568,
+            "wrist_pitch_deg": [
+              -3.229,
+              0.034
+            ],
+            "failures": {
+              "flick/failed_flick": 4,
+              "tap/miss": 1,
+              "hold/broken_hold": 1
+            },
+            "flick_failures": {
+              "away/timed out": 4
+            }
+          }
+        }
+      }
+    }
+  },
+  "contact_checks": {
+    "basics": {
+      "hits": 8,
+      "misses": 0,
+      "extra_touches": 0,
+      "broken_holds": 0,
+      "failed_flicks": 0,
+      "timing_mae_ms": 1.875,
+      "return": 15.7
+    },
+    "signature": {
+      "hits": 4,
+      "misses": 0,
+      "extra_touches": 0,
+      "broken_holds": 0,
+      "failed_flicks": 0,
+      "timing_mae_ms": 2.75,
+      "return": 7.78
+    },
+    "flicks": {
+      "hits": 8,
+      "misses": 0,
+      "extra_touches": 0,
+      "broken_holds": 0,
+      "failed_flicks": 0,
+      "timing_mae_ms": 3.875,
+      "return": 15.38
+    },
+    "contact_disabled": {
+      "hits": 0,
+      "misses": 4,
+      "extra_touches": 0,
+      "broken_holds": 0,
+      "failed_flicks": 0,
+      "timing_mae_ms": null,
+      "return": -4.0
+    },
+    "lift_required": {
+      "hits": 1,
+      "misses": 1,
+      "extra_touches": 0,
+      "broken_holds": 0,
+      "failed_flicks": 0,
+      "timing_mae_ms": 1.0,
+      "return": 0.98
+    },
+    "early_hold_release": {
+      "hits": 0,
+      "misses": 1,
+      "extra_touches": 0,
+      "broken_holds": 1,
+      "failed_flicks": 0,
+      "timing_mae_ms": null,
+      "return": -1.6
+    },
+    "wrong_flick_direction": {
+      "hits": 0,
+      "misses": 1,
+      "extra_touches": 0,
+      "broken_holds": 0,
+      "failed_flicks": 1,
+      "timing_mae_ms": null,
+      "return": -1.4
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "parameters": {
+    "tap_lead": -0.3280111568453301,
+    "hold_lead": -0.3999398385103977,
+    "toward_lead": 0.10022696395868623,
+    "away_lead": -0.3877136113681079,
+    "tap_dwell": 0.03727741183204493,
+    "joint_feedback": -0.20289093806691832,
+    "velocity_feedback": 0.03826523224353703,
+    "contact_feedback": -0.18590432142621754,
+    "toward_sweep": 0.5328418829548196,
+    "away_sweep": 0.13022226843367568
+  },
+  "motion": {
+    "toward_min_s": 0.07,
+    "away_start_tendon_rad": 1.15761972462762,
+    "flick_release_m": 0.007,
+    "hold_flick_preload_rad": 0.1,
+    "hold_preload_end_s": 0.12,
+    "hold_preload_away_only": true,
+    "opposed_toward_wrist_gain": 3.5305747421325737,
+    "away_delay_s": 0.008,
+    "repeat_away_wait_s": 0.03786760871097229,
+    "repeat_toward_pressure_rad": 0.015620137901154803,
+    "hold_velocity_gain_s": 0.04851734674006576,
+    "opposed_support_window_s": 0.036,
+    "flick_retract_rad": 0.0,
+    "early_toward_delay_s": 0.02351354705798475,
+    "two_hold_toward_delay_s": 0.016842048825146203,
+    "away_wait_s": 0.04459721027761477
+  },
+  "training_state": "rhythm/experiments/runs/composed-train-learned-137/search_state.json",
+  "training_state_sha256": "491f9e684c4260cdb4ff67b0231544425d461d3001bfd69298fa2f3b2fa77634",
+  "candidate_index": 11,
+  "selection_bank": "rhythm/experiments/runs/composed-rerank/trials/manifest.json",
+  "selection": {
+    "eligible": true,
+    "worst_reward_per_note": 1.421685667752443,
+    "mean_reward_per_note": 1.7052039902280132,
+    "nominal_hits": 586,
+    "nominal_broken_holds": 0
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "parameters": {
+    "tap_lead": -0.27766220762159827,
+    "hold_lead": -0.44222484253826605,
+    "toward_lead": -0.2522771739839926,
+    "away_lead": -0.4984354225638888,
+    "tap_dwell": 0.257207291133974,
+    "joint_feedback": -0.40769599356003694,
+    "velocity_feedback": 0.6153648962759961,
+    "contact_feedback": -0.3142875751014387,
+    "toward_sweep": -0.09573215971975685,
+    "away_sweep": 0.013282806880732478
+  },
+  "motion": {
+    "toward_min_s": 0.07,
+    "away_start_tendon_rad": 1.16,
+    "flick_release_m": 0.007,
+    "hold_flick_preload_rad": 0.1,
+    "hold_preload_end_s": 0.12,
+    "hold_preload_away_only": true,
+    "opposed_toward_wrist_gain": 3.6,
+    "away_delay_s": 0.008,
+    "repeat_away_wait_s": 0.037,
+    "repeat_toward_pressure_rad": 0.015,
+    "hold_velocity_gain_s": 0.05,
+    "opposed_support_window_s": 0.036,
+    "flick_retract_rad": 0.0,
+    "early_toward_delay_s": 0.024,
+    "two_hold_toward_delay_s": 0.016,
+    "away_wait_s": 0.045
+  },
+  "training_state": "rhythm/experiments/runs/composed-train-learned-509/search_state.json",
+  "training_state_sha256": "afb63190537901f07c733ca9f480ca9e60ec0babd4f5f08ade0752b370a5fc41",
+  "candidate_index": 0,
+  "selection_bank": "rhythm/experiments/runs/composed-rerank/trials/manifest.json",
+  "selection": {
+    "eligible": true,
+    "worst_reward_per_note": 1.64,
+    "mean_reward_per_note": 1.7987088762214982,
+    "nominal_hits": 611,
+    "nominal_broken_holds": 0
+  }
+}

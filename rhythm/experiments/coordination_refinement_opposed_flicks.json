@@ -1,0 +1,84 @@
+{
+  "checkpoints": {
+    "saved": "rhythm/checkpoint.json",
+    "137": "rhythm/experiments/checkpoint-seed-137.json",
+    "509": "rhythm/experiments/checkpoint-seed-509.json"
+  },
+  "profiles": {
+    "baseline": {},
+    "refined": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16
+    },
+    "angle_32": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "opposed_toward_wrist_gain": 3.2
+    },
+    "angle_36": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "opposed_toward_wrist_gain": 3.6
+    },
+    "angle_40": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "opposed_toward_wrist_gain": 4.0
+    },
+    "angle_44": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "opposed_toward_wrist_gain": 4.4
+    },
+    "angle_32_release": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "opposed_toward_wrist_gain": 3.2,
+      "flick_release_m": 0.007
+    },
+    "angle_36_release": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "opposed_toward_wrist_gain": 3.6,
+      "flick_release_m": 0.007
+    },
+    "angle_40_release": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "opposed_toward_wrist_gain": 4.0,
+      "flick_release_m": 0.007
+    }
+  },
+  "phrases": 4,
+  "chart_seeds": {
+    "100": [
+      2310000,
+      2310001,
+      2310002,
+      2310003,
+      2310004,
+      2310005,
+      2310006
+    ],
+    "145": [
+      2314500,
+      2314501,
+      2314502,
+      2314503,
+      2314504,
+      2314505,
+      2314506
+    ],
+    "185": [
+      2318500,
+      2318501,
+      2318502,
+      2318503,
+      2318504,
+      2318505,
+      2318506
+    ]
+  },
+  "bootstrap_seed": 773104,
+  "chart_family": "opposed_flicks"
+}

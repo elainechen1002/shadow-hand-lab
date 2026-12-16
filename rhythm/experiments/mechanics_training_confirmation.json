@@ -1,0 +1,174 @@
+{
+  "factors": {
+    "nominal": {},
+    "slick": {
+      "friction": 0.75
+    },
+    "grippy": {
+      "friction": 1.25
+    },
+    "soft": {
+      "wrist_stiffness": 0.8
+    },
+    "firm": {
+      "wrist_stiffness": 1.25
+    },
+    "slick_soft": {
+      "friction": 0.75,
+      "wrist_stiffness": 0.8
+    },
+    "slick_firm": {
+      "friction": 0.75,
+      "wrist_stiffness": 1.25
+    },
+    "grippy_soft": {
+      "friction": 1.25,
+      "wrist_stiffness": 0.8
+    },
+    "grippy_firm": {
+      "friction": 1.25,
+      "wrist_stiffness": 1.25
+    },
+    "interpolated_slick_firm": {
+      "friction": 0.89,
+      "wrist_stiffness": 1.12
+    },
+    "interpolated_grippy_soft": {
+      "friction": 1.11,
+      "wrist_stiffness": 0.91
+    }
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05
+        }
+      },
+      "nominal": {
+        "checkpoint": "rhythm/experiments/runs/mechanics-train-nominal-41/checkpoint.json"
+      },
+      "randomized": {
+        "checkpoint": "rhythm/experiments/runs/mechanics-train-randomized-41/checkpoint.json"
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05
+        }
+      },
+      "nominal": {
+        "checkpoint": "rhythm/experiments/runs/mechanics-train-nominal-137/checkpoint.json"
+      },
+      "randomized": {
+        "checkpoint": "rhythm/experiments/runs/mechanics-train-randomized-137/checkpoint.json"
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05
+        }
+      },
+      "nominal": {
+        "checkpoint": "rhythm/experiments/runs/mechanics-train-nominal-509/checkpoint.json"
+      },
+      "randomized": {
+        "checkpoint": "rhythm/experiments/runs/mechanics-train-randomized-509/checkpoint.json"
+      }
+    }
+  },
+  "phrases": {
+    "standard": 4,
+    "hold_with_flicks": 4,
+    "opposed_flicks": 4,
+    "flick_repeats": 4
+  },
+  "seeds": {
+    "standard": {
+      "100": [
+        8130000,
+        8130001,
+        8130002,
+        8130003
+      ],
+      "145": [
+        8134500,
+        8134501,
+        8134502,
+        8134503
+      ],
+      "185": [
+        8138500,
+        8138501,
+        8138502,
+        8138503
+      ]
+    },
+    "hold_with_flicks": {
+      "100": [
+        8230000,
+        8230001,
+        8230002,
+        8230003
+      ],
+      "145": [
+        8234500,
+        8234501,
+        8234502,
+        8234503
+      ],
+      "185": [
+        8238500,
+        8238501,
+        8238502,
+        8238503
+      ]
+    },
+    "opposed_flicks": {
+      "100": [
+        8330000,
+        8330001,
+        8330002,
+        8330003
+      ],
+      "145": [
+        8334500,
+        8334501,
+        8334502,
+        8334503
+      ],
+      "185": [
+        8338500,
+        8338501,
+        8338502,
+        8338503
+      ]
+    },
+    "flick_repeats": {
+      "100": [
+        8430000,
+        8430001,
+        8430002,
+        8430003
+      ],
+      "145": [
+        8434500,
+        8434501,
+        8434502,
+        8434503
+      ],
+      "185": [
+        8438500,
+        8438501,
+        8438502,
+        8438503
+      ]
+    }
+  },
+  "bootstrap_seed": 91247
+}

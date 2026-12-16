@@ -1,0 +1,216 @@
+{
+  "factors": {
+    "nominal": {},
+    "slick": {
+      "friction": 0.75
+    },
+    "grippy_soft": {
+      "friction": 1.25,
+      "wrist_stiffness": 0.8
+    },
+    "grippy_firm": {
+      "friction": 1.25,
+      "wrist_stiffness": 1.25
+    },
+    "interpolated": {
+      "friction": 1.14,
+      "wrist_stiffness": 0.94
+    }
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        }
+      },
+      "fixed": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-41/checkpoint.json"
+      },
+      "learned": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-learned-41/checkpoint.json"
+      },
+      "reranked": {
+        "checkpoint": "rhythm/experiments/runs/composed-rerank/checkpoint-41.json"
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        }
+      },
+      "fixed": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-137/checkpoint.json"
+      },
+      "learned": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-learned-137/checkpoint.json"
+      },
+      "reranked": {
+        "checkpoint": "rhythm/experiments/runs/composed-rerank/checkpoint-137.json"
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        }
+      },
+      "fixed": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-509/checkpoint.json"
+      },
+      "learned": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-learned-509/checkpoint.json"
+      },
+      "reranked": {
+        "checkpoint": "rhythm/experiments/runs/composed-rerank/checkpoint-509.json"
+      }
+    }
+  },
+  "phrases": {
+    "standard": 4,
+    "flick_repeats": 4,
+    "hold_with_flicks": 4,
+    "staggered_flicks": 5,
+    "two_holds": 5,
+    "mixed_phrases": 4,
+    "parallel_flicks": 4
+  },
+  "seeds": {
+    "standard": {
+      "100": [
+        17520000,
+        17520001,
+        17520002
+      ],
+      "145": [
+        17524500,
+        17524501,
+        17524502
+      ],
+      "185": [
+        17528500,
+        17528501,
+        17528502
+      ]
+    },
+    "flick_repeats": {
+      "100": [
+        17620000,
+        17620001,
+        17620002
+      ],
+      "145": [
+        17624500,
+        17624501,
+        17624502
+      ],
+      "185": [
+        17628500,
+        17628501,
+        17628502
+      ]
+    },
+    "hold_with_flicks": {
+      "100": [
+        17720000,
+        17720001,
+        17720002
+      ],
+      "145": [
+        17724500,
+        17724501,
+        17724502
+      ],
+      "185": [
+        17728500,
+        17728501,
+        17728502
+      ]
+    },
+    "staggered_flicks": {
+      "100": [
+        17820000,
+        17820001,
+        17820002
+      ],
+      "145": [
+        17824500,
+        17824501,
+        17824502
+      ],
+      "185": [
+        17828500,
+        17828501,
+        17828502
+      ]
+    },
+    "two_holds": {
+      "100": [
+        17920000,
+        17920001,
+        17920002
+      ],
+      "145": [
+        17924500,
+        17924501,
+        17924502
+      ],
+      "185": [
+        17928500,
+        17928501,
+        17928502
+      ]
+    },
+    "mixed_phrases": {
+      "100": [
+        18020000,
+        18020001,
+        18020002
+      ],
+      "145": [
+        18024500,
+        18024501,
+        18024502
+      ],
+      "185": [
+        18028500,
+        18028501,
+        18028502
+      ]
+    },
+    "parallel_flicks": {
+      "100": [
+        18120000,
+        18120001,
+        18120002
+      ],
+      "145": [
+        18124500,
+        18124501,
+        18124502
+      ],
+      "185": [
+        18128500,
+        18128501,
+        18128502
+      ]
+    }
+  },
+  "bootstrap_seed": 99808
+}

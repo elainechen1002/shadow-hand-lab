@@ -1,0 +1,63 @@
+{
+  "checkpoints": {
+    "saved": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+    "137": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+    "509": "rhythm/experiments/runs/fast-train-509/checkpoint.json"
+  },
+  "profiles": {
+    "baseline": {},
+    "constant": {
+      "hold_flexion_rad": 0.11
+    },
+    "away_preload": {
+      "hold_flick_preload_rad": 0.125
+    },
+    "velocity_25": {
+      "hold_velocity_gain_s": 0.025
+    },
+    "velocity_50": {
+      "hold_velocity_gain_s": 0.05
+    },
+    "velocity_80": {
+      "hold_velocity_gain_s": 0.08
+    }
+  },
+  "phrases": 4,
+  "chart_seeds": {
+    "100": [
+      6330000,
+      6330001,
+      6330002,
+      6330003,
+      6330004,
+      6330005,
+      6330006,
+      6330007,
+      6010000,
+      6010006
+    ],
+    "145": [
+      6334500,
+      6334501,
+      6334502,
+      6334503,
+      6334504,
+      6334505,
+      6334506,
+      6334507,
+      6014503
+    ],
+    "185": [
+      6338500,
+      6338501,
+      6338502,
+      6338503,
+      6338504,
+      6338505,
+      6338506,
+      6338507
+    ]
+  },
+  "bootstrap_seed": 761006,
+  "chart_family": "hold_with_flicks"
+}

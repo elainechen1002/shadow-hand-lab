@@ -1,0 +1,76 @@
+{
+  "checkpoints": {
+    "saved": "rhythm/checkpoint.json",
+    "137": "rhythm/experiments/checkpoint-seed-137.json",
+    "509": "rhythm/experiments/checkpoint-seed-509.json"
+  },
+  "profiles": {
+    "baseline": {},
+    "refined": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16
+    },
+    "toward_early_12": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "opposed_stagger_s": 0.012
+    },
+    "toward_early_24": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "opposed_stagger_s": 0.024
+    },
+    "toward_early_32": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "opposed_stagger_s": 0.032
+    },
+    "away_early_16": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "opposed_stagger_s": -0.016
+    },
+    "away_early_28": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "opposed_stagger_s": -0.028
+    },
+    "release_73": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "flick_release_m": 0.0073
+    }
+  },
+  "phrases": 4,
+  "chart_seeds": {
+    "100": [
+      2310000,
+      2310001,
+      2310002,
+      2310003,
+      2310004,
+      2310005,
+      2310006
+    ],
+    "145": [
+      2314500,
+      2314501,
+      2314502,
+      2314503,
+      2314504,
+      2314505,
+      2314506
+    ],
+    "185": [
+      2318500,
+      2318501,
+      2318502,
+      2318503,
+      2318504,
+      2318505,
+      2318506
+    ]
+  },
+  "bootstrap_seed": 772969,
+  "chart_family": "opposed_flicks"
+}

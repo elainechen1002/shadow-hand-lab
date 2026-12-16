@@ -1,53 +1,156 @@
 """Train a structured contact-feedback policy with episodic cross-entropy RL."""
 
 import argparse
+from dataclasses import asdict
+from hashlib import sha256
 import json
 from pathlib import Path
+import shlex
+import sys
 
+import mujoco
 import numpy as np
 
-from .charts import TRAIN_TEMPOS, generated_chart
+from .charts import STAGES, TRAIN_TEMPOS, generated_chart
+from .dynamics import Dynamics, Factors
+from .motion_search import MotionSearch
 from .play import FingerPolicy, Game, PARAMETERS
+from .training_domain import Domain
 
 
 CHECKPOINT = Path(__file__).with_name("checkpoint.json")
-VERSION = 1
+VERSION = 2
 
 
 def load_policy(path):
     record = json.loads(Path(path).read_text())
-    if record.get("version") != VERSION or set(record["parameters"]) != set(PARAMETERS):
+    if record.get("version") not in (1, VERSION) or set(record.get("parameters", {})) != set(PARAMETERS):
         raise ValueError("Incompatible rhythm checkpoint.")
-    return FingerPolicy([record["parameters"][name] for name in PARAMETERS])
+    return FingerPolicy([record["parameters"][name] for name in PARAMETERS]).configure_flicks(record.get("motion", {}))
 
 
-def batch(rng, cases, stage):
-    return tuple(generated_chart(rng, int(rng.choice(TRAIN_TEMPOS)), stage, phrases=4)
-                 for _ in range(cases))
+def save(path, record):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".partial")
+    temporary.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n")
+    temporary.replace(path)
 
 
-def train(seed, iterations, population, cases):
+def batch(rng, cases, stage, suite="standard", tempos=TRAIN_TEMPOS):
+    if suite == "standard" or stage == 2:
+        return tuple(generated_chart(rng, int(rng.choice(tempos)), stage, phrases=4)
+                     for _ in range(cases))
+    from .experiments.stress_charts import STRESS_FAMILIES, stress_chart
+
+    available = ("standard", *STRESS_FAMILIES)
+    if suite == "composed":
+        from .experiments.challenge_charts import CHALLENGE_FAMILIES, challenge_chart
+
+        available += CHALLENGE_FAMILIES
+    families = np.resize(available, cases)
+    rng.shuffle(families)
+    charts = []
+    for family in families:
+        bpm = int(rng.choice(tempos))
+        if family == "standard":
+            chart = generated_chart(rng, bpm, stage, phrases=4)
+        elif family in STRESS_FAMILIES:
+            chart = stress_chart(rng, bpm, family, phrases=4)
+        else:
+            chart = challenge_chart(rng, bpm, family, phrases=4)
+        charts.append(chart)
+    return tuple(charts)
+
+
+def train(seed, iterations, population, cases, *, motion=None, state_path=None,
+          suite="standard", start_weights=None, tempos=TRAIN_TEMPOS, domain=None, motion_bounds=None):
+    motion = {} if motion is None else motion
     rng = np.random.default_rng(seed)
-    validation = batch(np.random.default_rng(seed + 1_000_000), max(8, 2*cases), 3)
+    validation = batch(np.random.default_rng(seed + 1_000_000), max(8, 2*cases), 3, suite, tempos)
     game = Game()
-    center = np.zeros(len(PARAMETERS))
-    spread = np.full_like(center, .48)
+    dynamics = Dynamics(game) if domain else None
+    validation_factors = domain.sample(len(validation), seed, 0, validation=True) if domain else None
+    base = np.zeros(len(PARAMETERS)) if start_weights is None else np.asarray(start_weights)
+    FingerPolicy(base).configure_flicks(motion)
+    search = MotionSearch(motion, motion_bounds) if motion_bounds else None
+    if search:
+        for edge in (np.zeros_like(search.initial) - 1, np.ones_like(search.initial)):
+            FingerPolicy(base).configure_flicks({**motion, **search.decode(edge)})
+    initial = np.concatenate((base, search.initial)) if search else base
+    center = initial.copy()
+    spread = np.full_like(center, .48 if start_weights is None else .33)
     champions = [center.copy()]
     evaluations = 0
-
-    def fitness(weights, charts):
-        nonlocal evaluations
-        policy = FingerPolicy(weights)
-        evaluations += len(charts)
-        return float(np.mean([game.run(chart, policy).score.reward / len(chart.notes) for chart in charts]))
-
     log = []
-    for iteration in range(iterations):
+    config = {
+        "seed": seed, "iterations": iterations, "population": population, "cases": cases, "motion": motion,
+        "suite": suite, "start_weights": initial.tolist(), "tempos": list(tempos),
+        "validation_seed": seed + 1_000_000,
+        "mujoco": mujoco.__version__, "numpy": np.__version__,
+        "source_sha256": {name: sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+                         for name in ("train.py", "play.py", "charts.py", "model.py", "judge.py")},
+    }
+    source_dir = Path(__file__).parent
+    extra_sources = [source_dir / "experiments" / "parallel_feedback.py"]
+    if suite != "standard":
+        extra_sources.append(source_dir / "experiments" / "stress_charts.py")
+    if suite == "composed":
+        extra_sources.append(source_dir / "experiments" / "challenge_charts.py")
+    if search:
+        config["motion_bounds"] = {name: list(bounds) for name, bounds in motion_bounds.items()}
+        extra_sources.append(source_dir / "motion_search.py")
+    if domain:
+        extra_sources.extend(source_dir / name for name in ("dynamics.py", "training_domain.py"))
+        config["domain"] = {**asdict(domain), "friction": list(domain.friction),
+                            "wrist_stiffness": list(domain.wrist_stiffness),
+                            "physics_timesteps_s": list(domain.physics_timesteps_s)}
+        config["validation_factors"] = [asdict(factors) for factors in validation_factors]
+    config["source_sha256"].update({path.name: sha256(path.read_bytes()).hexdigest() for path in extra_sources})
+    if state_path is not None and state_path.exists():
+        state = json.loads(state_path.read_text())
+        if state["config"] != config:
+            raise ValueError("Resume requires the original training configuration and sources.")
+        rng.bit_generator.state = state["rng"]
+        center = np.array(state["center"])
+        spread = np.array(state["spread"])
+        champions = [np.array(candidate) for candidate in state["champions"]]
+        evaluations, log = state["evaluations"], state["log"]
+        print(f"Resuming seed {seed} after {len(log)} saved iterations", flush=True)
+    elif state_path is not None and (domain or suite == "composed" or search):
+        snapshot = state_path.parent / "source"
+        snapshot.mkdir(parents=True, exist_ok=True)
+        local = [source_dir / name for name in config["source_sha256"] if (source_dir / name).exists()]
+        for path in local + extra_sources:
+            (snapshot / path.name).write_bytes(path.read_bytes())
+
+    def motion_for(weights):
+        return {**motion, **search.decode(weights[len(PARAMETERS):])} if search else motion
+
+    def policy_for(weights):
+        return FingerPolicy(weights[:len(PARAMETERS)]).configure_flicks(motion_for(weights))
+
+    def rollout(weights, charts, factors):
+        nonlocal evaluations
+        policy = policy_for(weights)
+        evaluations += len(charts)
+        if factors is None:
+            return [game.run(chart, policy).score for chart in charts]
+        scores = []
+        for chart, trial in zip(charts, factors, strict=True):
+            dynamics.apply(trial)
+            scores.append(game.run(chart, policy).score)
+        return scores
+
+    def fitness(scores, charts):
+        return float(np.mean([score.reward / len(chart.notes) for score, chart in zip(scores, charts, strict=True)]))
+
+    for iteration in range(len(log), iterations):
         stage = 2 if iteration < max(1, iterations // 3) else 3
-        charts = batch(rng, cases, stage)
+        charts = batch(rng, cases, stage, suite, tempos)
+        factors = domain.sample(len(charts), seed, iteration) if domain else None
         sample = np.clip(rng.normal(center, spread, size=(population-3, len(center))), -1, 1)
-        candidates = np.vstack((center, champions[-1], np.zeros_like(center), sample))
-        returns = np.array([fitness(weights, charts) for weights in candidates])
+        candidates = np.vstack((center, champions[-1], initial, sample))
+        returns = np.array([fitness(rollout(weights, charts, factors), charts) for weights in candidates])
         top = np.argsort(returns)[-max(2, population//4):]
         elites = candidates[top]
         center = .25 * center + .75 * elites.mean(axis=0)
@@ -55,20 +158,56 @@ def train(seed, iterations, population, cases):
         champions.append(elites[-1].copy())
         best = float(returns[top[-1]])
         log.append({"iteration": iteration+1, "stage": stage, "best_reward_per_note": round(best, 5)})
+        if factors is not None:
+            log[-1]["factors"] = [asdict(trial) for trial in factors]
+        if state_path is not None:
+            save(state_path, {
+                "config": config, "rng": rng.bit_generator.state, "evaluations": evaluations, "log": log,
+                "center": center.tolist(), "spread": spread.tolist(),
+                "champions": [candidate.tolist() for candidate in champions],
+            })
         print(f"Iteration {iteration+1}/{iterations} | stage {stage} | best reward/note {best:.3f}", flush=True)
 
     finalists = np.unique(np.vstack((champions, center)), axis=0)
-    validation_scores = [fitness(w, validation) for w in finalists]
-    best = int(np.argmax(validation_scores))
-    baseline = fitness(np.zeros_like(center), validation)
-    return {
+    finalist_trials = [rollout(weights, validation, validation_factors) for weights in finalists]
+    validation_scores = [fitness(trials, validation) for trials in finalist_trials]
+    if dynamics:
+        dynamics.apply(Factors())
+    eligible = range(len(finalists))
+    if suite != "standard":
+        eligible = []
+        for index, weights in enumerate(finalists):
+            score = game.run(STAGES["signature"], policy_for(weights)).score
+            evaluations += 1
+            if score.hits == 4 and not (score.misses or score.extras or score.broken_holds or score.failed_flicks):
+                eligible.append(index)
+        if not eligible:
+            raise RuntimeError("No trained finalist passed the complete signature sequence.")
+    best = max(eligible, key=lambda index: validation_scores[index])
+    untrained = initial.copy()
+    untrained[:len(PARAMETERS)] = 0.
+    baseline = fitness(rollout(untrained, validation, validation_factors), validation)
+    warm = next(index for index, weights in enumerate(finalists) if np.array_equal(weights, initial))
+    record = {
         "version": VERSION, "method": "episodic cross-entropy policy search with reward from physical contacts",
         "seed": seed, "iterations": iterations, "population": population, "cases_per_iteration": cases,
         "episodes": evaluations, "iteration_scores": log,
         "validation_reward_per_note": round(validation_scores[best], 5),
         "untrained_validation_reward_per_note": round(baseline, 5),
-        "parameters": dict(zip(PARAMETERS, finalists[best].tolist())),
+        "starting_validation_reward_per_note": round(validation_scores[warm], 5),
+        "parameters": dict(zip(PARAMETERS, finalists[best][:len(PARAMETERS)].tolist(), strict=True)),
+        "motion": motion_for(finalists[best]),
+        "suite": suite,
+        "tempos": list(tempos),
     }
+    if domain:
+        record["domain"] = config["domain"]
+        record["validation_factors"] = config["validation_factors"]
+        record["validation"] = {name: [score.record() for score in finalist_trials[index]]
+                                for name, index in (("warm_start", warm), ("selected", best))}
+    if search:
+        record["motion_bounds"] = config["motion_bounds"]
+    return record
 
 
 def main():
@@ -78,13 +217,32 @@ def main():
     parser.add_argument("--population", type=int, default=12)
     parser.add_argument("--cases", type=int, default=3)
     parser.add_argument("--output", type=Path, default=CHECKPOINT)
+    parser.add_argument("--profile", type=Path, help="JSON motion profile")
+    parser.add_argument("--state", type=Path, help="Save and resume after each search iteration")
+    parser.add_argument("--suite", choices=("standard", "mixed", "composed"), default="standard")
+    parser.add_argument("--tempos", nargs="+", type=int, default=TRAIN_TEMPOS, metavar="BPM",
+                        help="Training tempos used for chart sampling and validation")
+    parser.add_argument("--domain", type=Path, help="JSON configuration for paired mechanics training and validation")
+    parser.add_argument("--motion-bounds", type=Path, help="JSON bounds for motion settings to learn alongside timing")
+    parser.add_argument("--warm-start", type=Path, help="Seed the search with the learned weights from this checkpoint")
     args = parser.parse_args()
     if not 0 <= args.seed < 900_000 or args.iterations < 2 or args.population < 5 or args.cases < 1:
         parser.error("Use a seed in [0, 900000), at least two iterations, five candidates, and one chart.")
-    record = train(args.seed, args.iterations, args.population, args.cases)
-    args.output.write_text(json.dumps(record, indent=2) + "\n")
+    if any(bpm <= 0 for bpm in args.tempos):
+        parser.error("Training tempos must be positive.")
+    motion = json.loads(args.profile.read_text()) if args.profile else {}
+    domain = Domain(**json.loads(args.domain.read_text())) if args.domain else None
+    bounds = json.loads(args.motion_bounds.read_text()) if args.motion_bounds else None
+    start_weights = None
+    if args.warm_start is not None:
+        checkpoint = json.loads(args.warm_start.read_text())
+        start_weights = [checkpoint["parameters"][name] for name in PARAMETERS]
+    record = train(args.seed, args.iterations, args.population, args.cases, motion=motion, state_path=args.state,
+                   suite=args.suite, start_weights=start_weights, tempos=args.tempos, domain=domain, motion_bounds=bounds)
+    record["command"] = shlex.join([sys.executable, "-m", "rhythm.train", *sys.argv[1:]])
+    save(args.output, record)
     print(f"Saved {args.output} after {record['episodes']} rollouts")
-    print(f"Validation reward/note {record['untrained_validation_reward_per_note']:.3f}"
+    print(f"Validation reward/note {record['starting_validation_reward_per_note']:.3f}"
           f" → {record['validation_reward_per_note']:.3f}")
 
 

@@ -1,0 +1,80 @@
+{
+  "version": 2,
+  "method": "episodic cross-entropy policy search with reward from physical contacts",
+  "seed": 41,
+  "iterations": 8,
+  "population": 12,
+  "cases_per_iteration": 8,
+  "episodes": 903,
+  "iteration_scores": [
+    {
+      "iteration": 1,
+      "stage": 2,
+      "best_reward_per_note": 1.97
+    },
+    {
+      "iteration": 2,
+      "stage": 2,
+      "best_reward_per_note": 1.9702
+    },
+    {
+      "iteration": 3,
+      "stage": 3,
+      "best_reward_per_note": 1.94591
+    },
+    {
+      "iteration": 4,
+      "stage": 3,
+      "best_reward_per_note": 1.93634
+    },
+    {
+      "iteration": 5,
+      "stage": 3,
+      "best_reward_per_note": 1.93953
+    },
+    {
+      "iteration": 6,
+      "stage": 3,
+      "best_reward_per_note": 1.94449
+    },
+    {
+      "iteration": 7,
+      "stage": 3,
+      "best_reward_per_note": 1.94508
+    },
+    {
+      "iteration": 8,
+      "stage": 3,
+      "best_reward_per_note": 1.94246
+    }
+  ],
+  "validation_reward_per_note": 1.9469,
+  "untrained_validation_reward_per_note": 1.70303,
+  "starting_validation_reward_per_note": 1.90402,
+  "parameters": {
+    "tap_lead": -0.3094310457683916,
+    "hold_lead": -0.449808852007866,
+    "toward_lead": -0.27410668842590663,
+    "away_lead": -0.49487803740367053,
+    "tap_dwell": -0.30199171442942585,
+    "joint_feedback": -0.07715761202554691,
+    "velocity_feedback": 0.0065497013151711875,
+    "contact_feedback": -0.33770238216470194,
+    "toward_sweep": 0.21022286065789475,
+    "away_sweep": 0.2481532661064579
+  },
+  "motion": {
+    "toward_min_s": 0.07,
+    "away_start_tendon_rad": 1.16,
+    "flick_release_m": 0.007,
+    "hold_flick_preload_rad": 0.1,
+    "hold_preload_end_s": 0.12,
+    "hold_preload_away_only": true,
+    "opposed_toward_wrist_gain": 3.6,
+    "away_delay_s": 0.008,
+    "repeat_away_wait_s": 0.037,
+    "repeat_toward_pressure_rad": 0.015
+  },
+  "suite": "mixed",
+  "command": "/Users/elainechen/Documents/dial-hand-mujoco/.venv/bin/python -m rhythm.train --seed 41 --iterations 8 --population 12 --cases 8 --suite mixed --profile rhythm/experiments/coordinated_timed_profile.json --warm-start rhythm/checkpoint.json --state rhythm/experiments/runs/mixed-train-41/search_state.json --output rhythm/experiments/runs/mixed-train-41/checkpoint.json"
+}

@@ -1,0 +1,210 @@
+{
+  "factors": {
+    "nominal": {}
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/mixed-train-41/checkpoint.json",
+        "motion": {
+          "repeat_away_wait_s": 0.037,
+          "repeat_toward_pressure_rad": 0.015
+        }
+      },
+      "fast": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json"
+      },
+      "rate": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05
+        }
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/mixed-train-137/checkpoint.json",
+        "motion": {
+          "repeat_away_wait_s": 0.037,
+          "repeat_toward_pressure_rad": 0.015
+        }
+      },
+      "fast": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json"
+      },
+      "rate": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05
+        }
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/mixed-train-509/checkpoint.json",
+        "motion": {
+          "repeat_away_wait_s": 0.037,
+          "repeat_toward_pressure_rad": 0.015
+        }
+      },
+      "fast": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json"
+      },
+      "rate": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05
+        }
+      }
+    }
+  },
+  "phrases": {
+    "staggered_flicks": 5,
+    "two_holds": 5,
+    "variable_repeats": 5,
+    "wide_chords": 5
+  },
+  "seeds": {
+    "staggered_flicks": {
+      "100": [
+        7620000,
+        7620001,
+        7620002,
+        7620003,
+        7620004,
+        7620005,
+        7620006,
+        7620007,
+        7620008
+      ],
+      "145": [
+        7624500,
+        7624501,
+        7624502,
+        7624503,
+        7624504,
+        7624505,
+        7624506,
+        7624507,
+        7624508
+      ],
+      "185": [
+        7628500,
+        7628501,
+        7628502,
+        7628503,
+        7628504,
+        7628505,
+        7628506,
+        7628507,
+        7628508
+      ]
+    },
+    "two_holds": {
+      "100": [
+        7720000,
+        7720001,
+        7720002,
+        7720003,
+        7720004,
+        7720005,
+        7720006,
+        7720007,
+        7720008
+      ],
+      "145": [
+        7724500,
+        7724501,
+        7724502,
+        7724503,
+        7724504,
+        7724505,
+        7724506,
+        7724507,
+        7724508
+      ],
+      "185": [
+        7728500,
+        7728501,
+        7728502,
+        7728503,
+        7728504,
+        7728505,
+        7728506,
+        7728507,
+        7728508
+      ]
+    },
+    "variable_repeats": {
+      "100": [
+        7820000,
+        7820001,
+        7820002,
+        7820003,
+        7820004,
+        7820005,
+        7820006,
+        7820007,
+        7820008
+      ],
+      "145": [
+        7824500,
+        7824501,
+        7824502,
+        7824503,
+        7824504,
+        7824505,
+        7824506,
+        7824507,
+        7824508
+      ],
+      "185": [
+        7828500,
+        7828501,
+        7828502,
+        7828503,
+        7828504,
+        7828505,
+        7828506,
+        7828507,
+        7828508
+      ]
+    },
+    "wide_chords": {
+      "100": [
+        7920000,
+        7920001,
+        7920002,
+        7920003,
+        7920004,
+        7920005,
+        7920006,
+        7920007,
+        7920008
+      ],
+      "145": [
+        7924500,
+        7924501,
+        7924502,
+        7924503,
+        7924504,
+        7924505,
+        7924506,
+        7924507,
+        7924508
+      ],
+      "185": [
+        7928500,
+        7928501,
+        7928502,
+        7928503,
+        7928504,
+        7928505,
+        7928506,
+        7928507,
+        7928508
+      ]
+    }
+  },
+  "bootstrap_seed": 89219
+}

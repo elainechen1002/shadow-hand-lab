@@ -1,0 +1,81 @@
+{
+  "checkpoints": {
+    "saved": "rhythm/checkpoint.json",
+    "137": "rhythm/experiments/checkpoint-seed-137.json",
+    "509": "rhythm/experiments/checkpoint-seed-509.json"
+  },
+  "profiles": {
+    "baseline": {},
+    "fixed": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "flick_release_m": 0.007,
+      "hold_flick_preload_rad": 0.1,
+      "hold_preload_end_s": 0.12,
+      "hold_preload_away_only": true,
+      "opposed_toward_wrist_gain": 3.6,
+      "away_delay_s": 0.008
+    },
+    "mixed": {}
+  },
+  "phrases": 6,
+  "chart_seeds": {
+    "100": [
+      3410000,
+      3410001,
+      3410002,
+      3410003,
+      3410004,
+      3410005,
+      3410006,
+      3410007,
+      3410008,
+      3410009,
+      3410010,
+      3410011,
+      3410012,
+      3410013
+    ],
+    "145": [
+      3414500,
+      3414501,
+      3414502,
+      3414503,
+      3414504,
+      3414505,
+      3414506,
+      3414507,
+      3414508,
+      3414509,
+      3414510,
+      3414511,
+      3414512,
+      3414513
+    ],
+    "185": [
+      3418500,
+      3418501,
+      3418502,
+      3418503,
+      3418504,
+      3418505,
+      3418506,
+      3418507,
+      3418508,
+      3418509,
+      3418510,
+      3418511,
+      3418512,
+      3418513
+    ]
+  },
+  "bootstrap_seed": 761004,
+  "chart_family": "standard",
+  "checkpoint_overrides": {
+    "mixed": {
+      "saved": "rhythm/experiments/runs/mixed-train-41/checkpoint.json",
+      "137": "rhythm/experiments/runs/mixed-train-137/checkpoint.json",
+      "509": "rhythm/experiments/runs/mixed-train-509/checkpoint.json"
+    }
+  }
+}

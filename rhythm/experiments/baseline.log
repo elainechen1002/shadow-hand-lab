@@ -1,0 +1,17 @@
+basics {'hits': 8, 'misses': 0, 'extra_touches': 0, 'broken_holds': 0, 'failed_flicks': 0, 'timing_mae_ms': 1.875, 'return': 15.7}
+signature {'hits': 4, 'misses': 0, 'extra_touches': 0, 'broken_holds': 0, 'failed_flicks': 0, 'timing_mae_ms': 2.75, 'return': 7.78}
+flicks {'hits': 8, 'misses': 0, 'extra_touches': 0, 'broken_holds': 0, 'failed_flicks': 0, 'timing_mae_ms': 3.875, 'return': 15.38}
+contact_disabled {'hits': 0, 'misses': 4, 'extra_touches': 0, 'broken_holds': 0, 'failed_flicks': 0, 'timing_mae_ms': None, 'return': -4.0}
+lift_required {'hits': 1, 'misses': 1, 'extra_touches': 0, 'broken_holds': 0, 'failed_flicks': 0, 'timing_mae_ms': 1.0, 'return': 0.98}
+early_hold_release {'hits': 0, 'misses': 1, 'extra_touches': 0, 'broken_holds': 1, 'failed_flicks': 0, 'timing_mae_ms': None, 'return': -1.6}
+wrong_flick_direction {'hits': 0, 'misses': 1, 'extra_touches': 0, 'broken_holds': 0, 'failed_flicks': 1, 'timing_mae_ms': None, 'return': -1.4}
+checkpoint signature {'hits': 4, 'misses': 0, 'extra_touches': 0, 'broken_holds': 0, 'failed_flicks': 0, 'timing_mae_ms': 0.75, 'return': 7.94}
+untrained 100 BPM   85/89 hits  5 extra  0 broken holds  4 failed flicks  7.106 ms MAE
+untrained 145 BPM   83/87 hits  4 extra  0 broken holds  4 failed flicks  8.156 ms MAE
+untrained 185 BPM   89/96 hits  3 extra  0 broken holds  5 failed flicks  9.014 ms MAE
+trained   100 BPM   86/89 hits  1 extra  0 broken holds  3 failed flicks  1.547 ms MAE
+trained   145 BPM   84/87 hits  2 extra  0 broken holds  3 failed flicks  3.039 ms MAE
+trained   185 BPM   94/96 hits  1 extra  0 broken holds  2 failed flicks  2.683 ms MAE
+scripted  100 BPM   87/89 hits  1 extra  0 broken holds  2 failed flicks  4.483 ms MAE
+scripted  145 BPM   83/87 hits  4 extra  0 broken holds  4 failed flicks  4.023 ms MAE
+scripted  185 BPM   90/96 hits  6 extra  0 broken holds  5 failed flicks  3.891 ms MAE

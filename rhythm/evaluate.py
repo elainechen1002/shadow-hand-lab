@@ -25,6 +25,17 @@ def success(judge, hits):
     return score.hits == hits and not (score.misses or score.extras or score.broken_holds or score.failed_flicks)
 
 
+def flick_failure(note, result):
+    direction = "toward" if note.direction == 1 else "away"
+    if result.timing_ms is None:
+        reason = "no onset"
+    elif result.time - note.time - result.timing_ms / 1000 <= FLICK_WINDOW + 1e-9:
+        reason = "contact lost"
+    else:
+        reason = "timed out"
+    return f"{direction}/{reason}"
+
+
 def physical_checks(game):
     controller = FingerPolicy(SCRIPT_WEIGHTS)
     model = game.model
@@ -118,12 +129,9 @@ def compare(game, policies, charts):
                 if result.outcome != "hit":
                     key = f"{note.kind}/{result.outcome}"
                     failures[key] = failures.get(key, 0) + 1
-                if result.outcome == "failed_flick":
-                    direction = "toward" if note.direction == 1 else "away"
-                    onset = note.time + result.timing_ms / 1000
-                    reason = "contact lost" if result.time - onset <= FLICK_WINDOW else "timed out"
-                    key = f"{direction}/{reason}"
-                    flick_failures[key] = flick_failures.get(key, 0) + 1
+                    if note.kind == "flick":
+                        key = flick_failure(note, result)
+                        flick_failures[key] = flick_failures.get(key, 0) + 1
             rows[str(bpm)] = {
                 "charts": len(chosen), "notes": sum(len(chart.notes) for chart in chosen),
                 "hits": sum(j.score.hits for j in judges),
@@ -159,7 +167,14 @@ def main():
         policy = load_policy(args.checkpoint)
         signature = game.run(STAGES["signature"], policy)
         results["checkpoint_signature"] = signature.score.record()
+        disabled = game.run(STAGES["signature"], policy, contact=False)
+        require(disabled.score.hits == 0 and not disabled.touches, "The checkpoint scored without panel contact.")
+        results["checkpoint_controls"] = {
+            "contact_disabled": disabled.score.record(),
+            "signature_touches": [asdict(touch) for touch in signature.touches],
+        }
         print("checkpoint signature", results["checkpoint_signature"])
+        print("checkpoint contact disabled", results["checkpoint_controls"]["contact_disabled"])
         policies = {"untrained": FingerPolicy(np.zeros(len(PARAMETERS))),
                     "trained": policy, "scripted": FingerPolicy(SCRIPT_WEIGHTS)}
         results["held_out"] = compare(game, policies, held_out_charts(args.per_tempo))

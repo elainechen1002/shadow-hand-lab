@@ -1,0 +1,78 @@
+{
+  "version": 2,
+  "method": "episodic cross-entropy policy search with reward from physical contacts",
+  "seed": 509,
+  "iterations": 8,
+  "population": 12,
+  "cases_per_iteration": 8,
+  "episodes": 886,
+  "iteration_scores": [
+    {
+      "iteration": 1,
+      "stage": 2,
+      "best_reward_per_note": 1.95768
+    },
+    {
+      "iteration": 2,
+      "stage": 2,
+      "best_reward_per_note": 1.96031
+    },
+    {
+      "iteration": 3,
+      "stage": 3,
+      "best_reward_per_note": 1.93511
+    },
+    {
+      "iteration": 4,
+      "stage": 3,
+      "best_reward_per_note": 1.92892
+    },
+    {
+      "iteration": 5,
+      "stage": 3,
+      "best_reward_per_note": 1.93949
+    },
+    {
+      "iteration": 6,
+      "stage": 3,
+      "best_reward_per_note": 1.93992
+    },
+    {
+      "iteration": 7,
+      "stage": 3,
+      "best_reward_per_note": 1.93698
+    },
+    {
+      "iteration": 8,
+      "stage": 3,
+      "best_reward_per_note": 1.94783
+    }
+  ],
+  "validation_reward_per_note": 1.94438,
+  "untrained_validation_reward_per_note": 1.67556,
+  "starting_validation_reward_per_note": 1.92682,
+  "parameters": {
+    "tap_lead": -0.28148361179042697,
+    "hold_lead": -0.2630422326042714,
+    "toward_lead": -0.2871107797209302,
+    "away_lead": -0.462983182470121,
+    "tap_dwell": 0.34509050933672586,
+    "joint_feedback": -0.4084366355333759,
+    "velocity_feedback": 0.7520593603396786,
+    "contact_feedback": -0.26051616711899783,
+    "toward_sweep": -0.0097800578903088,
+    "away_sweep": -0.18626898665863129
+  },
+  "motion": {
+    "toward_min_s": 0.07,
+    "away_start_tendon_rad": 1.16,
+    "flick_release_m": 0.007,
+    "hold_flick_preload_rad": 0.1,
+    "hold_preload_end_s": 0.12,
+    "hold_preload_away_only": true,
+    "opposed_toward_wrist_gain": 3.6,
+    "away_delay_s": 0.008
+  },
+  "suite": "mixed",
+  "command": "/Users/elainechen/Documents/dial-hand-mujoco/.venv/bin/python -m rhythm.train --seed 509 --iterations 8 --population 12 --cases 8 --suite mixed --profile rhythm/experiments/coordinated_timed_profile.json --warm-start rhythm/experiments/checkpoint-seed-509.json --state rhythm/experiments/runs/mixed-train-509/search_state.json --output rhythm/experiments/runs/mixed-train-509/checkpoint.json"
+}

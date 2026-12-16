@@ -1,0 +1,48 @@
+{
+  "checkpoints": {
+    "saved": "rhythm/experiments/runs/mixed-train-41/checkpoint.json",
+    "137": "rhythm/experiments/runs/mixed-train-137/checkpoint.json",
+    "509": "rhythm/experiments/runs/mixed-train-509/checkpoint.json"
+  },
+  "profiles": {
+    "baseline": {},
+    "wait_37": {
+      "repeat_away_wait_s": 0.037
+    }
+  },
+  "phrases": 4,
+  "chart_seeds": {
+    "100": [
+      4660000,
+      4660001,
+      4660002,
+      4660003,
+      4660004,
+      4660005,
+      4660006,
+      4660007
+    ],
+    "145": [
+      4664500,
+      4664501,
+      4664502,
+      4664503,
+      4664504,
+      4664505,
+      4664506,
+      4664507
+    ],
+    "185": [
+      4668500,
+      4668501,
+      4668502,
+      4668503,
+      4668504,
+      4668505,
+      4668506,
+      4668507
+    ]
+  },
+  "bootstrap_seed": 761007,
+  "chart_family": "flick_repeats"
+}

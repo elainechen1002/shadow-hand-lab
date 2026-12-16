@@ -1,0 +1,184 @@
+{
+  "factors": {
+    "nominal": {},
+    "slick": {
+      "friction": 0.75
+    },
+    "grippy": {
+      "friction": 1.25
+    },
+    "soft": {
+      "wrist_stiffness": 0.8
+    },
+    "firm": {
+      "wrist_stiffness": 1.25
+    },
+    "slick_soft": {
+      "friction": 0.75,
+      "wrist_stiffness": 0.8
+    },
+    "slick_firm": {
+      "friction": 0.75,
+      "wrist_stiffness": 1.25
+    },
+    "grippy_soft": {
+      "friction": 1.25,
+      "wrist_stiffness": 0.8
+    },
+    "grippy_firm": {
+      "friction": 1.25,
+      "wrist_stiffness": 1.25
+    }
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/mixed-train-41/checkpoint.json",
+        "motion": {
+          "repeat_away_wait_s": 0.037,
+          "repeat_toward_pressure_rad": 0.015
+        }
+      },
+      "fast": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json"
+      },
+      "rate": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05
+        }
+      },
+      "constant": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_flexion_rad": 0.11
+        }
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/mixed-train-137/checkpoint.json",
+        "motion": {
+          "repeat_away_wait_s": 0.037,
+          "repeat_toward_pressure_rad": 0.015
+        }
+      },
+      "fast": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json"
+      },
+      "rate": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05
+        }
+      },
+      "constant": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_flexion_rad": 0.11
+        }
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/mixed-train-509/checkpoint.json",
+        "motion": {
+          "repeat_away_wait_s": 0.037,
+          "repeat_toward_pressure_rad": 0.015
+        }
+      },
+      "fast": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json"
+      },
+      "rate": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05
+        }
+      },
+      "constant": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_flexion_rad": 0.11
+        }
+      }
+    }
+  },
+  "phrases": {
+    "standard": 4,
+    "hold_with_flicks": 4,
+    "opposed_flicks": 4,
+    "flick_repeats": 4
+  },
+  "seeds": {
+    "standard": {
+      "100": [
+        7060000,
+        7060001,
+        7060002
+      ],
+      "145": [
+        7064500,
+        7064501,
+        7064502
+      ],
+      "185": [
+        7068500,
+        7068501,
+        7068502
+      ]
+    },
+    "hold_with_flicks": {
+      "100": [
+        7160000,
+        7160001,
+        7160002
+      ],
+      "145": [
+        7164500,
+        7164501,
+        7164502
+      ],
+      "185": [
+        7168500,
+        7168501,
+        7168502
+      ]
+    },
+    "opposed_flicks": {
+      "100": [
+        7260000,
+        7260001,
+        7260002
+      ],
+      "145": [
+        7264500,
+        7264501,
+        7264502
+      ],
+      "185": [
+        7268500,
+        7268501,
+        7268502
+      ]
+    },
+    "flick_repeats": {
+      "100": [
+        7360000,
+        7360001,
+        7360002
+      ],
+      "145": [
+        7364500,
+        7364501,
+        7364502
+      ],
+      "185": [
+        7368500,
+        7368501,
+        7368502
+      ]
+    }
+  },
+  "bootstrap_seed": 89219
+}

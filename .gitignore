@@ -3,3 +3,4 @@ __pycache__/
 .DS_Store
 .mujoco.ini
 MUJOCO_LOG.TXT
+rhythm/experiments/runs/

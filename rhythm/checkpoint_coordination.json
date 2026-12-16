@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "seed": 41,
+  "method": "Seed-41 learned weights with fixed, paired-validated contact coordination",
+  "source_checkpoint_sha256": "3a4925b5589820d82ce599d8f932dea49797e43ee7aca78e586989e5cfd96e12",
+  "parameters": {
+    "tap_lead": -0.40108568404289113,
+    "hold_lead": -0.5294564597690437,
+    "toward_lead": -0.3048359871996731,
+    "away_lead": -0.40445210968974193,
+    "tap_dwell": -0.32412288799634065,
+    "joint_feedback": -0.0016331484781050287,
+    "velocity_feedback": -0.07644129876281132,
+    "contact_feedback": -0.41190698285637795,
+    "toward_sweep": 0.31606713230728944,
+    "away_sweep": 0.21180482036807485
+  },
+  "motion": {
+    "toward_min_s": 0.07,
+    "away_start_tendon_rad": 1.16,
+    "flick_release_m": 0.007,
+    "hold_flick_preload_rad": 0.1,
+    "hold_preload_end_s": 0.12,
+    "hold_preload_away_only": true,
+    "opposed_toward_wrist_gain": 3.6,
+    "away_delay_s": 0.008
+  }
+}

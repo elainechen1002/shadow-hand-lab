@@ -1,0 +1,83 @@
+{
+  "checkpoints": {
+    "saved": "rhythm/checkpoint.json",
+    "137": "rhythm/experiments/checkpoint-seed-137.json",
+    "509": "rhythm/experiments/checkpoint-seed-509.json"
+  },
+  "profiles": {
+    "baseline": {},
+    "refined": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16
+    },
+    "away_delay_8": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "away_delay_s": 0.008
+    },
+    "away_delay_12": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "away_delay_s": 0.012
+    },
+    "away_delay_16": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "away_delay_s": 0.016
+    },
+    "away_delay_22": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "away_delay_s": 0.022
+    },
+    "release": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "flick_release_m": 0.007
+    },
+    "away_delay_12_release": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "away_delay_s": 0.012,
+      "flick_release_m": 0.007
+    },
+    "away_delay_16_release": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "away_delay_s": 0.016,
+      "flick_release_m": 0.007
+    }
+  },
+  "phrases": 6,
+  "chart_seeds": {
+    "100": [
+      1875000,
+      1875001,
+      1875002,
+      1875003,
+      1875004,
+      1875005
+    ],
+    "145": [
+      1879500,
+      1879501,
+      1879502,
+      1879503,
+      1879504,
+      1879505,
+      794510
+    ],
+    "185": [
+      1883500,
+      1883501,
+      1883502,
+      1883503,
+      1883504,
+      1883505,
+      1661500,
+      1661501,
+      1661508
+    ]
+  },
+  "bootstrap_seed": 997454
+}

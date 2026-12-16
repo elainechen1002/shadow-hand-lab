@@ -1,0 +1,60 @@
+{
+  "checkpoints": {
+    "saved": "rhythm/checkpoint.json",
+    "137": "rhythm/experiments/checkpoint-seed-137.json",
+    "509": "rhythm/experiments/checkpoint-seed-509.json"
+  },
+  "profiles": {
+    "baseline": {},
+    "fixed": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "flick_release_m": 0.007,
+      "hold_flick_preload_rad": 0.1,
+      "hold_preload_end_s": 0.12,
+      "hold_preload_away_only": true,
+      "opposed_toward_wrist_gain": 3.6,
+      "away_delay_s": 0.008
+    },
+    "mixed": {}
+  },
+  "phrases": 4,
+  "chart_seeds": {
+    "100": [
+      3710000,
+      3710001,
+      3710002,
+      3710003,
+      3710004,
+      3710005,
+      3710006
+    ],
+    "145": [
+      3714500,
+      3714501,
+      3714502,
+      3714503,
+      3714504,
+      3714505,
+      3714506
+    ],
+    "185": [
+      3718500,
+      3718501,
+      3718502,
+      3718503,
+      3718504,
+      3718505,
+      3718506
+    ]
+  },
+  "bootstrap_seed": 761007,
+  "chart_family": "flick_repeats",
+  "checkpoint_overrides": {
+    "mixed": {
+      "saved": "rhythm/experiments/runs/mixed-train-41/checkpoint.json",
+      "137": "rhythm/experiments/runs/mixed-train-137/checkpoint.json",
+      "509": "rhythm/experiments/runs/mixed-train-509/checkpoint.json"
+    }
+  }
+}

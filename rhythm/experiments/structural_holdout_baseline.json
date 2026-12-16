@@ -1,0 +1,127 @@
+{
+  "factors": {
+    "nominal": {},
+    "grippy_soft": {
+      "friction": 1.25,
+      "wrist_stiffness": 0.8
+    }
+  },
+  "phrases": {
+    "mixed_phrases": 4,
+    "parallel_flicks": 4
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/mixed-train-41/checkpoint.json",
+        "motion": {
+          "repeat_away_wait_s": 0.037,
+          "repeat_toward_pressure_rad": 0.015
+        }
+      },
+      "composed": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        }
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/mixed-train-137/checkpoint.json",
+        "motion": {
+          "repeat_away_wait_s": 0.037,
+          "repeat_toward_pressure_rad": 0.015
+        }
+      },
+      "composed": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        }
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/mixed-train-509/checkpoint.json",
+        "motion": {
+          "repeat_away_wait_s": 0.037,
+          "repeat_toward_pressure_rad": 0.015
+        }
+      },
+      "composed": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036,
+          "flick_retract_rad": 0.0,
+          "early_toward_delay_s": 0.024,
+          "two_hold_toward_delay_s": 0.016
+        }
+      }
+    }
+  },
+  "seeds": {
+    "mixed_phrases": {
+      "100": [
+        12890000,
+        12890001,
+        12890002,
+        12890003
+      ],
+      "145": [
+        12894500,
+        12894501,
+        12894502,
+        12894503
+      ],
+      "185": [
+        12898500,
+        12898501,
+        12898502,
+        12898503
+      ],
+      "215": [
+        12901500,
+        12901501,
+        12901502,
+        12901503
+      ]
+    },
+    "parallel_flicks": {
+      "100": [
+        12990000,
+        12990001,
+        12990002,
+        12990003
+      ],
+      "145": [
+        12994500,
+        12994501,
+        12994502,
+        12994503
+      ],
+      "185": [
+        12998500,
+        12998501,
+        12998502,
+        12998503
+      ],
+      "215": [
+        13001500,
+        13001501,
+        13001502,
+        13001503
+      ]
+    }
+  },
+  "bootstrap_seed": 99128
+}

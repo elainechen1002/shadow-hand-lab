@@ -1,0 +1,94 @@
+{
+  "checkpoints": {
+    "saved": "rhythm/experiments/runs/mixed-train-41/checkpoint.json",
+    "137": "rhythm/experiments/runs/mixed-train-137/checkpoint.json",
+    "509": "rhythm/experiments/runs/mixed-train-509/checkpoint.json"
+  },
+  "profiles": {
+    "baseline": {},
+    "warm": {
+      "repeat_away_wait_s": 0.037,
+      "repeat_toward_pressure_rad": 0.015
+    },
+    "fast": {},
+    "rate_support": {
+      "hold_velocity_gain_s": 0.05
+    },
+    "constant_support": {
+      "hold_flexion_rad": 0.11
+    }
+  },
+  "phrases": 6,
+  "chart_seeds": {
+    "100": [
+      6520000,
+      6520001,
+      6520002,
+      6520003,
+      6520004,
+      6520005,
+      6520006,
+      6520007,
+      6520008,
+      6520009,
+      6520010,
+      6520011,
+      6520012,
+      6520013,
+      6520014
+    ],
+    "145": [
+      6524500,
+      6524501,
+      6524502,
+      6524503,
+      6524504,
+      6524505,
+      6524506,
+      6524507,
+      6524508,
+      6524509,
+      6524510,
+      6524511,
+      6524512,
+      6524513,
+      6524514
+    ],
+    "185": [
+      6528500,
+      6528501,
+      6528502,
+      6528503,
+      6528504,
+      6528505,
+      6528506,
+      6528507,
+      6528508,
+      6528509,
+      6528510,
+      6528511,
+      6528512,
+      6528513,
+      6528514
+    ]
+  },
+  "bootstrap_seed": 761004,
+  "chart_family": "standard",
+  "checkpoint_overrides": {
+    "fast": {
+      "saved": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+      "137": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+      "509": "rhythm/experiments/runs/fast-train-509/checkpoint.json"
+    },
+    "rate_support": {
+      "saved": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+      "137": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+      "509": "rhythm/experiments/runs/fast-train-509/checkpoint.json"
+    },
+    "constant_support": {
+      "saved": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+      "137": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+      "509": "rhythm/experiments/runs/fast-train-509/checkpoint.json"
+    }
+  }
+}

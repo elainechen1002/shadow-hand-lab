@@ -1,0 +1,57 @@
+{
+  "checkpoints": {
+    "saved": "rhythm/experiments/runs/mixed-train-41/checkpoint.json",
+    "137": "rhythm/experiments/runs/mixed-train-137/checkpoint.json",
+    "509": "rhythm/experiments/runs/mixed-train-509/checkpoint.json"
+  },
+  "profiles": {
+    "baseline": {},
+    "warm": {
+      "repeat_away_wait_s": 0.037,
+      "repeat_toward_pressure_rad": 0.015
+    },
+    "fast": {}
+  },
+  "phrases": 4,
+  "chart_seeds": {
+    "100": [
+      6010000,
+      6010001,
+      6010002,
+      6010003,
+      6010004,
+      6010005,
+      6010006,
+      6010007
+    ],
+    "145": [
+      6014500,
+      6014501,
+      6014502,
+      6014503,
+      6014504,
+      6014505,
+      6014506,
+      6014507
+    ],
+    "185": [
+      6018500,
+      6018501,
+      6018502,
+      6018503,
+      6018504,
+      6018505,
+      6018506,
+      6018507
+    ]
+  },
+  "bootstrap_seed": 761006,
+  "chart_family": "hold_with_flicks",
+  "checkpoint_overrides": {
+    "fast": {
+      "saved": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+      "137": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+      "509": "rhythm/experiments/runs/fast-train-509/checkpoint.json"
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "factors": {
+    "nominal": {},
+    "grippy_soft": {
+      "friction": 1.25,
+      "wrist_stiffness": 0.8
+    },
+    "slick": {
+      "friction": 0.75
+    },
+    "grippy": {
+      "friction": 1.25
+    }
+  },
+  "phrases": {
+    "mixed_phrases": 4,
+    "parallel_flicks": 4,
+    "opposed_flicks": 4,
+    "two_holds": 4
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-41/checkpoint.json"
+      },
+      "wrist": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-41/checkpoint.json",
+        "parallel_toward_wrist_gain": 2.0
+      },
+      "hybrid": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-41/checkpoint.json",
+        "parallel_toward_wrist_gain": 2.0,
+        "parallel_away_stagger_s": 0.024
+      },
+      "held_hybrid": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-41/checkpoint.json",
+        "parallel_toward_wrist_gain": 2.0,
+        "parallel_away_stagger_s": 0.024,
+        "parallel_away_requires_hold": true
+      },
+      "held_wider": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-41/checkpoint.json",
+        "parallel_toward_wrist_gain": 2.0,
+        "parallel_away_stagger_s": 0.031,
+        "parallel_away_requires_hold": true
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-137/checkpoint.json"
+      },
+      "wrist": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-137/checkpoint.json",
+        "parallel_toward_wrist_gain": 2.0
+      },
+      "hybrid": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-137/checkpoint.json",
+        "parallel_toward_wrist_gain": 2.0,
+        "parallel_away_stagger_s": 0.024
+      },
+      "held_hybrid": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-137/checkpoint.json",
+        "parallel_toward_wrist_gain": 2.0,
+        "parallel_away_stagger_s": 0.024,
+        "parallel_away_requires_hold": true
+      },
+      "held_wider": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-137/checkpoint.json",
+        "parallel_toward_wrist_gain": 2.0,
+        "parallel_away_stagger_s": 0.031,
+        "parallel_away_requires_hold": true
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-509/checkpoint.json"
+      },
+      "wrist": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-509/checkpoint.json",
+        "parallel_toward_wrist_gain": 2.0
+      },
+      "hybrid": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-509/checkpoint.json",
+        "parallel_toward_wrist_gain": 2.0,
+        "parallel_away_stagger_s": 0.024
+      },
+      "held_hybrid": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-509/checkpoint.json",
+        "parallel_toward_wrist_gain": 2.0,
+        "parallel_away_stagger_s": 0.024,
+        "parallel_away_requires_hold": true
+      },
+      "held_wider": {
+        "checkpoint": "rhythm/experiments/runs/composed-train-fixed-509/checkpoint.json",
+        "parallel_toward_wrist_gain": 2.0,
+        "parallel_away_stagger_s": 0.031,
+        "parallel_away_requires_hold": true
+      }
+    }
+  },
+  "seeds": {
+    "mixed_phrases": {
+      "100": [
+        15530000,
+        15530001,
+        15530002
+      ],
+      "145": [
+        15534500,
+        15534501,
+        15534502
+      ],
+      "185": [
+        15538500,
+        15538501,
+        15538502
+      ]
+    },
+    "parallel_flicks": {
+      "100": [
+        15630000,
+        15630001,
+        15630002
+      ],
+      "145": [
+        15634500,
+        15634501,
+        15634502
+      ],
+      "185": [
+        15638500,
+        15638501,
+        15638502
+      ]
+    },
+    "opposed_flicks": {
+      "100": [
+        15730000,
+        15730001,
+        15730002
+      ],
+      "145": [
+        15734500,
+        15734501,
+        15734502
+      ],
+      "185": [
+        15738500,
+        15738501,
+        15738502
+      ]
+    },
+    "two_holds": {
+      "100": [
+        15830000,
+        15830001,
+        15830002
+      ],
+      "145": [
+        15834500,
+        15834501,
+        15834502
+      ],
+      "185": [
+        15838500,
+        15838501,
+        15838502
+      ]
+    }
+  },
+  "bootstrap_seed": 99128
+}

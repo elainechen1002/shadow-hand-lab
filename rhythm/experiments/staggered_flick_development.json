@@ -1,0 +1,168 @@
+{
+  "factors": {
+    "nominal": {}
+  },
+  "checkpoints": {
+    "41": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05
+        }
+      },
+      "window_16": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.016
+        }
+      },
+      "window_26": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.026
+        }
+      },
+      "window_36": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036
+        }
+      },
+      "window_48": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.048
+        }
+      }
+    },
+    "137": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05
+        }
+      },
+      "window_16": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.016
+        }
+      },
+      "window_26": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.026
+        }
+      },
+      "window_36": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036
+        }
+      },
+      "window_48": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.048
+        }
+      }
+    },
+    "509": {
+      "baseline": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05
+        }
+      },
+      "window_16": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.016
+        }
+      },
+      "window_26": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.026
+        }
+      },
+      "window_36": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.036
+        }
+      },
+      "window_48": {
+        "checkpoint": "rhythm/experiments/runs/fast-train-509/checkpoint.json",
+        "motion": {
+          "hold_velocity_gain_s": 0.05,
+          "opposed_support_window_s": 0.048
+        }
+      }
+    }
+  },
+  "phrases": {
+    "staggered_flicks": 5,
+    "two_holds": 5
+  },
+  "seeds": {
+    "staggered_flicks": {
+      "100": [
+        8540000,
+        8540001,
+        8540002,
+        8540003,
+        8540004
+      ],
+      "145": [
+        8544500,
+        8544501,
+        8544502,
+        8544503,
+        8544504
+      ],
+      "185": [
+        8548500,
+        8548501,
+        8548502,
+        8548503,
+        8548504
+      ]
+    },
+    "two_holds": {
+      "100": [
+        8640000,
+        8640001,
+        8640002,
+        8640003,
+        8640004
+      ],
+      "145": [
+        8644500,
+        8644501,
+        8644502,
+        8644503,
+        8644504
+      ],
+      "185": [
+        8648500,
+        8648501,
+        8648502,
+        8648503,
+        8648504
+      ]
+    }
+  },
+  "bootstrap_seed": 89219
+}

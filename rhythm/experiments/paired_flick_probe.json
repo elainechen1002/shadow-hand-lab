@@ -1,0 +1,3487 @@
+{
+  "checkpoint_sha256": "3a4925b5589820d82ce599d8f932dea49797e43ee7aca78e586989e5cfd96e12",
+  "chart_seeds": [
+    1017400,
+    1017401,
+    1017402,
+    1017403,
+    1062400,
+    1062401,
+    1062402,
+    1062403,
+    1102400,
+    1102401,
+    1102402,
+    1102403
+  ],
+  "sweep": {
+    "away_prep_tendon": [
+      1.59,
+      1.65,
+      1.77,
+      1.83
+    ],
+    "away_end_tendon": [
+      0.15,
+      0.23,
+      0.45,
+      0.53
+    ],
+    "away_sweep": [
+      0.028,
+      0.04,
+      0.063
+    ],
+    "toward_sweep": [
+      0.028,
+      0.036,
+      0.062,
+      0.07,
+      0.082
+    ],
+    "toward_lead": [
+      0.014,
+      0.025,
+      0.029
+    ]
+  },
+  "arms": {
+    "checkpoint": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.55,
+          "return": 35.78,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.762,
+          "return": 39.86,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 22,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.909,
+          "return": 40.52,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.236,
+          "return": 39.661,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 4.309,
+          "return": 36.077,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.767,
+          "return": 40.838,
+          "flicks": {}
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 21,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 3.328,
+          "return": 37.002,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.222,
+          "return": 46.454,
+          "flicks": {}
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.07,
+          "return": 46.526,
+          "flicks": {}
+        }
+      ]
+    },
+    "away_prep_tendon=1.59": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.55,
+          "return": 35.78,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.762,
+          "return": 39.86,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 2.527,
+          "return": 37.339,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.236,
+          "return": 39.661,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 18,
+          "misses": 3,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 3,
+          "timing_mae_ms": 3.238,
+          "return": 29.834,
+          "flicks": {
+            "away": 2,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.21,
+          "return": 37.716,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 20,
+          "misses": 3,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 3,
+          "timing_mae_ms": 2.797,
+          "return": 33.881,
+          "flicks": {
+            "away": 2,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 23,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.677,
+          "return": 43.369,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 23,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.651,
+          "return": 43.381,
+          "flicks": {
+            "away": 1
+          }
+        }
+      ]
+    },
+    "away_prep_tendon=1.65": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.55,
+          "return": 35.78,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.762,
+          "return": 39.86,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 2.527,
+          "return": 37.339,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.236,
+          "return": 39.661,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 18,
+          "misses": 3,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 3,
+          "timing_mae_ms": 3.238,
+          "return": 29.834,
+          "flicks": {
+            "away": 2,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.21,
+          "return": 37.716,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 20,
+          "misses": 3,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 3,
+          "timing_mae_ms": 2.847,
+          "return": 33.861,
+          "flicks": {
+            "away": 2,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 23,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.677,
+          "return": 43.369,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 23,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.651,
+          "return": 43.381,
+          "flicks": {
+            "away": 1
+          }
+        }
+      ]
+    },
+    "away_prep_tendon=1.77": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.143,
+          "return": 38.9,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.762,
+          "return": 39.86,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 22,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.955,
+          "return": 40.5,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.236,
+          "return": 39.661,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 4.409,
+          "return": 36.037,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.767,
+          "return": 40.838,
+          "flicks": {}
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 21,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 3.376,
+          "return": 36.982,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 23,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.546,
+          "return": 43.429,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.153,
+          "return": 46.486,
+          "flicks": {}
+        }
+      ]
+    },
+    "away_prep_tendon=1.83": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.19,
+          "return": 38.88,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.227,
+          "return": 43.02,
+          "flicks": {}
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 22,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 3.141,
+          "return": 40.418,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.701,
+          "return": 42.812,
+          "flicks": {}
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 19,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 3.955,
+          "return": 32.897,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.119,
+          "return": 37.752,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 22,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 3.808,
+          "return": 40.124,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 22,
+          "misses": 2,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.387,
+          "return": 40.55,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.195,
+          "return": 46.466,
+          "flicks": {}
+        }
+      ]
+    },
+    "away_end_tendon=0.15": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.55,
+          "return": 35.78,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.762,
+          "return": 39.86,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 22,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.909,
+          "return": 40.52,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.236,
+          "return": 39.661,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 4.309,
+          "return": 36.077,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.767,
+          "return": 40.838,
+          "flicks": {}
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 21,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 3.328,
+          "return": 37.002,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.222,
+          "return": 46.454,
+          "flicks": {}
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.07,
+          "return": 46.526,
+          "flicks": {}
+        }
+      ]
+    },
+    "away_end_tendon=0.23": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.55,
+          "return": 35.78,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.762,
+          "return": 39.86,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 22,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.909,
+          "return": 40.52,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.236,
+          "return": 39.661,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 4.309,
+          "return": 36.077,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.767,
+          "return": 40.838,
+          "flicks": {}
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 21,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 3.328,
+          "return": 37.002,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.222,
+          "return": 46.454,
+          "flicks": {}
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.07,
+          "return": 46.526,
+          "flicks": {}
+        }
+      ]
+    },
+    "away_end_tendon=0.45": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.55,
+          "return": 35.78,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.762,
+          "return": 39.86,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 22,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.909,
+          "return": 40.52,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.236,
+          "return": 39.661,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 4.309,
+          "return": 36.077,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.767,
+          "return": 40.838,
+          "flicks": {}
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 21,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 3.328,
+          "return": 37.002,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.222,
+          "return": 46.454,
+          "flicks": {}
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.07,
+          "return": 46.526,
+          "flicks": {}
+        }
+      ]
+    },
+    "away_end_tendon=0.53": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.55,
+          "return": 35.78,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.762,
+          "return": 39.86,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 22,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.909,
+          "return": 40.52,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.236,
+          "return": 39.661,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 4.309,
+          "return": 36.077,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.767,
+          "return": 40.838,
+          "flicks": {}
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 21,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 3.328,
+          "return": 37.002,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.222,
+          "return": 46.454,
+          "flicks": {}
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.07,
+          "return": 46.526,
+          "flicks": {}
+        }
+      ]
+    },
+    "away_sweep=0.028": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.55,
+          "return": 35.78,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.762,
+          "return": 39.86,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 22,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.909,
+          "return": 40.52,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.236,
+          "return": 39.661,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 4.309,
+          "return": 36.077,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.767,
+          "return": 40.838,
+          "flicks": {}
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 21,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 3.328,
+          "return": 37.002,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.222,
+          "return": 46.454,
+          "flicks": {}
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.07,
+          "return": 46.526,
+          "flicks": {}
+        }
+      ]
+    },
+    "away_sweep=0.04": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.55,
+          "return": 35.78,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.762,
+          "return": 39.86,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 22,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.909,
+          "return": 40.52,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.236,
+          "return": 39.661,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 4.309,
+          "return": 36.077,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.767,
+          "return": 40.838,
+          "flicks": {}
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 21,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 3.328,
+          "return": 37.002,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.222,
+          "return": 46.454,
+          "flicks": {}
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.07,
+          "return": 46.526,
+          "flicks": {}
+        }
+      ]
+    },
+    "away_sweep=0.063": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.55,
+          "return": 35.78,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.762,
+          "return": 39.86,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 22,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.909,
+          "return": 40.52,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.236,
+          "return": 39.661,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 4.309,
+          "return": 36.077,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.767,
+          "return": 40.838,
+          "flicks": {}
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 21,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 3.328,
+          "return": 37.002,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.222,
+          "return": 46.454,
+          "flicks": {}
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.07,
+          "return": 46.526,
+          "flicks": {}
+        }
+      ]
+    },
+    "toward_sweep=0.028": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.55,
+          "return": 35.78,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.7,
+          "return": 35.72,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 22,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.909,
+          "return": 40.52,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 2.202,
+          "return": 35.519,
+          "flicks": {
+            "toward": 1,
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 19,
+          "misses": 2,
+          "extra_touches": 2,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 4.35,
+          "return": 31.947,
+          "flicks": {
+            "toward": 2
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.826,
+          "return": 36.67,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 20,
+          "misses": 3,
+          "extra_touches": 3,
+          "broken_holds": 0,
+          "failed_flicks": 3,
+          "timing_mae_ms": 3.308,
+          "return": 32.077,
+          "flicks": {
+            "toward": 2,
+            "away": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 23,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 3.233,
+          "return": 42.313,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 23,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 3.076,
+          "return": 42.385,
+          "flicks": {
+            "toward": 1
+          }
+        }
+      ]
+    },
+    "toward_sweep=0.036": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.55,
+          "return": 35.78,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.7,
+          "return": 35.72,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 22,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.909,
+          "return": 40.52,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 2.202,
+          "return": 35.519,
+          "flicks": {
+            "toward": 1,
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 19,
+          "misses": 2,
+          "extra_touches": 2,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 4.35,
+          "return": 31.947,
+          "flicks": {
+            "toward": 2
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.826,
+          "return": 36.67,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 20,
+          "misses": 3,
+          "extra_touches": 3,
+          "broken_holds": 0,
+          "failed_flicks": 3,
+          "timing_mae_ms": 3.308,
+          "return": 32.077,
+          "flicks": {
+            "toward": 2,
+            "away": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 23,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 3.233,
+          "return": 42.313,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 23,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 3.076,
+          "return": 42.385,
+          "flicks": {
+            "toward": 1
+          }
+        }
+      ]
+    },
+    "toward_sweep=0.062": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.476,
+          "return": 39.98,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.762,
+          "return": 39.86,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.802,
+          "return": 44.711,
+          "flicks": {}
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.236,
+          "return": 39.661,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 4.309,
+          "return": 36.077,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.767,
+          "return": 40.838,
+          "flicks": {}
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 21,
+          "misses": 2,
+          "extra_touches": 3,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 3.281,
+          "return": 35.422,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.222,
+          "return": 46.454,
+          "flicks": {}
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.07,
+          "return": 46.526,
+          "flicks": {}
+        }
+      ]
+    },
+    "toward_sweep=0.07": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.476,
+          "return": 39.98,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.762,
+          "return": 39.86,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.802,
+          "return": 44.711,
+          "flicks": {}
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.236,
+          "return": 39.661,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 4.179,
+          "return": 40.245,
+          "flicks": {}
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.767,
+          "return": 40.838,
+          "flicks": {}
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 22,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 3.237,
+          "return": 41.176,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.18,
+          "return": 46.474,
+          "flicks": {}
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.07,
+          "return": 46.526,
+          "flicks": {}
+        }
+      ]
+    },
+    "toward_sweep=0.082": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.476,
+          "return": 39.98,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.762,
+          "return": 39.86,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.802,
+          "return": 44.711,
+          "flicks": {}
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.236,
+          "return": 39.661,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 4.179,
+          "return": 40.245,
+          "flicks": {}
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.767,
+          "return": 40.838,
+          "flicks": {}
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 22,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 3.237,
+          "return": 41.176,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.18,
+          "return": 46.474,
+          "flicks": {}
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.07,
+          "return": 46.526,
+          "flicks": {}
+        }
+      ]
+    },
+    "toward_lead=0.014": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.55,
+          "return": 35.78,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.857,
+          "return": 39.82,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.111,
+          "return": 43.769,
+          "flicks": {}
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.338,
+          "return": 39.618,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 2,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 4.357,
+          "return": 35.257,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.148,
+          "return": 39.878,
+          "flicks": {}
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 21,
+          "misses": 2,
+          "extra_touches": 4,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 3.402,
+          "return": 34.571,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.266,
+          "return": 45.632,
+          "flicks": {}
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 23,
+          "misses": 1,
+          "extra_touches": 2,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 3.076,
+          "return": 41.585,
+          "flicks": {
+            "toward": 1
+          }
+        }
+      ]
+    },
+    "toward_lead=0.025": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.55,
+          "return": 35.78,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.762,
+          "return": 39.86,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.976,
+          "return": 44.631,
+          "flicks": {}
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.236,
+          "return": 39.661,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 4.309,
+          "return": 36.077,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.806,
+          "return": 40.821,
+          "flicks": {}
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 20,
+          "misses": 3,
+          "extra_touches": 2,
+          "broken_holds": 0,
+          "failed_flicks": 3,
+          "timing_mae_ms": 3.358,
+          "return": 32.857,
+          "flicks": {
+            "toward": 2,
+            "away": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.389,
+          "return": 46.374,
+          "flicks": {}
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 23,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 3.076,
+          "return": 42.385,
+          "flicks": {
+            "toward": 1
+          }
+        }
+      ]
+    },
+    "toward_lead=0.029": {
+      "signature": {
+        "hits": 4,
+        "misses": 0,
+        "extra_touches": 0,
+        "broken_holds": 0,
+        "failed_flicks": 0,
+        "timing_mae_ms": 0.75,
+        "return": 7.94
+      },
+      "scores": [
+        {
+          "seed": 1017400,
+          "bpm": 100,
+          "hits": 20,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 1.55,
+          "return": 35.78,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1017401,
+          "bpm": 100,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 1.952,
+          "return": 39.78,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1017402,
+          "bpm": 100,
+          "hits": 22,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.545,
+          "return": 43.32,
+          "flicks": {}
+        },
+        {
+          "seed": 1017403,
+          "bpm": 100,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.348,
+          "return": 45.38,
+          "flicks": {}
+        },
+        {
+          "seed": 1062400,
+          "bpm": 145,
+          "hits": 23,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.15,
+          "return": 44.551,
+          "flicks": {}
+        },
+        {
+          "seed": 1062401,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 1,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 2.427,
+          "return": 39.581,
+          "flicks": {
+            "away": 1
+          }
+        },
+        {
+          "seed": 1062402,
+          "bpm": 145,
+          "hits": 20,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 4.509,
+          "return": 35.997,
+          "flicks": {
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1062403,
+          "bpm": 145,
+          "hits": 21,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.997,
+          "return": 40.741,
+          "flicks": {}
+        },
+        {
+          "seed": 1102400,
+          "bpm": 185,
+          "hits": 21,
+          "misses": 2,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 2,
+          "timing_mae_ms": 3.471,
+          "return": 36.942,
+          "flicks": {
+            "away": 1,
+            "toward": 1
+          }
+        },
+        {
+          "seed": 1102401,
+          "bpm": 185,
+          "hits": 25,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.251,
+          "return": 49.375,
+          "flicks": {}
+        },
+        {
+          "seed": 1102402,
+          "bpm": 185,
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 3.555,
+          "return": 46.294,
+          "flicks": {}
+        },
+        {
+          "seed": 1102403,
+          "bpm": 185,
+          "hits": 23,
+          "misses": 1,
+          "extra_touches": 1,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "timing_mae_ms": 3.076,
+          "return": 42.385,
+          "flicks": {
+            "toward": 1
+          }
+        }
+      ]
+    }
+  }
+}

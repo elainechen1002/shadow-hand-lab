@@ -1,0 +1,771 @@
+# Flick experiments
+
+The demo uses `rhythm/checkpoint_mixed.json`. It scored 4/4 on Held Line and 272/272 on the initial benchmark. Its mixed training and repeat feedback were validated on separate charts at 100, 145 and 185 BPM. Keep `rhythm/checkpoint.json` as the frozen baseline. The latest sections below give the faster-training comparison and the commands to reproduce each result.
+
+```sh
+.venv/bin/python -m rhythm.demo --chart signature --checkpoint rhythm/checkpoint_mixed.json
+```
+
+The saved `rhythm/checkpoint.json` reproduced 4/4 on the signature (0.75 ms mean absolute timing error) and 264/272 on 12 evaluation charts. `baseline.log` includes the contact-disabled, lift, hold, and opposite-direction controls. `baseline_flick_trace.json` stores the checkpoint digest, resolved BPM and seed for each chart, and 1 ms samples for each missed flick.
+
+All four away misses stayed in contact until the 145 ms deadline and reached only 5.63–6.81 mm of the needed 7 mm. They made initial contact about 10–13 ms early and reached wrist pitches from −2.19° to −2.90° at timeout. All four toward misses started within 2.32 ms of the note and lost contact 32–39 ms later, after 1.33–1.94 mm of maximum in-contact travel. These traces distinguish the failure modes without proving wrist motion caused either one.
+
+## Commands
+
+```sh
+.venv/bin/python -m rhythm.evaluate > rhythm/experiments/baseline.log
+.venv/bin/python -m rhythm.flick_trace --output rhythm/experiments/baseline_flick_trace.json
+.venv/bin/python -m rhythm.experiments.paired_flick_probe
+```
+
+The paired probe varies one motion setting at a time on the original charts. Use its results for diagnosis only. Next, validate a selected motion on new training seeds, then check fresh placement-independent rhythm charts at 100, 145 and 185 BPM. Keep the original checkpoint for comparison.
+
+### Paired probe completed
+
+A 70 ms toward sweep raised the original matched-chart score from 264/272 to 268/272, with zero toward misses and four away misses. An 82 ms sweep tied, so the shorter correction was selected before testing fresh charts. Changing the away sweep duration or distal end target did not improve the original score. The 1.83 rad away preparation traded one flick miss for another note failure, so it was not selected.
+
+### Fresh validation started
+
+The fixed 70 ms minimum toward sweep is paired with the learned sweep for the saved checkpoint and independent training seeds 137 and 509. Each seed uses the normal seven-iteration trainer. The fresh chart seeds are 741000 through 741007 (100 BPM), 741450 through 741457 (145 BPM), and 741850 through 741857 (185 BPM). Each completed seed checkpoint and matched result is saved atomically. The command skips completed entries when resumed.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.validate_toward
+```
+
+### Fresh validation completed
+
+On 24 fresh charts across three checkpoints, the 70 ms minimum moved hits from 1581/1629 to 1589/1629. The saved checkpoint changed 524 → 532, seed 137 changed 529 → 530, and seed 509 changed 528 → 527. All three candidate signature runs scored 4/4, and all three contact-disabled controls scored zero. See `toward_validation.json` for per-tempo timing, extra touches, and directional failures. The one-note regression at seed 509 leaves the minimum a candidate. The shipped checkpoint remains the reference.
+
+The fresh toward candidate reduced toward failures 11 → 2 and extra touches 25 → 11. Away timeouts stayed at 31, and broken holds increased 2 → 3. Timing MAE was effectively unchanged (2.953 → 2.950 ms).
+
+### Away start-pose diagnostic
+
+The next matched probe varies the initial curled contact pose for away flicks while holding toward commands and scoring constant. The default motion and checkpoint are unchanged. Resume with `.venv/bin/python -m rhythm.experiments.paired_flick_probe --away-start`. Each arm is saved to `away_start_probe.json`.
+
+### Away probe completed
+
+An initial distal tendon target of 1.25 rad fixed all four away timeouts on the original charts, moving 264/272 → 268/272 with all four toward failures still present. Initial proximal targets had no measurable effect on that test set. Keep this candidate separate from the 70 ms toward sweep until both are tested in a paired ablation on new charts across all three saved checkpoints.
+
+Resume by running `.venv/bin/python -m rhythm.experiments.paired_flick_probe --away-start` to confirm the ten saved arms, then lock 1.25 rad and compare baseline, toward-only, away-only, and combined variants using new chart seeds at all three tempos. The latest validated improvement and its extra broken hold are recorded above.
+
+### Four-way flick ablation started
+
+The best candidate so far is the 70 ms toward minimum, validated across three checkpoints with 1589/1629 hits and one additional broken hold. Freeze 1.25 rad for the away candidate and pair all four profiles on 48 fresh six-phrase charts across 100, 145, and 185 BPM. The config lists chart seeds and checkpoints. The report saves each matched chart as it completes. Confidence intervals resample charts by tempo and keep each chart's three checkpoints together.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.paired --config rhythm/experiments/flick_ablation_config.json --out rhythm/experiments/runs/flick-ablation --workers 4
+```
+
+### Four-way ablation completed
+
+On 48 new charts across three checkpoint seeds, hits were 3803/3942 for baseline, 3827 for toward-only, 3896 for away-only, and 3920 for combined. The combined effect was +2.97 percentage points with a tempo-stratified, paired chart-bootstrap 95% interval of +2.19 to +3.78 points. Extra touches fell 54 → 3 and failed flicks 135 → 18. Combined timing MAE was 3.451 ms versus 3.113 ms, and broken holds rose 2 → 3. The extra hold failure occurred on seed 509, chart seed 794510 at 145 BPM. Contact and signature controls passed for every arm.
+
+The original eight misses and the combined replay are saved in `baseline_contact_audit.json` and `combined_contact_audit.json`. Fixed-palm displacement shows that the wrist contribution at peak travel helped all four original away misses by 1.93–2.68 mm. The fingers supplied only 3.50–4.13 mm. The toward losses occurred at 9.5–14.1 N peak loaded contact and about 1.33–1.94 mm of realized travel. The combined controller recovered all eight chart notes. These absolute forces belong to the simulator.
+
+### Multi-seed profile training started
+
+The combined fixed profile is the current best on the unseen ablation charts. Preserve it as a control. Train seeds 41, 137, and 509 on the same stage schedule and random streams as their original versions, with the away start at 1.25 rad and a learnable 70–82 ms toward sweep. The trainer saves its search state after every iteration.
+
+```sh
+for training_seed in 41 137 509; do
+  run="rhythm/experiments/runs/flick-train-$training_seed"
+  mkdir -p "$run"
+  .venv/bin/python -u -m rhythm.train --seed "$training_seed" --profile rhythm/experiments/flick_training_profile.json --state "$run/search_state.json" --output "$run/checkpoint.json" | tee -a "$run/train.log"
+done
+```
+
+### Training completed and independent retraining validation started
+
+Seeds 41, 137 and 509 completed 332, 324 and 316 rollouts respectively. Their validation returns per note were 1.959, 1.946 and 1.929. All three completed the signature 4/4 with 0.50–0.75 ms timing MAE. Their learned toward durations fell between 76.6 and 78.1 ms. Checkpoints, optimizer/RNG states, and logs are stored in the three `runs/flick-train-*` directories.
+
+The combined fixed profile is still the best verified candidate (3920/3942). Pair the original, fixed-profile, and newly trained checkpoints on 36 other fresh charts. The report includes matched timing changes on notes hit by both policies.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.paired --config rhythm/experiments/flick_retraining_validation_config.json --out rhythm/experiments/runs/flick-retraining-validation --workers 4
+```
+
+### Independent retraining validation completed
+
+On 36 additional fresh charts and three training seeds, the original scored 2844/2940, fixed motion scored 2928, and retraining scored 2926. Fixed motion recovered 84 hits with the same five broken holds as the original and six rather than 46 extras. Retraining had one more broken hold, nine extras, and lower timing MAE (3.176 ms vs 3.466 ms). Comparing only notes hit by both controllers, timing MAE changed by −0.024 ms for fixed motion and −0.243 ms for retraining. The fixed profile remains the best verified for hit rate and hold preservation.
+
+All seven remaining fixed-profile flick misses in this test occurred at 185 BPM. Across the three checkpoints the away timeouts were concentrated on the same two chart seeds, 1661500 and 1661501. The residual traces are in `residual_flick_audit.json`. The extra broken hold in the earlier ablation was a 1 ms contact loss on the little finger, 19 ms after the second fingertip of a chord landed.
+
+### Directional refinement started
+
+The fixed profile is the reference (2928/2940). Compare individual changes to away prep, initial pose, endpoint, delay and release, plus a slower toward sweep and two stronger hold commands. The manifest uses 18 development charts and four previously diagnosed charts. These results select candidates. Additional untouched charts will test the selection.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.paired --config rhythm/experiments/flick_refinement_config.json --out rhythm/experiments/runs/flick-refinement --workers 5
+```
+
+### Directional refinement completed and independent confirmation started
+
+On the development charts, dropping the away initial tendon target from 1.25 to 1.16 rad scored 1729/1734 versus 1722/1734. It recovered all six away timeouts and the one broken hold in the fixed reference, with five versus six extra touches. The shorter away wait and more extended endpoint did not recover those timeouts. Stronger hold offsets removed the one observed broken hold and added other contact errors. The existing 1.25 rad fixed profile remains the best independently verified controller.
+
+Freeze the 1.16 rad variant and compare it with the original and 1.25 rad controller on 48 new ordinary charts. Separately test simultaneous opposed flicks, held notes during flicks, and repeated flicks using three fixed stress families. Each config resolves the seeds at every tempo.
+
+```sh
+for family in standard opposed_flicks hold_with_flicks flick_repeats; do
+  run="rhythm/experiments/runs/flick-confirm-$family"
+  mkdir -p "$run"
+  .venv/bin/python -u -m rhythm.experiments.paired --config "rhythm/experiments/flick_confirmation_$family.json" --out "$run" --workers 4 | tee -a "$run/run.log"
+done
+```
+
+### Pose confirmation completed and shared-wrist coordination experiments started
+
+With the 1.16 rad away start, the controller hit 3884/3894 on 48 new ordinary charts. The 1.25 rad controller hit 3879 and the original hit 3712. The refined controller kept two broken holds, the same as the original, and reduced extra touches from 80 to four. Its gains over the original have a +3.39 to +5.50 percentage-point paired interval. On the engineered stress families, the refined controller hit 1009/1260 simultaneous opposite-direction flick charts, 1049/1260 hold-with-flick charts, and 1044/1260 repeat-flick charts. Hold-with-flick trials exposed 193 broken holds vs 101 for the original. The repeat family still missed 84 away flick onsets.
+
+Use the refined profile as the reference for three paired development probes. Change finger timing for simultaneous opposite flicks, add a wrist-angle, wrist-velocity or scheduled hold compensation, and test release after measured progress. The release controller tracks actual continuous pad travel without reading the judge. The panel, wrist, judge and timing windows stay the same.
+
+```sh
+for family in opposed_flicks hold_with_flicks flick_repeats; do
+  run="rhythm/experiments/runs/stress-control-$family"
+  mkdir -p "$run"
+  .venv/bin/python -u -m rhythm.experiments.paired --config "rhythm/experiments/stress_control_development_$family.json" --out "$run" --workers 5 | tee -a "$run/run.log"
+done
+```
+
+### Coordination development completed and contact stabilization started
+
+On the developed repeat-flick charts, releasing after measured 7 mm travel raised hits from 1044 to 1193 of 1260, restored all 84 missed away onsets, and lowered extra touches 62 → 4. The longer 7.3 and 7.8 mm delays trailed the 7 mm version. On held-flick charts, a 0.10 rad preload raised hits 1049 → 1201 and lowered hold breaks 193 → 1, while costing 35 toward flicks. On opposed flicks, staggering schedules gave at best 1033/1260 hits at the cost of more extra touches, or 1021/1260 with fewer extras and higher onset error. No stagger was selected.
+
+An event audit sorted all 79 hold breaks from the saved checkpoint into the vicinity of an away flick. The 10th, 50th and 90th percentiles were −4.8, +2.0 and +12.0 ms from the nearest away chart onset. Use that evidence to shorten the hold pulse and aim it only at away starts. For opposed flicks, compare support driven by measured wrist position, measured wrist velocity, and fixed finger flexion. The selected contact-release mode remains a candidate until combined and fresh checks.
+
+```sh
+.venv/bin/python -m rhythm.experiments.audit_hold_breaks --config rhythm/experiments/stress_control_development_hold_with_flicks.json --out rhythm/experiments/hold_stress_break_context.json
+for family in hold_with_flicks opposed_flicks; do
+  run="rhythm/experiments/runs/stress-contact-$family"
+  mkdir -p "$run"
+  .venv/bin/python -u -m rhythm.experiments.paired --config "rhythm/experiments/stress_contact_development_$family.json" --out "$run" --workers 5 | tee -a "$run/run.log"
+done
+```
+
+### Wrist stiffness diagnostic started
+
+Replay the saved refined controller on previously evaluated hold/flick and opposed-flick charts while changing only passive wrist stiffness and damping. Spring preload torque remains the same at neutral. This is a mechanical counterfactual for contact coupling. The configured wrist and checkpoint in the game are unchanged.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.wrist_coupling
+```
+
+### Contact stabilization and wrist-stiffness experiments completed
+
+On opposed flicks, compensating the toward finger for wrist pitch under a simultaneous away flick raised hits 1009 → 1230 of 1260 and lowered extras 557 → 72 at gain 3.2. Velocity feedback alone did not recover the lost flicks. The short away-only hold pulse with contact-triggered release improved held-flick hits 1049 → 1204 and reduced breaks 193 → 55. The longest pulse preserved more holds and interrupted more toward flicks.
+
+The stiffness counterfactual supports the shared-wrist explanation. At the same seed and motion parameters, raising stiffness 2.5× lifted held-flick hits from 337/420 to 420/420. Raising it 6× reduced the largest opposed-flick pitch excursion from 4.13° to 0.69° and increased hits from 336/420 to 417/420. This is a diagnostic result. The refinement retains the nominal passive wrist.
+
+### Coordination refinement started
+
+Test more precise pulse tails and wrist gains, individually and with measured-travel release. Standard development charts now also test positive timing shifts for isolated away flicks. On the earlier fresh standard set, the away onset median was about 15 ms early across tempos, with checkpoint medians from 11.9 to 26.7 ms early. This timing probe will leave simultaneous opposite-direction scheduling alone.
+
+```sh
+for family in standard hold_with_flicks opposed_flicks; do
+  run="rhythm/experiments/runs/coordination-refinement-$family"
+  mkdir -p "$run"
+  .venv/bin/python -u -m rhythm.experiments.paired --config "rhythm/experiments/coordination_refinement_$family.json" --out "$run" --workers 5 | tee -a "$run/run.log"
+done
+```
+
+### Coordination refinement completed and combined confirmation started
+
+The 120 ms away-only hold preload with contact-triggered release scored 1258/1260 on the held-flick development suite, with one broken hold and two extras. A 3.6 wrist-angle gain for toward fingers during simultaneous opposite flicks plus measured-travel release scored 1245/1260 in that family, with 15 extras. The maximum negative wrist pitch there was −3.96°, within the existing joint limits. In ordinary development charts, an 8 ms isolated away delay retained 1729/1734 and reduced timing MAE from 4.426 to 3.932 ms. Larger delays cost notes.
+
+Freeze the three coordination changes and test them together, with and without the 8 ms delay, on new standard and stress charts. Use the original and the previously confirmed refined profile as controls, with the same three training checkpoints. The original checkpoint remains the reference. The currently strongest independently validated ordinary score remains 3884/3894.
+
+```sh
+for family in standard opposed_flicks hold_with_flicks flick_repeats; do
+  run="rhythm/experiments/runs/coordinated-confirm-$family"
+  mkdir -p "$run"
+  .venv/bin/python -u -m rhythm.experiments.paired --config "rhythm/experiments/coordinated_confirmation_$family.json" --out "$run" --workers 5 | tee -a "$run/run.log"
+done
+```
+
+### Combined controller confirmed
+
+The timed coordination profile is now packaged as `rhythm/checkpoint_coordination.json` using the original seed-41 weights and a version-2 motion profile. The original `rhythm/checkpoint.json` is still the frozen comparison.
+
+| Fresh chart family | Original hits | Coordinated with timing shift | Extra touches | Broken holds |
+| --- | ---: | ---: | ---: | ---: |
+| Standard | 4672/4863 | 4858/4863 | 86 → 6 | 4 → 3 |
+| Simultaneous opposite flicks | 869/1620 | 1605/1620 | 1604 → 15 | 0 → 0 |
+| Holds with flicks | 1027/1620 | 1614/1620 | 475 → 6 | 141 → 3 |
+| Repeated flicks | 907/1620 | 1525/1620 | 384 → 15 | 0 → 0 |
+
+The 8 ms delay cost one hit each on standard and repeated charts versus the same coordination controller with no delay. It improved timing across all four families, including 3.402 → 3.032 ms on standard and 8.636 → 6.324 ms on repeated charts, and reduced stress hold breaks from four to three. Nominal five-degree wrist limits held in the confirmed controller trials. All matched signature and contact-disabled checks passed. Per-tempo and per-checkpoint reports are in `runs/coordinated-confirm-*`.
+
+```sh
+.venv/bin/python -m rhythm.demo --chart signature --checkpoint rhythm/checkpoint_coordination.json
+.venv/bin/python -m rhythm.demo --chart generated --bpm 185 --checkpoint rhythm/checkpoint_coordination.json
+```
+
+### Physics robustness started
+
+The current packaged coordination checkpoint is the reference candidate. Compare it with the original on matched seeds under ±25% fingertip/screen sliding friction and ±20–25% passive wrist stiffness, plus two joint perturbation corners. The script records the actual effective friction seen at a MuJoCo fingertip-panel contact and saves each completed factor. This is simulation sensitivity evaluation, with the nominal scene left intact.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.physics_robustness --checkpoint rhythm/checkpoint_coordination.json --out rhythm/experiments/runs/physics-robustness/results.json
+```
+
+### Mixed-pattern training started
+
+The packaged coordination checkpoint is the current best verified controller. The mixed curriculum retains the original tap/hold stages and samples ordinary, opposed, held-flick, and repeated-flick charts in the final stage. Train three seeds from their original learned weights while keeping the validated mechanics. Mixed checkpoint selection requires a clean 4/4 signature. A termination after the first saved iteration reproduced the same search and final parameters as uninterrupted training in the resume smoke test.
+
+```sh
+for seed in 41 137 509; do
+  run="rhythm/experiments/runs/mixed-train-$seed"
+  start="rhythm/experiments/checkpoint-seed-$seed.json"
+  if [ "$seed" = 41 ]; then start=rhythm/checkpoint.json; fi
+  mkdir -p "$run"
+  .venv/bin/python -u -m rhythm.train --seed "$seed" --iterations 8 --population 12 --cases 8 --suite mixed --profile rhythm/experiments/coordinated_timed_profile.json --warm-start "$start" --state "$run/search_state.json" --output "$run/checkpoint.json" | tee -a "$run/train.log"
+done
+```
+
+### Physics robustness completed
+
+On the matched 743-note set the coordinated checkpoint scored 733 nominal, 742 at 0.75× fingertip friction, 692 at 1.25× friction, 695 at 0.80× wrist stiffness, and 743 at 1.25× wrist stiffness. The two interaction corners scored 731 and 713. It beat the original across every factor. The worst isolated cases were high friction and a softer wrist, mostly on stress charts. The solver returned sliding coefficients 0.75, 1.0 and 1.25 at loaded contacts. The perturbation scales both fingertip and panel sliding coefficients, since equal-priority contacts take the higher value. [MuJoCo contact parameter rules](https://mujoco.readthedocs.io/en/3.1.6/modeling.html#contact-parameters)
+
+### Mixed checkpoint confirmation protocol
+
+After all mixed training seeds complete, compare each result with its original weights and the fixed-motion coordination profile on untouched charts. The profiles and seeds are pinned across all four families. Use the trained profiles only if this comparison supports their benefit, and preserve the fixed checkpoint as a fallback.
+
+```sh
+for family in standard opposed_flicks hold_with_flicks flick_repeats; do
+  run="rhythm/experiments/runs/mixed-confirm-$family"
+  mkdir -p "$run"
+  .venv/bin/python -u -m rhythm.experiments.paired --config "rhythm/experiments/mixed_confirmation_$family.json" --out "$run" --workers 5 | tee -a "$run/run.log"
+done
+```
+
+### Away load-relief probe started
+
+The packaged coordination checkpoint remains the strongest verified controller, including 733/743 at nominal and 692/743 at higher friction in the matched physics set. The new probe tests whether reducing the force command after a loaded away contact recovers high-friction flicks, using measured normal load only. It leaves the judge and nominal checkpoint alone. No condition is revealed to the controller.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.away_load_relief
+```
+
+### Mixed training completed and fresh validation started
+
+Seed 41 ran 903 episodes and improved validation return per note 1.904 → 1.947. Seeds 137 and 509 each ran 886 episodes, improving 1.697 → 1.851 and 1.927 → 1.944. The earlier fixed candidate remains the best independently verified controller. The new warm-start checkpoints will now be tested against the fixed candidate and original weights on the new locked chart bank.
+
+### Mixed training confirmed on fresh charts
+
+| Family | Original hits | Fixed coordination hits | Mixed-trained hits | Fixed → mixed mean error |
+| --- | ---: | ---: | ---: | ---: |
+| Standard | 3247/3405 | 3398/3405 | 3400/3405 | 3.045 → 2.806 ms |
+| Opposed flicks | 671/1260 | 1247/1260 | 1258/1260 | 7.323 → 5.318 ms |
+| Holds with flicks | 817/1260 | 1257/1260 | 1260/1260 | 5.349 → 3.958 ms |
+| Repeated flicks | 713/1260 | 1190/1260 | 1211/1260 | 6.422 → 5.434 ms |
+| Total | 5448/7185 | 7092/7185 | 7129/7185 | |
+
+Extra touches were 1,974 → 32 → 15 and broken holds were 100 → 7 → 2. The mixed policy scored 2390/2394 at 100 BPM, 2402/2406 at 145, and 2337/2385 at 185. Seeds 41, 137 and 509 scored 2385, 2361 and 2383 of 2395, versus 2368, 2341 and 2383 for their fixed-profile counterparts. Signature and contact-disabled gates passed on every seed. Seed 41 is the leading demo candidate. Remaining repeated-flick errors include 39 away timeouts and 10 toward contact losses. Two other toward flicks lost contact on opposed charts. Reports in `runs/mixed-confirm-*` contain the chart seed banks, per-tempo and per-seed breakdowns, checksums, and timings.
+
+### Load-relief development sweep completed
+
+A gain of 0.003 rad/N brought the fixed seed-41 controller from 692 to 706 hits on the 743-note high-friction set, with extra touches 35 → 25 and broken holds 1 → 0. At nominal friction it went from 733 to 738 hits and 10 → 7 extra touches. The largest gain of 0.0045 recovered all opposed flicks at high friction and reduced repeated-flick hits at nominal friction. This was a development sweep, so the reflex is retained only as an experiment.
+
+### Mixed checkpoint physics comparison started
+
+Run the same matched nominal and perturbed mechanics bank for all mixed seeds. The original seed-41 checkpoint remains the reference inside each report. Compare against the saved fixed seed-41 report for the effect of training on that seed. Reports save each completed factor so rerunning the same command resumes.
+
+```sh
+for seed in 41 137 509; do
+  .venv/bin/python -u -m rhythm.experiments.physics_robustness --checkpoint "rhythm/experiments/runs/mixed-train-$seed/checkpoint.json" --out "rhythm/experiments/runs/physics-robustness-mixed-$seed/results.json"
+done
+```
+
+### Residual repeat-flick trace started
+
+The latest mixed confirmation missed 49 repeated flicks. Re-simulate every failed trial, preserve full per-substep traces, and bin by note position in the five-note phrase and tempo. The audit resumes after the last saved trial.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.audit_mixed_repeats
+```
+
+### Mixed checkpoint robustness completed
+
+Each row contains 743 matched notes. The seed-41 mixed checkpoint is at least as accurate as fixed coordination at every perturbation tested. It scored 740 nominal, 718 with higher friction, and 729 with a softer wrist. Seed 509 was stronger on the two worst perturbations, while seed 41 led on the nominal bank and training confirmation. Keep seed 41 for the local demo.
+
+| Factor | Original 41 | Fixed 41 | Mixed 41 | Mixed 137 | Mixed 509 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Nominal | 490 | 733 | 740 | 724 | 738 |
+| Lower friction | 587 | 742 | 742 | 740 | 739 |
+| Higher friction | 475 | 692 | 718 | 714 | 724 |
+| Softer wrist | 425 | 695 | 729 | 709 | 735 |
+| Firmer wrist | 522 | 743 | 743 | 731 | 738 |
+| Slick and soft | 556 | 731 | 737 | 737 | 718 |
+| Grippy and firm | 499 | 713 | 722 | 715 | 730 |
+
+### Repeated away sweep timing probe started
+
+The audit recovered all 49 missed repeat flicks. The last away gesture in an away–toward–away sequence accounted for all 39 timeouts, 35 of them at 185 BPM. Median travel was 6.14 mm with continuous contact. The 10 toward misses lost contact after 32–34 ms. Shorten the away sweep's wait only after a same-finger toward flick within 210 ms. Compare 41, 37, and 33 ms against the original 45 ms on new development charts. The currently verified best remains mixed seed 41.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.paired --config rhythm/experiments/repeat_wait_development.json --out rhythm/experiments/runs/repeat-wait-development --workers 6
+```
+
+### Repeat timing confirmation started
+
+At 45, 41, 37, and 33 ms the matched repeat set scored 1040, 1045, 1051, and 1050 of 1080. The 37 ms setting reduced away timeouts from 32 to 22 and extra touches from eight to seven, with 0.001 ms added to overall mean timing error. Lock 37 ms for fresh validation across all four families. The packaged mixed checkpoint is the verified reference. Headless signature and Switchback scored 4/4 and 8/8 with no extras or broken holds.
+
+```sh
+for family in standard opposed_flicks hold_with_flicks flick_repeats; do
+  run="rhythm/experiments/runs/repeat-wait-confirm-$family"
+  .venv/bin/python -u -m rhythm.experiments.paired --config "rhythm/experiments/repeat_wait_confirmation_$family.json" --out "$run" --workers 6
+done
+```
+
+### Repeat timing confirmation completed
+
+The 37 ms setting raised the repeated-flick score from 1380 to 1396 of 1440 on a new bank. Away timeouts fell 51 → 32, toward losses rose 9 → 12, and extra touches rose 9 → 12. Timing MAE was 5.294 ms for each. Seed results were 472 → 471, 442 → 445, and 466 → 480 of 480. At 185 BPM the aggregate improved 423 → 436 of 480. The standard, opposed, and held-flick families had identical scores and timings, and all physical controls passed. Keep the packaged seed-41 checkpoint while testing the lifted-contact regression.
+
+### Repeat toward support probe started
+
+The repeat-toward failures correlate with low normal load before takeoff. After a recently completed opposite-direction approach, add a small proximal command only once the toward fingertip actually contacts its lane near the note time. Compare this change at fixed earlier away timing against the earlier-away-only arm. Keep the unmodified mixed checkpoint in the paired development comparison.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.paired --config rhythm/experiments/repeat_toward_development.json --out rhythm/experiments/runs/repeat-toward-development --workers 6
+```
+
+### Repeat support confirmation started
+
+The development bank scored 1378/1440 for the verified mixed reference, 1395 with earlier away alone, then 1408, 1406, and 1404 with 0.015, 0.030, and 0.045 rad added to loaded toward flexion. Every pressure arm reduced 15 toward contact losses to zero and produced zero extra touches. At 0.015 rad, away timeouts increased from 30 to 32 relative to earlier away alone. Freeze 0.015 rad. Compare both individual changes against their combination on fresh charts across all three seeds.
+
+```sh
+for family in standard opposed_flicks hold_with_flicks flick_repeats; do
+  run="rhythm/experiments/runs/repeat-support-confirm-$family"
+  .venv/bin/python -u -m rhythm.experiments.paired --config "rhythm/experiments/repeat_support_confirmation_$family.json" --out "$run" --workers 6
+done
+```
+
+### Repeat support independently confirmed
+
+| Repeat family | Hits | Away timeouts | Toward losses | Extras | Timing MAE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mixed reference | 2079/2160 | 67 | 14 | 14 | 5.271 ms |
+| Earlier away | 2102/2160 | 44 | 14 | 15 | 5.263 ms |
+| Toward support | 2083/2160 | 77 | 0 | 0 | 5.279 ms |
+| Combined | 2112/2160 | 48 | 0 | 0 | 5.271 ms |
+
+At 100, 145, and 185 BPM the combined arm scored 720, 720, and 672 of 720. Seeds 41, 137, and 509 scored 720, 672, and 720 of 720. Every remaining repeat miss was an away timeout from seed 137 at 185 BPM. The combined arm matched the mixed reference exactly on 4,842 notes across non-repeat families, including two standard and two overlapped broken holds. Every signature and contact-disabled control passed. The demo checkpoint `rhythm/checkpoint_mixed.json` uses seed 41 and both settings. Its unmodified mixed training output is preserved under `runs/mixed-train-41/checkpoint.json`.
+
+### Final demo profile physics comparison started
+
+Compare the packaged checkpoint against the existing seven-cell mechanics bank. This is a paired follow-up using the same physics chart seeds and the same MuJoCo perturbations. Compare it with the prior seed-41 package in `runs/physics-robustness-mixed-41/results.json` to isolate repeat feedback.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.physics_robustness --checkpoint rhythm/checkpoint_mixed.json --out rhythm/experiments/runs/physics-robustness-repeat-feedback/results.json
+```
+
+### Faster mixed training started
+
+The verified demo is `rhythm/checkpoint_mixed.json`. It scored 4/4 on Held Line at 0.75 ms mean timing error and 24/24 on the default 185 BPM practice chart at 1.968 ms, with zero extras or broken holds. The remaining fast-repeat failures cluster in checkpoint seed 137. The original training tempos topped out at 156 BPM. Warm-start the three verified mixed checkpoints using the final repeat-feedback settings and add training exposure above 156 BPM, while leaving 100, 145 and 185 BPM out of training. Use fresh chart seeds for any adoption decision.
+
+```sh
+for seed in 41 137 509; do
+  run="rhythm/experiments/runs/fast-train-$seed"
+  mkdir -p "$run"
+  .venv/bin/python -u -m rhythm.train --seed "$((63000+seed))" --iterations 5 --population 8 --cases 8 --suite mixed --tempos 106 156 174 196 --profile rhythm/experiments/repeat_supported_profile.json --warm-start "rhythm/experiments/runs/mixed-train-$seed/checkpoint.json" --state "$run/search_state.json" --output "$run/checkpoint.json" | tee -a "$run/train.log"
+done
+```
+
+### Final demo physics comparison completed
+
+| Factor | Original | Mixed before repeat feedback | Packaged demo |
+| --- | ---: | ---: | ---: |
+| Nominal | 490 | 740 | 742 |
+| Lower friction | 587 | 742 | 740 |
+| Higher friction | 475 | 718 | 726 |
+| Softer wrist | 425 | 729 | 732 |
+| Firmer wrist | 522 | 743 | 743 |
+| Slick and soft | 556 | 737 | 736 |
+| Grippy and firm | 499 | 722 | 724 |
+
+Each cell has 743 matched notes. Repeat feedback improved the higher-friction score and cost two hits at lower friction, one at the slick/soft corner. At the latter corner extra touches rose 10 → 13 and broken holds 3 → 4. On nominal mechanics extra touches fell 6 → 4 and broken holds stayed zero. The scoring and nominal mechanics were identical across runs.
+
+### Faster training confirmation protocol
+
+The final demo checkpoint remains the best verified model. Compare faster-trained weights with their starting mixed weights using identical repeat feedback on every arm. First run the repeat bank, then standard, opposed and held-flick banks. No evaluation tempo was included in the fast training tempo list. Exact seeds are in each manifest.
+
+```sh
+for family in flick_repeats standard opposed_flicks hold_with_flicks; do
+  run="rhythm/experiments/runs/fast-confirm-$family"
+  .venv/bin/python -u -m rhythm.experiments.paired --config "rhythm/experiments/fast_confirmation_$family.json" --out "$run" --workers 6
+done
+```
+
+### Faster training completed and independent confirmation running
+
+The faster curriculum completed 421, 438 and 438 rollouts for warm starts 41, 137 and 509. Validation reward per note rose 1.910 → 1.923, 1.714 → 1.903 and 1.934 → 1.941. Those training-selection results do not determine which checkpoint ships. Run the four frozen confirmation manifests above as the next independent check.
+
+### Packaged checkpoint on the initial benchmark
+
+The packaged controller hit 272/272 on the chart bank used to diagnose the original 264/272 result. At 100, 145 and 185 BPM it scored 89/89, 87/87 and 96/96 with timing MAE of 1.629, 2.208 and 2.256 ms. It recorded zero failed flicks, extra touches, or broken holds. This is a matched diagnostic replay of a known chart bank. The later confirmation banks provide independent evidence.
+
+```sh
+.venv/bin/python -m rhythm.evaluate --checkpoint rhythm/checkpoint_mixed.json --per-tempo 4 --output rhythm/experiments/runs/packaged-baseline-replay/score.json
+```
+
+### Faster seed-41 physics confirmation started
+
+Faster training improved the untouched repeat bank from 2112/2160 to 2159/2160 and eliminated both opposed misses. In the standard bank it added two broken holds from seed 137. Compare the faster seed-41 checkpoint with the packaged seed-41 checkpoint on the matched mechanics bank before changing the demo. The current package remains independently verified.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.physics_robustness --checkpoint rhythm/experiments/runs/fast-train-41/checkpoint.json --out rhythm/experiments/runs/physics-robustness-fast-41/results.json
+```
+
+### Faster training confirmation completed
+
+| Family | Warm-start hits | Faster training hits | Extras | Broken holds | Timing MAE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Standard | 1936/1938 | 1934/1938 | 2 → 4 | 2 → 4 | 2.744 → 2.402 ms |
+| Opposed flicks | 1438/1440 | 1440/1440 | 2 → 0 | 0 → 0 | 5.333 → 4.430 ms |
+| Holds with flicks | 1438/1440 | 1436/1440 | 2 → 5 | 2 → 3 | 3.950 → 2.990 ms |
+| Repeated flicks | 2112/2160 | 2159/2160 | 1 → 1 | 0 → 0 | 5.338 → 4.009 ms |
+
+All signature and contact-disabled controls passed. Faster training recovered 47 of seed 137's 48 away timeouts on this repeat bank, with the remaining timeout at 185 BPM. All three new checkpoints beat their own warm start on repeat timing. Standard and overlapped hold regressions justify preserving the packaged demo. The reports retain both the per-tempo results and the per-seed breakdown for every family.
+
+### Faster seed-41 physics confirmation completed
+
+Faster seed 41 tied the packaged controller on all four fresh nominal chart families, hitting all 2,326 notes. On the matched physics bank it scored 741, 741, 720, 730, 743, 734 and 724 out of 743. The package scored 742, 740, 726, 732, 743, 736 and 724, respectively. Faster training added a nominal broken hold and a high-friction broken hold. Keep `rhythm/checkpoint_mixed.json` as the local demo. The new checkpoints and optimizer states remain available under `runs/fast-train-*`.
+
+### Residual and stopping point
+
+The only fast-trained repeat failure was a little-finger away flick with seed 137, chart seed 5718511 at 185 BPM. The pad stayed down, traveled 6.990 mm by the 145 ms deadline, and crossed 7 mm at the next 1 ms sample. This validates the deadline without changing the judge. Use the saved `runs/fast-residual/trace.json` command and trace for follow-up. The verified demo, training state, and comparison reports are saved locally, with no evaluation runs pending.
+
+## Additional coordination and robustness experiments
+
+The packaged mixed controller remains the reference, with 272/272 on the initial benchmark and a clean 4/4 signature. The faster search recovered the remaining 185 BPM repeat errors on seed 137 but introduced hold breaks. Replay both arms on every matched nominal trial with a broken hold before changing its commands.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.audit_matched_holds --arms warm fast --report rhythm/experiments/runs/fast-confirm-standard/report.json --report rhythm/experiments/runs/fast-confirm-hold_with_flicks/report.json --out rhythm/experiments/runs/hold-regression-audit/traces.json
+```
+
+### Evidence from broken holds
+
+There are two disturbances in the reproduced nominal regressions. Six broken-hold events across the two arms occurred 25–38 ms after taps, usually near an index or little-finger load dip. The other five events occurred 5–11 ms from an away flick. At the exact lost sample the holding finger's normal load was zero and wrist pitch was moving away from the panel. Loaded contact returned shortly afterward. These event counts include cases reproduced by both arms.
+
+### Hold support development started
+
+The reference is the existing mixed checkpoint. Test added flexion proportional to measured wrist velocity during a hold, with motion gain 0.025, 0.050 and 0.080 s. Include constant additional flexion and added away preload as separate comparators. The charts mix the recorded regressions with fresh development phrases. Faster-trained checkpoints are compared on the same charts.
+
+```sh
+for family in standard hold_with_flicks; do
+  run="rhythm/experiments/runs/hold-support-development-$family"
+  .venv/bin/python -u -m rhythm.experiments.paired --config "rhythm/experiments/hold_support_development_$family.json" --out "$run" --workers 6
+done
+```
+
+### Hold support development completed and fresh confirmation started
+
+Across 3,786 development notes and three faster-trained checkpoints, the reference lost 19 holds and produced 20 extra touches. Raising constant hold flexion from 0.085 to 0.110 rad recovered all 19 and left four extras. A 0.050 s wrist-rate coefficient recovered 18 and left one extra. A larger 0.080 s gain also recovered 18, slightly improving hold-with-flick timing and slightly worsening standard timing. Freeze 0.050 s and 0.110 rad as separate candidates. Validate against the warm-start controllers and faster-trained controllers on fresh charts across all four families. These commands resume per chart.
+
+```sh
+for family in standard hold_with_flicks opposed_flicks flick_repeats; do
+  run="rhythm/experiments/runs/hold-support-confirm-$family"
+  .venv/bin/python -u -m rhythm.experiments.paired --config "rhythm/experiments/hold_support_confirmation_$family.json" --out "$run" --workers 6
+done
+```
+
+### Hold support confirmed and matched mechanics sweep started
+
+The wrist-rate correction had zero broken holds across all three faster-trained seeds on 9,225 fresh notes. It scored 9,223/9,225 with three extra touches, versus 9,216 hits, ten extras and seven broken holds for faster training alone. Constant flexion tied by hits and broken holds and had six extras. Rate support reduced standard mean timing error from 2.480 to 2.476 ms and hold-with-flick error from 3.116 to 3.071 ms. Every signature and contact-disabled control passed. The existing packaged controller remains the demo until the mechanics comparison.
+
+The fresh mechanics bank crosses four chart families, 100, 145 and 185 BPM, three training seeds, and nine fingertip friction and passive wrist stiffness settings. It includes slick/firm and grippy/soft cases, omitted from the previous physics bank. The same charts run on the packaged weights, faster training, and faster training with either support correction. The output records the actual loaded sliding coefficient and scores under each setting. Each completed chart is appended to the resume journal.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/hold_support_mechanics.json --out rhythm/experiments/runs/hold-support-mechanics --workers 7
+```
+
+### Hold support mechanics comparison completed
+
+Across 18,900 notes and nine mechanics settings, the warm-start references scored 18,520, faster training scored 18,584, wrist-rate support scored 18,618, and constant support scored 18,597. The rate arm had six broken holds and 185 extras, versus 18 and 234 for faster training alone. Constant support had one broken hold and 216 extras. Under nominal mechanics the rate arm scored 2,100/2,100 with no extras or broken holds. Its paired improvement over the packaged weights across settings was +0.26 to +0.82 percentage points at 95% confidence. Grippy and firm remained worse than the packaged weights (2,037 versus 2,051 of 2,100). Among the nine conditions, rate support was weakest in grippy and soft at 1,994/2,100.
+
+### Controlled mechanics training started
+
+The packaged checkpoint remains the stable demo and wrist-rate support is the stronger training reference. Train three seed-matched pairs from the rate-supported faster weights. The control fits nominal physics. The experiment samples sliding friction 0.78–1.22 and wrist stiffness 0.82–1.21, with one third of rollouts at the nominal setting. Both arms use identical training charts, search seeds, motion profile, and an identical factor-sampled selection bank. Each arm gets nine iterations, twelve candidates, and twelve charts per iteration. Training tempos leave 100, 145, and 185 BPM unseen. The state saves the sampled factors, effective configuration, original sources, RNG, and search progress.
+
+```sh
+for arm in nominal randomized; do
+  for seed in 41 137 509; do
+    run="rhythm/experiments/runs/mechanics-train-$arm-$seed"
+    mkdir -p "$run"
+    .venv/bin/python -u -m rhythm.train --seed "$((270000+seed))" --iterations 9 --population 12 --cases 12 --suite mixed --tempos 110 156 174 196 --domain "rhythm/experiments/training_domain_$arm.json" --profile rhythm/experiments/hold_supported_profile.json --warm-start "rhythm/experiments/runs/fast-train-$seed/checkpoint.json" --state "$run/search_state.json" --output "$run/checkpoint.json" | tee -a "$run/train.log"
+  done
+done
+```
+
+### Unseen combinations baseline started
+
+A separate chart bank tests interactions absent from the four training families. It pairs offset opposite flicks, two held fingers during simultaneous flicks, variable-repeat spacings, and four-note chords with a subsequent hold and repeated tap. Compare all three packaged, faster, and rate-supported starting checkpoints. Chart seeds and note timings are independent of the current policy. Use these results as diagnostics for the next coordination changes.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/composition_development.json --out rhythm/experiments/runs/composition-development --workers 4
+```
+
+### Mechanics training confirmation protocol
+
+The nine physics settings were established before training. The new confirmation reuses those factor values, adds two interpolated combinations, and draws fresh charts for all settings. It compares the trained nominal and randomized arms against the same rate-supported warm weights, with three seed-matched replicates. Adoption requires evidence beyond selection-bank reward, including nominal hold behavior and performance in the grippy corners.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/mechanics_training_confirmation.json --out rhythm/experiments/runs/mechanics-training-confirm --workers 8
+```
+
+### Contact-onset audit started
+
+Grip and wrist stiffness hurt rapid alternating flicks most often. In the grippy/firm case at 185 BPM, chart 7368501 contains three away and three toward flicks without recognized onset. Replay the same chart at nominal friction, high friction, and two stiffness settings. Record loaded contact and finger action at 1 ms resolution around missing onsets to distinguish continuous contact from a fingertip that never reached the panel.
+
+```sh
+for pair in 1/1 1.25/1 1.25/0.8 1.25/1.25; do
+  friction="${pair%/*}"
+  wrist="${pair#*/}"
+  .venv/bin/python -m rhythm.flick_trace --checkpoint rhythm/experiments/runs/fast-train-41/checkpoint.json --profile '{"hold_velocity_gain_s":0.05}' --family flick_repeats --phrases 4 --case 185 7368501 --friction-factor "$friction" --wrist-stiffness-factor "$wrist" --output "rhythm/experiments/runs/contact-onset-audit/f-${friction}-w-${wrist}.json"
+done
+```
+
+### Wider chart interactions and contact-onset audit completed
+
+On the new composed charts, the rate-supported checkpoints eliminated all six broken holds after four-note chords and reduced double-held breaks from 19 to three. They still missed 405 toward flicks on staggered charts and 216 on double-held charts. The three detailed staggered cases reproduced 15/15 toward misses, all losing contact after 12–43 ms with less than 2.2 mm of travel. The current controller applies wrist compensation to opposite flicks within 4 ms, while the new charts offset their timing by 8–34 ms.
+
+The loaded-onset audit found continuous contact across every sample in the ±45 ms hit windows of all 12 no-onset failures across the three high-friction replays. The preceding away note could score, but commanding the standard rest angle left the finger loaded at approximately 30 N. The same chart scored 20/20 at nominal. The domain-training resume check terminated a run after its first iteration and reproduced the exact learned parameters, factor draws, and validation scores after 65 rollouts.
+
+### Two independent controller development sweeps started
+
+Keep the rate-supported faster checkpoints as the references. Widen the timing window for wrist support during opposed toward flicks while keeping the original 4 ms threshold for timing shifts. Independently, try a lower proximal target after a flick reaches 7 mm while its fingertip remains in contact. Judge hits, fresh lifts, and all existing physical controls remain in force. The trial journals and manifests save the seeds, factors, and exact commands.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/staggered_flick_development.json --out rhythm/experiments/runs/staggered-flick-development --workers 4
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/flick_retraction_development.json --out rhythm/experiments/runs/flick-retraction-development --workers 4
+```
+
+### Mechanics training completed and independent factor confirmation started
+
+Nominal and randomized training completed 1,495 rollouts each at seed 41 and 1,545 each at seeds 137 and 509. Selection mean reward per note for nominal versus randomized was 1.909 versus 1.896 for seed 41, 1.858 versus 1.873 for seed 137, and 1.930 versus 1.932 for seed 509. Both arms used identical validation factor draws for each seed. The nominal arm and randomized arm led different seeds, so retain all six weights and evaluate against the same rate-supported warm starts on the frozen bring-up bank. The command is above under the confirmation protocol.
+
+### Wider wrist support and active retraction development completed
+
+A 36 ms support window improved staggered charts from 900/1,125 to 1,018/1,125 and reduced extra touches 584 → 132. A 48 ms window tied for the tested timing range. The simultaneous double-hold family was identical since its pair already fell inside the old window.
+
+Retraction to 0 rad after measured travel restored all 35 away and all 35 toward onsets on the high-friction repeat bank. Hits changed 2,674 → 2,744 of 2,880 and timing error 4.075 → 3.973 ms, with the same extras and no broken holds. The grippy/firm case improved most, 654 → 697 of 720. A negative target tied and the more neutral 0.10 rad target missed one extra note. Choose 0 rad to test on new charts.
+
+### Controller refinements confirmation started
+
+Use three independent rate-supported checkpoints and a fresh bank of eight chart families under four mechanics settings. Compare the two individual changes and their combination against the unmodified warm reference. The chart bank includes the original families and the four new coordination tests. The existing packaged checkpoint remains available throughout this experiment.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/controller_refinements_confirmation.json --out rhythm/experiments/runs/controller-refinements-confirm --workers 6
+```
+
+### Residual wrist support probe started
+
+After applying the 36 ms window, all six residual losses in the sampled staggered charts were toward-first gestures. Median contact lasted 37 ms and achieved 1.51 mm, with wrist pitch about −0.04° at onset. In the sampled double-hold cases, thirteen simultaneous toward notes lifted at 40 ms median, achieving 3.47 mm as the wrist moved from −1.66° to −3.41°. These cases could need either static support when wrist pitch is still small or extra flexion under negative wrist velocity. Compare those supports separately with release and timing held fixed.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/toward_pressure_development.json --out rhythm/experiments/runs/toward-pressure-development --workers 5
+```
+
+### Mechanics randomization, controller refinements, and pressure results
+
+The independent mechanics bank evaluated 31,053 notes. Warm-start weights scored 30,620, nominal search scored 30,637, and randomized search scored 30,684. Randomization reduced timing MAE 3.414 → 2.894 ms and extra touches 407 → 382 compared with the warm start. Its largest gain was under grippy/soft mechanics, 2,685 → 2,741 of 2,823 with three versus one broken hold. Slick and slick/soft lost ten hits apiece. Seed 137 gained 90 hits and seed 41 lost 31. These results support continuing to use randomized training as an experiment while retaining the demo and per-seed results.
+
+On 21,876 fresh notes, widened wrist support and retraction increased hits from 20,409 to 20,679 across all three seeds and lowered extra touches 2,802 → 1,479. The paired chart-bootstrap improvement was +0.61 to +1.97 points. Mean timing error improved 3.339 → 3.322 ms. Standard, wide-chord and ordinary opposed charts were unchanged. Retraction lost nine hits in double-held charts and added one broken hold, even though repeated flicks gained 60 hits. Greater constant flexion or wrist-rate assistance during opposed toward flicks performed worse overall. It frequently broke one of the held notes under grippy/soft mechanics, so those pressure changes remain experimental.
+
+### Stagger timing and retraction dwell experiments started
+
+Wait briefly before a toward stroke when the away starts later, or when two other fingers are holding. Evaluate these situations separately. In a second experiment, retract only if the pad is still in contact for an additional 8, 16, or 24 ms after reaching the real 7 mm travel. Compare the changes with the combined controller. Use distinct development charts and test grippy corners. Timing error and actual contact continuity remain part of the evaluation.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/toward_timing_development.json --out rhythm/experiments/runs/toward-timing-development --workers 5
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/retraction_dwell_development.json --out rhythm/experiments/runs/retraction-dwell-development --workers 5
+```
+
+### Composed replay checkpoint
+
+The seed-41 faster checkpoint with wrist-rate support, wider opposed support, and active retraction is saved as `rhythm/checkpoint_composed.json`. It scored 272/272 on the initial benchmark and 4/4 on the signature. On chart 7368501, grippy/firm repeat score improved from 12/20 to 19/20. Staggered chart 8548500 at 185 BPM scored 24/25. On the nominal composition bank the wrist pitch limit reached −5.008° in both reference and candidate. Its soft stop is unchanged.
+
+```sh
+.venv/bin/python -m rhythm.demo --chart signature --checkpoint rhythm/checkpoint_composed.json
+.venv/bin/python -m rhythm.demo --chart staggered_flicks --bpm 185 --seed 8548500 --checkpoint rhythm/checkpoint_composed.json
+.venv/bin/python -m rhythm.demo --chart flick_repeats --bpm 185 --seed 7368501 --friction-factor 1.25 --wrist-stiffness-factor 1.25 --checkpoint rhythm/checkpoint_composed.json
+```
+
+### Selective timing confirmation started
+
+In development, applying 24 ms extra delay to the earlier toward stroke improved staggered hits 1,587 → 1,669 and extras 350 → 191. On two-held charts, 16 ms preserved 1,719 hits with broken holds 13 → 3 and extras 646 → 389. A 24 ms delay in the same double-hold case added more hits and more breaks, so keep 16 ms. Added retraction dwell lost hits at 8, 16, and 24 ms. Test whether excluding vigorous retraction while two other scheduled holds remain active protects those charts. Pair both changes and their combination on new charts and keep hold integrity, timing, and extra touches in the comparison.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/selective_coordination_confirmation.json --out rhythm/experiments/runs/selective-coordination-confirm --workers 7
+```
+
+### Selective timing confirmed
+
+The timing-only arm scored 20,944/21,888 versus 20,767 for the composed reference. Extra touches fell 1,334 → 771 and broken holds fell 14 → 6. Timing MAE increased 3.373 → 3.533 ms. Staggered hits rose 2,409 → 2,565 and double-held hits 2,753 → 2,774. The gains were concentrated in seeds 41 and 509. Seed 137 lost 62 hits. Suppressing retraction during two holds on its own lost ten hits and broke three more holds. The practical seed-41 demo uses the verified timings and retains active retraction. Its earlier version can be reconstructed from `controller_refinements_confirmation.json`.
+
+### Composed curriculum and learned motion search started
+
+Warm starts use the three faster-trained weights with the verified timing profile. Both arms train on the same composition curriculum, randomized mechanics, seeds, and compute. The motion-search arm also learns eight bounded settings for away approach and sweep timing, wrist and hold support, and toward coordination. The control keeps those settings fixed and trains the existing ten timing weights. Each arm gets nine iterations, sixteen candidates, and sixteen charts per iteration. Stage three samples the four original and four composed families equally. The independent confirmation will use new charts and mechanics settings.
+
+```sh
+for arm in fixed learned; do
+  for seed in 41 137 509; do
+    run="rhythm/experiments/runs/composed-train-$arm-$seed"
+    mkdir -p "$run"
+    motion_args=()
+    if [ "$arm" = learned ]; then motion_args=(--motion-bounds rhythm/experiments/composed_motion_bounds.json); fi
+    .venv/bin/python -u -m rhythm.train --seed "$((350000+seed))" --iterations 9 --population 16 --cases 16 --suite composed --tempos 110 128 156 174 196 --domain rhythm/experiments/training_domain_randomized.json --profile rhythm/experiments/composed_training_profile.json --warm-start "rhythm/experiments/runs/fast-train-$seed/checkpoint.json" --state "$run/search_state.json" --output "$run/checkpoint.json" "${motion_args[@]}" | tee -a "$run/train.log"
+  done
+done
+```
+
+### Measured away load experiment started
+
+The remaining repeat misses with retraction are mostly loaded away gestures that run out of travel, particularly at high friction. The earlier load-relief probe improved a small high-friction bank. Test it again on the current composed controller across three seeds, low and nominal friction, and two high-friction conditions. It uses only the pad's measured normal force after a valid onset, reducing proximal flexion by a capped amount. No friction setting or score is passed to the controller.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/away_load_composed_development.json --out rhythm/experiments/runs/away-load-composed-development --workers 4
+```
+
+### Load feedback comparison completed
+
+The unconditioned normal-load reflex traded cases across friction settings. At a gain of 0.003 rad/N, hits improved 2,446 → 2,491 on grippy mechanics and 2,207 → 2,310 on grippy/soft. Nominal hits fell 2,565 → 2,485, slick hits fell 2,585 → 2,464, and overall extras rose 962 → 1,215. Keep the current demo free of that reflex. The comparison remains available by checkpoint and chart family.
+
+### Motion feedback development started
+
+Two responses will be compared when the pad falls behind its measured slide trajectory. One reduces normal load only during a lagging away gesture. The other uses the hand model's fingertip Jacobian to correct along-panel travel while minimizing the vertical correction. Both act on the same proximal finger and coupled tendon commands, require actual fingertip contact to activate, and use a bounded adjustment. They receive no mechanical condition or judge outcome.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/slide_feedback_development.json --out rhythm/experiments/runs/slide-feedback-development --workers 5
+```
+
+The mechanics evaluator's resume check terminated a trial bank after its first saved chart, simulated a partially written journal record, and reproduced all 16 charts and the aggregate report byte-for-byte after resuming. The verification is in `runs/mechanics-bank-resume-check/verified.json`.
+
+### Independent chart structures baseline started
+
+The composition curriculum trains eight families. Two further families are held out entirely. One samples variable-length holds, singles, chords and flicks on a randomized grid, respecting each finger's available time. The other pairs simultaneous same-direction flicks while a different finger holds. Evaluate the previous mixed weights and current composed checkpoints under nominal and grippy/soft mechanics. Include 215 BPM as a separate extrapolation check beyond the requested 100, 145, and 185 BPM.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/structural_holdout_baseline.json --out rhythm/experiments/runs/structural-holdout-baseline --workers 4
+```
+
+### Composed training confirmation protocol
+
+Freeze fresh seeds for all eight original and composed families and both independent structures. Compare each seed with its timing-refined warm start. Include difficult mechanical conditions from earlier experiments and keep the two additional 215 BPM bins separate in the per-tempo metrics. Both trained arms use the same sampled charts and condition values. Results from the training selection bank will be recorded separately.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/composed_training_confirmation.json --out rhythm/experiments/runs/composed-training-confirm --workers 8
+```
+
+### Composed training completed
+
+Fixed versus learned motion selection reward per note was 1.826 versus 1.859 at seed 41, 1.818 versus 1.801 at seed 137, and 1.857 versus 1.853 at seed 509. Their warm-start values were 1.739, 1.715, and 1.853. The six files record 2,567–2,633 rollouts each. The independent confirmation is running with the frozen manifest above.
+
+### Independent structures exposed same-direction coupling
+
+On the entirely held-out chart structures the composed controllers gained 65 hits (5,069 → 5,134 of 5,964), cut broken holds 160 → 95, and reduced timing MAE 4.229 → 3.688 ms. Simultaneous same-direction flicks still caused 182 toward contact losses, 79 away timeouts, and 83 broken holds. The grippy/soft case had 542 misses across both families. The nominal case had 288. The first replay examples are in `runs/parallel-flick-audit`.
+
+### Same-direction flick development started
+
+Matched traces show that same-direction toward attempts lift after 34–35 ms with about 1.3 mm travel. Same-direction away attempts drive the wrist near its −5° limit and can release prematurely or continue through the 145 ms timeout. Broken holds cluster around the double-away onset. Test symmetric motion staggering while keeping the chart times fixed, and compare it with wrist support applied only to loaded toward gestures that share a timestamp.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/parallel_flick_development.json --out rhythm/experiments/runs/parallel-flick-development --workers 5
+```
+
+For a saved mechanics run whose source has since changed, use the source snapshot. This launches the previous code in a temporary package while preserving the current workspace files and trial journal. The exact-result resume check passed with this command after the evaluator had changed.
+
+```sh
+run="rhythm/experiments/runs/composed-training-confirm"
+.venv/bin/python -m rhythm.experiments.resume "$run/source" rhythm.experiments.mechanics_bank -- --config rhythm/experiments/composed_training_confirmation.json --out "$run" --workers 8
+```
+
+### Conservative finalist selection started
+
+The recent timing and randomized training runs helped some seeds and regressed others. Reuse the saved motion-search finalists and select on a separate development bank. Require a clean physical signature and at least the warm start's nominal hits with no additional nominal broken holds. Choose the eligible policy with the highest worst-condition return per note, using mean return to break ties. Use the existing reward function and fresh charts under nominal, slick, grippy/soft, and grippy/firm mechanics. This bank is for selection only. A different bank will evaluate any selected checkpoint.
+
+```sh
+run="rhythm/experiments/runs/composed-rerank"
+.venv/bin/python -m rhythm.experiments.rerank_policies prepare --config rhythm/experiments/composed_rerank_config.json --out "$run"
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config "$run/bank.json" --out "$run/trials" --workers 6
+.venv/bin/python -m rhythm.experiments.rerank_policies choose --bank "$run/trials" --out "$run"
+```
+
+### Composed training confirmation completed
+
+Across 62,226 matched notes and six mechanics settings, the timing-refined warm starts scored 59,138, fixed-motion composed training scored 59,696, and learned-motion training scored 59,719. Fixed training reduced extras 3,251 → 2,335 and broken holds 221 → 191, with timing MAE 3.354 → 3.470 ms. Learned motion had 2,462 extras, 226 broken holds, and 4.009 ms MAE. Fixed training improved all six mechanics settings in aggregate. It gained 330 and 295 hits for seeds 41 and 137, while seed 509 lost 67. At 215 BPM, fixed training hit 4,004/4,374 versus 3,969 for the warm starts, with 41 rather than 54 broken holds. Its paired chart-bootstrap gain was +0.70 to +1.10 percentage points.
+
+### Direction-specific same-direction coordination started
+
+The prior 24 ms symmetric stagger eliminated 69 broken holds on paired-flick development charts and raised hits 1,680 → 1,771 of 1,944. Toward wrist support alone raised hits to 1,761 and still broke 65 holds. Both controls address different failure modes. Test a combination that reserves wrist support for toward pairs and staggers only away pairs, with an arm that staggers only while another finger must hold. Compare 24 and 31 ms on new charts using the composed fixed-motion training outputs. The original judge keeps the exact chart timings.
+
+The lag-based load and tangential feedback probes were approximately neutral overall. Tangential feedback at gain 0.7 changed extra touches 542 → 534 with the same 5,470/6,075 hits and one broken hold. The unconditioned load arm lost 132 hits. Neither is enabled in the replay.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/parallel_direction_confirmation.json --out rhythm/experiments/runs/parallel-direction-confirm --workers 5
+```
+
+### Independent actuator and control-rate sensitivity started
+
+Prior evaluations perturb friction and passive wrist stiffness. This trial independently scales the finger actuator gain by 0.82 or 1.18, then varies the interval between finger commands from 4 ms to 3 or 6 ms. The physical integrator and judge continue at 1 ms. Include two combined conditions and restore model values from the original every trial. Compare the composed warm and fixed-motion trained checkpoints with fresh seeds at all three requested tempos. The report records the actual control interval and actuator gains.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/control_sensitivity.json --out rhythm/experiments/runs/control-sensitivity --workers 6
+```
+
+### Finer physics step verification started
+
+Run the same nominal and grippy/soft charts with 1.0, 0.5, and 0.25 ms physics steps where specified. Keep the controller at 4 ms and the scoring deadline at 145 ms of simulation time. This isolates simulation resolution from chart timing. Compare hits, directional failures, extra touches and broken holds across three seeds.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/substep_confirmation.json --out rhythm/experiments/runs/substep-confirm --workers 5
+```
+
+### Direction-specific coordination verified
+
+Across 11,868 fresh notes, applying wrist support to same-direction toward pairs and staggering away pairs by ±24 ms during a hold raised hits 10,921 → 11,072. Extra touches fell 924 → 621 and broken holds fell 111 → 21. Mean timing error rose 4.055 → 4.660 ms. The broader 31 ms variant hit five fewer notes and broke one more hold. Save the winning 24 ms profile in the normal checkpoint format and compare it directly with the tested wrapper using identical charts, physics, and training seeds.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/delivery_equivalence.json --out rhythm/experiments/runs/delivery-equivalence --workers 5
+```
+
+### Conservative selection confirmation started
+
+The worst-case return selector chose a different saved finalist for seeds 41 and 137 and kept the warm start for seed 509. The matched comparison with the warm, fixed, and learned weights uses new chart seeds and an interpolated mechanics condition.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/conservative_selection_confirmation.json --out rhythm/experiments/runs/conservative-selection-confirm --workers 7
+```
+
+### Control-rate and physics resolution results
+
+Fixed-motion training improved hits in each of seven actuator and command-rate perturbations. For example, at 6 ms between commands it scored 2,212/2,271, up from 2,173. Under firmer fingers it scored 2,162 versus 2,128. Its softer fingers still broke 21 holds in 2,271 notes.
+
+The finer-step test exposed a more consequential failure. At 1.0, 0.5 and 0.25 ms physics steps the trained arm hit 1,964, 1,935 and 1,893 out of 2,037. Away timeouts rose 5 → 54 → 103, while toward losses fell 37 → 5 → 1. On three reproduced repeat charts, the score changed 60/60 → 54/60 → 47/60. Median away travel fell from 7.037 to 6.936 mm and at the finest step 13 away notes reached the deadline in continuous contact. Median finger travel decreased while the palm contribution remained similar. The recorded peak normal load increased. The controller update interval remained 4 ms.
+
+### Substep-aware training started
+
+Run two paired motion searches from the fixed composed weights. Both search four bounded away-sweep parameters, train on the same charts, and randomize friction and wrist stiffness. The experimental arm also sees 0.5 ms physics steps among its training samples. The reference trains at 1.0 ms. Both select on the same mixed-resolution mechanics bank. The quarter-millisecond step remains untouched during training and selection for an independent transfer test.
+
+```sh
+for arm in nominal variable; do
+  for seed in 41 137 509; do
+    run="rhythm/experiments/runs/substep-train-$arm-$seed"
+    mkdir -p "$run"
+    .venv/bin/python -u -m rhythm.train --seed "$((410000+seed))" --iterations 7 --population 12 --cases 16 --suite composed --tempos 110 130 156 174 196 --domain "rhythm/experiments/training_substeps_$arm.json" --profile rhythm/experiments/substep_training_profile.json --motion-bounds rhythm/experiments/substep_motion_bounds.json --warm-start "rhythm/experiments/runs/composed-train-fixed-$seed/checkpoint.json" --state "$run/search_state.json" --output "$run/checkpoint.json" | tee -a "$run/train.log"
+  done
+done
+```
+
+### Away sweep range development started
+
+Compare a faster start to the away sweep, two extended end poses, and a slightly more open initial contact. This is a short fixed-motion comparison on independent repeated charts at three resolutions plus a grippy/soft condition. The trained checkpoint, nominal signature, and score thresholds remain the comparison controls. Check whether a simple motion change recovers the finer-step timeout before choosing another training change.
+
+```sh
+.venv/bin/python -u -m rhythm.experiments.mechanics_bank --config rhythm/experiments/substep_sweep_development.json --out rhythm/experiments/runs/substep-sweep-development --workers 5
+```
+
+### Packaged controller equivalence and conservative selection results
+
+The normal checkpoint and the experimental wrapper produced identical trial records on all 144 paired cases. The seed-41 portable checkpoint is `rhythm/checkpoint_trained.json`. Its original benchmark score was 272/272, its signature played 4/4 at 3.75 ms mean timing error, and its contact-off replay scored 0/4. The 185 BPM parallel case scored 22/24 with zero extra touches or broken holds.
+
+On the new conservative-selection test the warm, fixed, learned, and reranked controllers hit 21,999, 22,225, 22,289, and 22,210 of 23,910. The rerank recovered hits versus the warm starts but had 13 more broken holds than fixed training and 68 more extra touches. Fixed training is the current replay. Learned and reranked checkpoints remain saved as experimental alternatives.

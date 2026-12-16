@@ -1,0 +1,999 @@
+{
+  "config": {
+    "seed": 350509,
+    "iterations": 9,
+    "population": 16,
+    "cases": 16,
+    "motion": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "flick_release_m": 0.007,
+      "hold_flick_preload_rad": 0.1,
+      "hold_preload_end_s": 0.12,
+      "hold_preload_away_only": true,
+      "opposed_toward_wrist_gain": 3.6,
+      "away_delay_s": 0.008,
+      "repeat_away_wait_s": 0.037,
+      "repeat_toward_pressure_rad": 0.015,
+      "hold_velocity_gain_s": 0.05,
+      "opposed_support_window_s": 0.036,
+      "flick_retract_rad": 0.0,
+      "early_toward_delay_s": 0.024,
+      "two_hold_toward_delay_s": 0.016,
+      "away_wait_s": 0.045
+    },
+    "suite": "composed",
+    "start_weights": [
+      -0.27766220762159827,
+      -0.44222484253826605,
+      -0.2522771739839926,
+      -0.4984354225638888,
+      0.257207291133974,
+      -0.40769599356003694,
+      0.6153648962759961,
+      -0.3142875751014387,
+      -0.09573215971975685,
+      0.013282806880732478
+    ],
+    "tempos": [
+      110,
+      128,
+      156,
+      174,
+      196
+    ],
+    "validation_seed": 1350509,
+    "mujoco": "3.1.6",
+    "numpy": "1.26.4",
+    "source_sha256": {
+      "train.py": "268b1b4927cb7a9e76806ad628cc7ec508c63f521831e465260702384f4ca597",
+      "play.py": "89f82151ee778bd6bc507fb1f216c0b5ce4249062622d84194df357491ac0a00",
+      "charts.py": "57cda88a8fe719e3ef38d7d7a9dc9f9aceb2f50c94f1d21d3e1f5c23d31b9bd1",
+      "model.py": "3a83142719f4cec39cbce6bbb9e750187a7551d412b4ac308b269021b29b573b",
+      "judge.py": "8456e9eb1c8704733f0078677e947cbb76cc5db9fd128087dbdd92550583b9c1",
+      "stress_charts.py": "6022e4e27272ce9b8fc9331609a6f2eb25330e676568b3560ddaa461ab0054da",
+      "challenge_charts.py": "bd27a61216709e29aa72bf1cac0534a3f62cf387f602e1a7b2dead2dca16d8d7",
+      "dynamics.py": "58814e2cdef6723251c578e3b7f24b7c3291aaa78332fba92c518202917dd5d2",
+      "training_domain.py": "18b4960602af4235ee0e20d371ac125df714858e7c93ed990a51b754acceb632"
+    },
+    "domain": {
+      "randomize_training": true,
+      "friction": [
+        0.78,
+        1.22
+      ],
+      "wrist_stiffness": [
+        0.82,
+        1.21
+      ],
+      "nominal_fraction": 0.33
+    },
+    "validation_factors": [
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 1.0103827309018958,
+        "wrist_stiffness": 1.2019213362351575
+      },
+      {
+        "friction": 1.018244281597261,
+        "wrist_stiffness": 0.8668961101399116
+      },
+      {
+        "friction": 1.1296408325702127,
+        "wrist_stiffness": 1.107127691207904
+      },
+      {
+        "friction": 1.1274455620535369,
+        "wrist_stiffness": 0.9829847019336342
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 1.0046050357371172,
+        "wrist_stiffness": 1.0123263266683344
+      },
+      {
+        "friction": 1.0724683521105365,
+        "wrist_stiffness": 0.9972761170748661
+      },
+      {
+        "friction": 1.0278889602230485,
+        "wrist_stiffness": 1.0384758892205195
+      },
+      {
+        "friction": 0.8391351782819226,
+        "wrist_stiffness": 0.9866129161297518
+      },
+      {
+        "friction": 0.8174645060564285,
+        "wrist_stiffness": 1.1039786882753884
+      },
+      {
+        "friction": 0.8387873405262629,
+        "wrist_stiffness": 1.171260149669828
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 0.8278819212754879,
+        "wrist_stiffness": 1.1768912493046684
+      },
+      {
+        "friction": 1.0806036208870893,
+        "wrist_stiffness": 1.034627971315569
+      },
+      {
+        "friction": 0.8402999748537868,
+        "wrist_stiffness": 0.9721397450820453
+      },
+      {
+        "friction": 0.8907535407728018,
+        "wrist_stiffness": 1.037725535680502
+      },
+      {
+        "friction": 1.1175227664114415,
+        "wrist_stiffness": 0.8534851351336229
+      },
+      {
+        "friction": 0.9997847156329285,
+        "wrist_stiffness": 1.0118298689738119
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 0.8194038805560206,
+        "wrist_stiffness": 0.9845580268892112
+      },
+      {
+        "friction": 1.0803015275304566,
+        "wrist_stiffness": 1.1379817182059586
+      },
+      {
+        "friction": 0.8718294456412728,
+        "wrist_stiffness": 1.1682230714293824
+      },
+      {
+        "friction": 0.9273831896376534,
+        "wrist_stiffness": 0.8338810912483198
+      },
+      {
+        "friction": 1.085533563688834,
+        "wrist_stiffness": 0.9536521865708079
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      }
+    ]
+  },
+  "rng": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": 46901304436761003134557679176506382078,
+      "inc": 332634899183499050103381692593038614487
+    },
+    "has_uint32": 0,
+    "uinteger": 379381406
+  },
+  "evaluations": 2304,
+  "log": [
+    {
+      "iteration": 1,
+      "stage": 2,
+      "best_reward_per_note": 1.95344,
+      "factors": [
+        {
+          "friction": 1.1047594065771316,
+          "wrist_stiffness": 0.9363496497041693
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 0.8501444216855369,
+          "wrist_stiffness": 1.0105476969145986
+        },
+        {
+          "friction": 0.8675019171025622,
+          "wrist_stiffness": 0.8518900390617351
+        },
+        {
+          "friction": 1.0423015278823424,
+          "wrist_stiffness": 0.9964358660249746
+        },
+        {
+          "friction": 1.042283834507672,
+          "wrist_stiffness": 1.1444486295017695
+        },
+        {
+          "friction": 0.9557419572544965,
+          "wrist_stiffness": 0.9752735738903561
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 0.8497858487409266,
+          "wrist_stiffness": 1.1406999965342086
+        },
+        {
+          "friction": 1.0345792259249726,
+          "wrist_stiffness": 1.0517202720314964
+        },
+        {
+          "friction": 1.082717301616074,
+          "wrist_stiffness": 1.0068218895210186
+        },
+        {
+          "friction": 0.9128113395234336,
+          "wrist_stiffness": 1.121410395505694
+        },
+        {
+          "friction": 1.1902822205163275,
+          "wrist_stiffness": 1.1575814148992927
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "stage": 2,
+      "best_reward_per_note": 1.96366,
+      "factors": [
+        {
+          "friction": 1.0813209782540911,
+          "wrist_stiffness": 1.0382940603265631
+        },
+        {
+          "friction": 1.1836417287162222,
+          "wrist_stiffness": 1.0443052756847773
+        },
+        {
+          "friction": 1.1771730425955653,
+          "wrist_stiffness": 0.8465563002685113
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.14318723890621,
+          "wrist_stiffness": 1.1187929463328938
+        },
+        {
+          "friction": 0.8146609324250182,
+          "wrist_stiffness": 0.838953007736574
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.053857547119903,
+          "wrist_stiffness": 1.0111638325223926
+        },
+        {
+          "friction": 1.1847960403050077,
+          "wrist_stiffness": 1.002788321309099
+        },
+        {
+          "friction": 1.1022308163314727,
+          "wrist_stiffness": 0.8835625963604044
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 0.7907626010694132,
+          "wrist_stiffness": 0.9248008847437796
+        },
+        {
+          "friction": 0.9885252490555627,
+          "wrist_stiffness": 1.2021371348413343
+        },
+        {
+          "friction": 1.0832639774361534,
+          "wrist_stiffness": 0.9066775398979271
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "stage": 2,
+      "best_reward_per_note": 1.95986,
+      "factors": [
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.1630705901220422,
+          "wrist_stiffness": 0.887479134029487
+        },
+        {
+          "friction": 0.8810709194136963,
+          "wrist_stiffness": 1.0252338858518986
+        },
+        {
+          "friction": 1.193026847016387,
+          "wrist_stiffness": 0.9476840268445785
+        },
+        {
+          "friction": 0.867202524979102,
+          "wrist_stiffness": 0.9187861795061922
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 0.994986446961719,
+          "wrist_stiffness": 0.8224399446564711
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 0.9185647798853828,
+          "wrist_stiffness": 1.0633611690303055
+        },
+        {
+          "friction": 0.8220304197752052,
+          "wrist_stiffness": 1.1568525637941582
+        },
+        {
+          "friction": 0.9278325627128827,
+          "wrist_stiffness": 1.1331696855720033
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 0.840685422435115,
+          "wrist_stiffness": 0.834099660521871
+        },
+        {
+          "friction": 1.219393113950608,
+          "wrist_stiffness": 1.1682666303367082
+        },
+        {
+          "friction": 1.02640421592553,
+          "wrist_stiffness": 1.1653586111311247
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        }
+      ]
+    },
+    {
+      "iteration": 4,
+      "stage": 3,
+      "best_reward_per_note": 1.86497,
+      "factors": [
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0344001941955596,
+          "wrist_stiffness": 1.0887286821855422
+        },
+        {
+          "friction": 1.0497214526701082,
+          "wrist_stiffness": 1.1718995413423468
+        },
+        {
+          "friction": 1.1408512948272913,
+          "wrist_stiffness": 1.1643524386535336
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 0.8084514261425594,
+          "wrist_stiffness": 1.085058235701227
+        },
+        {
+          "friction": 0.9162733789762056,
+          "wrist_stiffness": 0.9032053534388425
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 0.952330004047611,
+          "wrist_stiffness": 0.8972787880700814
+        },
+        {
+          "friction": 0.9091113559086894,
+          "wrist_stiffness": 0.9650772261679093
+        },
+        {
+          "friction": 1.0508070571160113,
+          "wrist_stiffness": 1.1238359130381217
+        },
+        {
+          "friction": 1.0048193077011058,
+          "wrist_stiffness": 0.8291207899067693
+        },
+        {
+          "friction": 1.0974236526826866,
+          "wrist_stiffness": 1.0989523819980145
+        },
+        {
+          "friction": 1.0123133249879197,
+          "wrist_stiffness": 1.07243219268393
+        }
+      ]
+    },
+    {
+      "iteration": 5,
+      "stage": 3,
+      "best_reward_per_note": 1.90653,
+      "factors": [
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 0.8301456213783405,
+          "wrist_stiffness": 1.0005642785768627
+        },
+        {
+          "friction": 1.1354533626236545,
+          "wrist_stiffness": 0.9558980851484838
+        },
+        {
+          "friction": 0.9491327440077322,
+          "wrist_stiffness": 0.9721262547022481
+        },
+        {
+          "friction": 0.8267480637509038,
+          "wrist_stiffness": 1.1236224826002754
+        },
+        {
+          "friction": 1.1735313313987972,
+          "wrist_stiffness": 0.9794588409095469
+        },
+        {
+          "friction": 0.8576481117982959,
+          "wrist_stiffness": 1.0227116078320106
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.056907208812434,
+          "wrist_stiffness": 1.0012589284786848
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 0.8213114730579513,
+          "wrist_stiffness": 1.0933432180251383
+        },
+        {
+          "friction": 0.8240695523317602,
+          "wrist_stiffness": 0.9665147117785349
+        },
+        {
+          "friction": 1.0245716791603976,
+          "wrist_stiffness": 1.1769736794659902
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.189420464616286,
+          "wrist_stiffness": 0.8897507886904429
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        }
+      ]
+    },
+    {
+      "iteration": 6,
+      "stage": 3,
+      "best_reward_per_note": 1.92746,
+      "factors": [
+        {
+          "friction": 1.1835190240409044,
+          "wrist_stiffness": 0.9866055026538287
+        },
+        {
+          "friction": 0.9786894086670788,
+          "wrist_stiffness": 1.0557644885805186
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 0.9603208109147069,
+          "wrist_stiffness": 1.1942691577053326
+        },
+        {
+          "friction": 0.9381767034955261,
+          "wrist_stiffness": 0.9269588129679001
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 0.8859917935619166,
+          "wrist_stiffness": 1.1687222105649742
+        },
+        {
+          "friction": 0.7991924874704881,
+          "wrist_stiffness": 1.0675058545513236
+        },
+        {
+          "friction": 1.0440260966603598,
+          "wrist_stiffness": 1.1372810563815419
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.12372550417493,
+          "wrist_stiffness": 1.1255987108870142
+        },
+        {
+          "friction": 0.7868926568195945,
+          "wrist_stiffness": 1.2055244579969142
+        },
+        {
+          "friction": 0.9197239369069184,
+          "wrist_stiffness": 1.0668866198746652
+        },
+        {
+          "friction": 1.1290942981428456,
+          "wrist_stiffness": 0.8884365769334571
+        }
+      ]
+    },
+    {
+      "iteration": 7,
+      "stage": 3,
+      "best_reward_per_note": 1.89701,
+      "factors": [
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 0.8245637598237467,
+          "wrist_stiffness": 0.9932577139550165
+        },
+        {
+          "friction": 0.8012591892179688,
+          "wrist_stiffness": 1.0855476353102276
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0675042944415214,
+          "wrist_stiffness": 0.8530629555511668
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 0.838965125611006,
+          "wrist_stiffness": 1.0077552919576651
+        },
+        {
+          "friction": 1.0479872115078466,
+          "wrist_stiffness": 1.1614536805666529
+        },
+        {
+          "friction": 1.1468216566612326,
+          "wrist_stiffness": 0.829014132160515
+        },
+        {
+          "friction": 1.145639437479812,
+          "wrist_stiffness": 1.0789326545575288
+        },
+        {
+          "friction": 0.9519464135725119,
+          "wrist_stiffness": 0.8391927040264806
+        },
+        {
+          "friction": 1.1582530833500304,
+          "wrist_stiffness": 0.9410127306717151
+        },
+        {
+          "friction": 1.1694712547587396,
+          "wrist_stiffness": 1.0669760840743219
+        },
+        {
+          "friction": 0.9571101055902502,
+          "wrist_stiffness": 1.1290016208335953
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        }
+      ]
+    },
+    {
+      "iteration": 8,
+      "stage": 3,
+      "best_reward_per_note": 1.91519,
+      "factors": [
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.118883424478376,
+          "wrist_stiffness": 0.9816518349448772
+        },
+        {
+          "friction": 1.1977132094267082,
+          "wrist_stiffness": 1.0846574145341865
+        },
+        {
+          "friction": 1.1724484009291676,
+          "wrist_stiffness": 1.0246091754583166
+        },
+        {
+          "friction": 0.9682336326086185,
+          "wrist_stiffness": 1.0068216081766068
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 0.813042066554779,
+          "wrist_stiffness": 1.1809245831758632
+        },
+        {
+          "friction": 1.1842196000627783,
+          "wrist_stiffness": 1.0225021390663425
+        },
+        {
+          "friction": 1.1211850719066976,
+          "wrist_stiffness": 1.051307311390597
+        },
+        {
+          "friction": 1.0499658173607398,
+          "wrist_stiffness": 1.1682272802871472
+        },
+        {
+          "friction": 0.9110761310109162,
+          "wrist_stiffness": 1.065185774238479
+        },
+        {
+          "friction": 0.8812385609295201,
+          "wrist_stiffness": 0.9436805039750867
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.084767160219576,
+          "wrist_stiffness": 0.9226596842866437
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        }
+      ]
+    },
+    {
+      "iteration": 9,
+      "stage": 3,
+      "best_reward_per_note": 1.87373,
+      "factors": [
+        {
+          "friction": 0.8337828843691836,
+          "wrist_stiffness": 1.0303779516872025
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 0.8702850959837634,
+          "wrist_stiffness": 1.0404631008175542
+        },
+        {
+          "friction": 0.8171707835149798,
+          "wrist_stiffness": 1.1577932261382258
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0136342264036542,
+          "wrist_stiffness": 1.0559852048371912
+        },
+        {
+          "friction": 1.2046386457787228,
+          "wrist_stiffness": 0.9792940793457606
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.1653519395698617,
+          "wrist_stiffness": 1.0767777631404039
+        },
+        {
+          "friction": 1.0131156042941092,
+          "wrist_stiffness": 1.0175413975454242
+        },
+        {
+          "friction": 0.8468984581722079,
+          "wrist_stiffness": 0.8518911082098076
+        },
+        {
+          "friction": 1.0117594007488893,
+          "wrist_stiffness": 1.160954756249807
+        },
+        {
+          "friction": 1.212349235455404,
+          "wrist_stiffness": 0.9986784252632395
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0728431631799917,
+          "wrist_stiffness": 0.9610475827298529
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        }
+      ]
+    }
+  ],
+  "center": [
+    -0.28361277997368733,
+    -0.40429506403443405,
+    -0.24031797652948644,
+    -0.5587233713109633,
+    0.21882415437267091,
+    -0.37754631093030283,
+    0.5360397233365677,
+    -0.2495303165017032,
+    -0.057172519505782254,
+    0.049889023163777343
+  ],
+  "spread": [
+    0.07,
+    0.07,
+    0.07051253584450842,
+    0.07,
+    0.07,
+    0.07,
+    0.07,
+    0.07,
+    0.07,
+    0.07
+  ],
+  "champions": [
+    [
+      -0.27766220762159827,
+      -0.44222484253826605,
+      -0.2522771739839926,
+      -0.4984354225638888,
+      0.257207291133974,
+      -0.40769599356003694,
+      0.6153648962759961,
+      -0.3142875751014387,
+      -0.09573215971975685,
+      0.013282806880732478
+    ],
+    [
+      -0.27766220762159827,
+      -0.44222484253826605,
+      -0.2522771739839926,
+      -0.4984354225638888,
+      0.257207291133974,
+      -0.40769599356003694,
+      0.6153648962759961,
+      -0.3142875751014387,
+      -0.09573215971975685,
+      0.013282806880732478
+    ],
+    [
+      -0.38986382642769657,
+      -0.3361104023611361,
+      -0.12254259234571213,
+      -0.47970962971637554,
+      0.21013198339052533,
+      -0.4492385764048894,
+      0.6334949522268511,
+      -0.3551795583359049,
+      -0.014676715930697928,
+      0.019000388228095424
+    ],
+    [
+      -0.38267425026207813,
+      -0.4306162322149326,
+      -0.41417537427231266,
+      -0.5364991994651154,
+      0.21002393171609995,
+      -0.5140662933761571,
+      0.457663768143863,
+      -0.2863850667172503,
+      -0.0858609621390017,
+      0.16076323090327382
+    ],
+    [
+      -0.38267425026207813,
+      -0.4306162322149326,
+      -0.41417537427231266,
+      -0.5364991994651154,
+      0.21002393171609995,
+      -0.5140662933761571,
+      0.457663768143863,
+      -0.2863850667172503,
+      -0.0858609621390017,
+      0.16076323090327382
+    ],
+    [
+      -0.29090644406334326,
+      -0.4425929497125604,
+      -0.33157753789733146,
+      -0.5141869478537641,
+      0.26349596112650026,
+      -0.36328982978586866,
+      0.6104287985376331,
+      -0.3329916011958131,
+      0.10633933631542138,
+      0.06901293724136971
+    ],
+    [
+      -0.27766220762159827,
+      -0.44222484253826605,
+      -0.2522771739839926,
+      -0.4984354225638888,
+      0.257207291133974,
+      -0.40769599356003694,
+      0.6153648962759961,
+      -0.3142875751014387,
+      -0.09573215971975685,
+      0.013282806880732478
+    ],
+    [
+      -0.27766220762159827,
+      -0.44222484253826605,
+      -0.2522771739839926,
+      -0.4984354225638888,
+      0.257207291133974,
+      -0.40769599356003694,
+      0.6153648962759961,
+      -0.3142875751014387,
+      -0.09573215971975685,
+      0.013282806880732478
+    ],
+    [
+      -0.22436996596817427,
+      -0.3053731184311542,
+      -0.19226745026234687,
+      -0.5471752870432546,
+      0.19039203237377994,
+      -0.26842159566321744,
+      0.5178390811776825,
+      -0.2587620030050091,
+      -0.07644874886402109,
+      0.10192280703860682
+    ],
+    [
+      -0.3567971169423345,
+      -0.45013997826919594,
+      -0.28568607788008327,
+      -0.5726916426375034,
+      0.18605807187111154,
+      -0.29793116232438555,
+      0.4743602808030554,
+      -0.29963427187249464,
+      0.013220400435831725,
+      0.03263985113871918
+    ]
+  ]
+}

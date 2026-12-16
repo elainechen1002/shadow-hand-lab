@@ -5,7 +5,8 @@ from dataclasses import dataclass
 import mujoco
 import numpy as np
 
-from .judge import Judge
+from .experiments.parallel_feedback import ParallelFlickControl
+from .judge import FLICK_DISTANCE, HIT_WINDOW, Judge
 from .model import DT, FINGERS, LANE_WIDTH, PANEL_BIT, WRIST_JOINT, make_model
 
 
@@ -35,6 +36,13 @@ class Observation:
     contacts: tuple[int, ...]
     preview: tuple[tuple, ...]
     wrist_pitch: float
+    wrist_rate: float
+    contact_start: np.ndarray
+    contact_lane: np.ndarray
+    contact_start_y: np.ndarray
+    contact_y_bounds: np.ndarray
+    prior_notes: tuple = (None,) * 4
+    flick_travel_time: np.ndarray | None = None
 
 
 class FingerPolicy:
@@ -48,40 +56,239 @@ class FingerPolicy:
         self.tap_dwell = .033 + .017*w[4]
         self.joint_feedback, self.velocity_feedback, self.contact_feedback = w[5:8]
         self.toward_sweep, self.away_sweep = .046 + .015*w[8:]
+        self.toward_sweep_weight = float(w[8])
+        self.away_start = CURL
+        self.away_prep = PREP
+        self.away_end = AWAY_END
+        self.away_wait = .045
+        self.repeat_away_wait = None
+        self.repeat_toward_pressure = 0.
+        self.away_release = .143
+        self.away_delay = 0.
+        self.toward_delay = 0.
+        self.hold_flexion = HOLD_FLEXION_OFFSET
+        self.hold_wrist_gain = 0.
+        self.hold_velocity_gain = 0.
+        self.hold_flick_preload = 0.
+        self.hold_preload_away_only = False
+        self.hold_preload_end = .160
+        self.opposed_stagger = 0.
+        self.opposed_toward_pressure = 0.
+        self.opposed_toward_wrist_gain = 0.
+        self.opposed_toward_velocity_gain = 0.
+        self.opposed_support_window = CONTROL_INTERVAL
+        self.early_toward_delay = 0.
+        self.two_hold_toward_delay = 0.
+        self.flick_release_distance = None
+        self.flick_retract = None
+        self.flick_retract_delay = 0.
+        self.flick_retract_during_two_holds = True
+        self.parallel_toward_stagger = 0.
+        self.parallel_away_stagger = 0.
+        self.parallel_toward_wrist_gain = 0.
+        self.parallel_away_requires_hold = False
+        self.parallel_control = None
+
+    def configure_flicks(self, motion):
+        tendons = {
+            "away_start_tendon_rad": ("away_start", CURL),
+            "away_prep_tendon_rad": ("away_prep", PREP),
+            "away_end_tendon_rad": ("away_end", AWAY_END),
+        }
+        timings = {"away_wait_s": "away_wait", "away_release_s": "away_release",
+                   "repeat_away_wait_s": "repeat_away_wait",
+                   "opposed_support_window_s": "opposed_support_window",
+                   "early_toward_delay_s": "early_toward_delay",
+                   "two_hold_toward_delay_s": "two_hold_toward_delay",
+                   "flick_retract_delay_s": "flick_retract_delay",
+                   "hold_preload_end_s": "hold_preload_end"}
+        adjustments = {
+            "hold_flexion_rad": "hold_flexion",
+            "hold_wrist_gain": "hold_wrist_gain",
+            "hold_velocity_gain_s": "hold_velocity_gain",
+            "hold_flick_preload_rad": "hold_flick_preload",
+            "away_delay_s": "away_delay",
+            "toward_delay_s": "toward_delay",
+            "opposed_stagger_s": "opposed_stagger",
+            "opposed_toward_pressure_rad": "opposed_toward_pressure",
+            "opposed_toward_wrist_gain": "opposed_toward_wrist_gain",
+            "opposed_toward_velocity_gain_s": "opposed_toward_velocity_gain",
+            "repeat_toward_pressure_rad": "repeat_toward_pressure",
+            "parallel_toward_stagger_s": "parallel_toward_stagger",
+            "parallel_away_stagger_s": "parallel_away_stagger",
+            "parallel_toward_wrist_gain": "parallel_toward_wrist_gain",
+        }
+        switches = {"hold_preload_away_only": "hold_preload_away_only",
+                    "flick_retract_during_two_holds": "flick_retract_during_two_holds",
+                    "parallel_away_requires_hold": "parallel_away_requires_hold"}
+        allowed = ({"toward_min_s", "toward_range_s", "flick_release_m", "flick_retract_rad"}
+                   | switches.keys() | tendons.keys() | timings.keys() | adjustments.keys())
+        if motion.keys() - allowed:
+            raise ValueError(f"Unknown motion settings: {motion}")
+        if "toward_range_s" in motion:
+            lower, upper = motion["toward_range_s"]
+            if not 0 < lower <= upper or not np.isfinite(upper):
+                raise ValueError("Toward sweep range must be positive, finite, and ordered.")
+            self.toward_sweep = lower + (upper - lower) * (self.toward_sweep_weight + 1) / 2
+        if "toward_min_s" in motion:
+            minimum = motion["toward_min_s"]
+            if not np.isfinite(minimum) or minimum <= 0:
+                raise ValueError("Toward sweep minimum must be positive and finite.")
+            self.toward_sweep = max(self.toward_sweep, minimum)
+        for key, (attribute, default) in tendons.items():
+            if key in motion:
+                value = motion[key]
+                if not 0 <= value <= np.pi:
+                    raise ValueError(f"{key} is outside the tendon control range.")
+                pose = default.copy()
+                pose[2] = value
+                setattr(self, attribute, pose)
+        for key, attribute in timings.items():
+            if key in motion:
+                value = motion[key]
+                if not np.isfinite(value) or value < 0:
+                    raise ValueError(f"{key} must be finite and nonnegative.")
+                setattr(self, attribute, value)
+        for key, attribute in adjustments.items():
+            if key in motion:
+                value = motion[key]
+                if not np.isfinite(value):
+                    raise ValueError(f"{key} must be finite.")
+                setattr(self, attribute, value)
+        if "flick_release_m" in motion:
+            value = motion["flick_release_m"]
+            if not np.isfinite(value) or value < FLICK_DISTANCE:
+                raise ValueError("Release travel must meet the physical flick distance.")
+            self.flick_release_distance = value
+        if "flick_retract_rad" in motion:
+            value = motion["flick_retract_rad"]
+            if not -.25 <= value <= REST[1]:
+                raise ValueError("Flick retraction must be within the extension range.")
+            self.flick_retract = value
+        for key, attribute in switches.items():
+            if key in motion:
+                if type(motion[key]) is not bool:
+                    raise ValueError(f"{key} must be boolean.")
+                setattr(self, attribute, motion[key])
+        if self.parallel_toward_wrist_gain < 0.:
+            raise ValueError("Parallel toward wrist gain must be nonnegative.")
+        if any((self.parallel_toward_stagger, self.parallel_away_stagger, self.parallel_toward_wrist_gain)):
+            self.parallel_control = ParallelFlickControl(self.finger_action, self.parallel_toward_stagger,
+                                                        self.parallel_away_stagger, self.parallel_toward_wrist_gain,
+                                                        self.parallel_away_requires_hold)
+        else:
+            self.parallel_control = None
+        return self
+
+    def flick_travel_complete(self, observation, note):
+        lane = note.lane
+        if self.flick_release_distance is None or observation.contact_lane[lane] != lane:
+            return False
+        if abs(observation.contact_start[lane] - note.time) > HIT_WINDOW + 1e-9:
+            return False
+        endpoint = observation.contact_y_bounds[lane, int(note.direction == 1)]
+        return note.direction * (endpoint - observation.contact_start_y[lane]) >= self.flick_release_distance
+
+    @staticmethod
+    def other_holds(observation, lane, time):
+        return sum(any(note.kind == "hold" and note.time <= time <= note.end for note in notes)
+                   for other, notes in enumerate(observation.preview) if other != lane)
 
     def action(self, observation):
+        if self.parallel_control is not None:
+            return self.parallel_control.action(observation)
+        return self.finger_action(observation)
+
+    def finger_action(self, observation):
         commands = np.tile(REST, (4, 1))
+        opposed_control = any((self.opposed_stagger, self.opposed_toward_pressure,
+                               self.opposed_toward_wrist_gain, self.opposed_toward_velocity_gain,
+                               self.away_delay, self.toward_delay, self.early_toward_delay, self.two_hold_toward_delay))
         for lane, notes in enumerate(observation.preview):
             prep = False
-            for note in notes:
+            for previous, note in zip((observation.prior_notes[lane], *notes), notes):
                 age = observation.time - note.time
                 lead = self.tap_lead
                 end = self.tap_dwell
+                opposed = False
+                separation = np.inf
                 if note.kind == "hold":
                     lead, end = self.hold_lead, note.duration + .014
                 elif note.kind == "flick":
+                    if opposed_control:
+                        separation = min((other.time - note.time for other_lane, pending in enumerate(observation.preview)
+                                          if other_lane != lane for other in pending
+                                          if other.kind == "flick" and other.direction == -note.direction),
+                                         key=abs, default=np.inf)
+                    opposed = abs(separation) <= CONTROL_INTERVAL
+                    if opposed:
+                        age += note.direction * self.opposed_stagger
+                    else:
+                        age -= self.toward_delay if note.direction == 1 else self.away_delay
+                    if note.direction == 1 and abs(separation) <= self.opposed_support_window:
+                        if separation > CONTROL_INTERVAL:
+                            age -= min(separation, self.early_toward_delay)
+                        if self.two_hold_toward_delay and self.other_holds(observation, lane, note.time) >= 2:
+                            age -= self.two_hold_toward_delay
                     lead = self.toward_lead if note.direction == 1 else self.away_lead
-                    end = .143
+                    end = .143 if note.direction == 1 else self.away_release
                 lead += .013 * self.joint_feedback * (observation.position[lane, 1] - REST[1])
                 lead += .0015 * self.velocity_feedback * np.clip(observation.velocity[lane, 1], -6, 6)
                 contact = observation.contacts[lane] >= 0
                 if -lead <= age <= end:
                     command = FLAT
                     if note.kind == "flick":
-                        first, last = (FLAT, CURL) if note.direction == 1 else (CURL, AWAY_END)
+                        if self.flick_travel_complete(observation, note):
+                            if self.flick_retract is not None and observation.contacts[lane] == lane:
+                                reached = (observation.flick_travel_time[lane, int(note.direction == 1)]
+                                           if observation.flick_travel_time is not None else observation.time)
+                                hold_clear = (self.flick_retract_during_two_holds
+                                              or self.other_holds(observation, lane, observation.time) < 2)
+                                if hold_clear and observation.time >= reached + self.flick_retract_delay:
+                                    commands[lane, 1] = self.flick_retract
+                                    break
+                            continue
+                        first, last = (FLAT, CURL) if note.direction == 1 else (self.away_start, self.away_end)
                         sweep_time = self.toward_sweep if note.direction == 1 else self.away_sweep
-                        blend = min(max((age + lead - .045) / sweep_time, 0.), 1.)
+                        wait = .045 if note.direction == 1 else self.away_wait
+                        quick_reversal = (previous is not None and previous.kind == "flick"
+                                          and previous.direction != note.direction
+                                          and note.time - previous.time <= .210)
+                        if quick_reversal and note.direction == -1 and self.repeat_away_wait is not None:
+                            wait = self.repeat_away_wait
+                        blend = min(max((age + lead - wait) / sweep_time, 0.), 1.)
                         command = first + blend * (last - first)
+                        if (quick_reversal and note.direction == 1 and self.repeat_toward_pressure
+                                and observation.contacts[lane] == lane
+                                and abs(observation.contact_start[lane] - note.time) <= HIT_WINDOW):
+                            command[1] += self.repeat_toward_pressure
                     commands[lane] = command
+                    if note.kind == "flick" and note.direction == 1 and abs(separation) <= self.opposed_support_window:
+                        commands[lane, 1] += self.opposed_toward_pressure
+                        commands[lane, 1] += max(0., -self.opposed_toward_wrist_gain * observation.wrist_pitch)
+                        commands[lane, 1] += min(.10, max(
+                            0., -self.opposed_toward_velocity_gain * observation.wrist_rate
+                        ))
                     if note.kind == "hold":
-                        commands[lane, 1] += HOLD_FLEXION_OFFSET
+                        commands[lane, 1] += self.hold_flexion
+                        commands[lane, 1] += max(0., -self.hold_wrist_gain * observation.wrist_pitch)
+                        commands[lane, 1] += min(.10, max(0., -self.hold_velocity_gain * observation.wrist_rate))
+                        if self.hold_flick_preload:
+                            preload = max((
+                                min(1., max(0., (observation.time - other.time + .055) / .022),
+                                    max(0., (self.hold_preload_end + other.time - observation.time) / .026))
+                                for other_lane, pending in enumerate(observation.preview) if other_lane != lane
+                                for other in pending if other.kind == "flick"
+                                and (not self.hold_preload_away_only or other.direction == -1)
+                            ), default=0.)
+                            commands[lane, 1] += self.hold_flick_preload * preload
                     commands[lane, 1] += .028 * self.contact_feedback * (1 if contact else -1)
                     break
                 if note.kind == "flick" and note.direction == -1 and -.155 <= age < -lead:
                     prep = True
             else:
                 if prep:
-                    commands[lane] = PREP
+                    commands[lane] = self.away_prep
         # Tilt moves the palm and fingers together. Proximal flexion offsets
         # most of that shared motion while each finger follows its own note.
         commands[:, 1] -= WRIST_FLEXION_COMPENSATION * observation.wrist_pitch
@@ -94,8 +301,9 @@ class Game:
         self.data = mujoco.MjData(self.model)
         wrist = self.model.joint(WRIST_JOINT)
         self.wrist_qpos = int(wrist.qposadr[0])
+        self.wrist_dof = int(wrist.dofadr[0])
         self.finger_qpos = slice(self.wrist_qpos + 1, None)
-        self.finger_qvel = slice(int(wrist.dofadr[0]) + 1, None)
+        self.finger_qvel = slice(self.wrist_dof + 1, None)
         self.panel = self.model.geom("touchscreen").id
         self.tips = {self.model.geom(f"{finger}_tip").id: i for i, finger in enumerate(FINGERS)}
         self.pads = [self.model.site(f"{finger}_pad").id for finger in FINGERS]
@@ -112,13 +320,18 @@ class Game:
         self.judge = Judge(chart)
         self.steps = 0
         self.lanes = (-1,) * 4
+        self.contact_start = np.full(4, -np.inf)
+        self.contact_lane = np.full(4, -1)
+        self.contact_start_y = np.zeros(4)
+        self.contact_y_bounds = np.zeros((4, 2))
+        self.flick_travel_time = np.full((4, 2), np.inf)
         self.notes = tuple(tuple(note for note in chart.notes if note.lane == lane) for lane in range(4))
         self.cursors = [0] * 4
         self.wrist_min = self.wrist_max = self.wrist_pitch
 
     @property
     def done(self):
-        return self.data.time >= self.chart.end - DT / 2
+        return self.data.time >= self.chart.end - self.model.opt.timestep / 2
 
     @property
     def time(self):
@@ -130,12 +343,14 @@ class Game:
 
     def observe(self):
         preview = []
+        prior = []
         time = self.data.time
         for lane, notes in enumerate(self.notes):
             index = self.cursors[lane]
             while index < len(notes) and notes[index].end + .16 < time:
                 index += 1
             self.cursors[lane] = index
+            prior.append(notes[index - 1] if index else None)
             visible = []
             for note in notes[index:index+3]:
                 if note.time > time + LOOKAHEAD:
@@ -144,7 +359,9 @@ class Game:
             preview.append(tuple(visible))
         return Observation(time, self.data.qpos[self.finger_qpos].reshape(4, 4),
                            self.data.qvel[self.finger_qvel].reshape(4, 4), self.lanes,
-                           tuple(preview), self.wrist_pitch)
+                           tuple(preview), self.wrist_pitch, float(self.data.qvel[self.wrist_dof]),
+                           self.contact_start, self.contact_lane, self.contact_start_y, self.contact_y_bounds,
+                           tuple(prior), self.flick_travel_time)
 
     def contacts(self):
         lanes = [-1] * 4
@@ -180,9 +397,27 @@ class Game:
         pitch = self.wrist_pitch
         self.wrist_min = min(self.wrist_min, pitch)
         self.wrist_max = max(self.wrist_max, pitch)
-        self.lanes = self.contacts()
+        previous, self.lanes = self.lanes, self.contacts()
         # Contact geometry and sites are from the state used to integrate this step.
-        self.judge.sample(sample_time, self.lanes, self.data.site_xpos[self.pads, 1])
+        pad_y = self.data.site_xpos[self.pads, 1]
+        for finger, lane in enumerate(self.lanes):
+            if lane < 0:
+                continue
+            y = float(pad_y[finger])
+            if previous[finger] < 0:
+                self.contact_start[finger] = sample_time
+                self.contact_lane[finger] = lane
+                self.contact_start_y[finger] = y
+                self.contact_y_bounds[finger] = y
+                self.flick_travel_time[finger] = np.inf
+            elif lane == self.contact_lane[finger]:
+                lower, upper = self.contact_y_bounds[finger]
+                self.contact_y_bounds[finger] = min(lower, y), max(upper, y)
+                travel = y - self.contact_start_y[finger]
+                if abs(travel) >= FLICK_DISTANCE:
+                    column = int(travel >= 0.)
+                    self.flick_travel_time[finger, column] = min(self.flick_travel_time[finger, column], sample_time)
+        self.judge.sample(sample_time, self.lanes, pad_y)
 
     def run(self, chart, controller, *, contact=True):
         self.reset(chart, contact=contact)

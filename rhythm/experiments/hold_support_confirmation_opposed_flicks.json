@@ -1,0 +1,73 @@
+{
+  "checkpoints": {
+    "saved": "rhythm/experiments/runs/mixed-train-41/checkpoint.json",
+    "137": "rhythm/experiments/runs/mixed-train-137/checkpoint.json",
+    "509": "rhythm/experiments/runs/mixed-train-509/checkpoint.json"
+  },
+  "profiles": {
+    "baseline": {},
+    "warm": {
+      "repeat_away_wait_s": 0.037,
+      "repeat_toward_pressure_rad": 0.015
+    },
+    "fast": {},
+    "rate_support": {
+      "hold_velocity_gain_s": 0.05
+    },
+    "constant_support": {
+      "hold_flexion_rad": 0.11
+    }
+  },
+  "phrases": 4,
+  "chart_seeds": {
+    "100": [
+      6720000,
+      6720001,
+      6720002,
+      6720003,
+      6720004,
+      6720005,
+      6720006,
+      6720007
+    ],
+    "145": [
+      6724500,
+      6724501,
+      6724502,
+      6724503,
+      6724504,
+      6724505,
+      6724506,
+      6724507
+    ],
+    "185": [
+      6728500,
+      6728501,
+      6728502,
+      6728503,
+      6728504,
+      6728505,
+      6728506,
+      6728507
+    ]
+  },
+  "bootstrap_seed": 761005,
+  "chart_family": "opposed_flicks",
+  "checkpoint_overrides": {
+    "fast": {
+      "saved": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+      "137": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+      "509": "rhythm/experiments/runs/fast-train-509/checkpoint.json"
+    },
+    "rate_support": {
+      "saved": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+      "137": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+      "509": "rhythm/experiments/runs/fast-train-509/checkpoint.json"
+    },
+    "constant_support": {
+      "saved": "rhythm/experiments/runs/fast-train-41/checkpoint.json",
+      "137": "rhythm/experiments/runs/fast-train-137/checkpoint.json",
+      "509": "rhythm/experiments/runs/fast-train-509/checkpoint.json"
+    }
+  }
+}

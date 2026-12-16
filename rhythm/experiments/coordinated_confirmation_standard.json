@@ -1,0 +1,104 @@
+{
+  "checkpoints": {
+    "saved": "rhythm/checkpoint.json",
+    "137": "rhythm/experiments/checkpoint-seed-137.json",
+    "509": "rhythm/experiments/checkpoint-seed-509.json"
+  },
+  "profiles": {
+    "baseline": {},
+    "refined": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16
+    },
+    "coordinated": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "flick_release_m": 0.007,
+      "hold_flick_preload_rad": 0.1,
+      "hold_preload_end_s": 0.12,
+      "hold_preload_away_only": true,
+      "opposed_toward_wrist_gain": 3.6
+    },
+    "coordinated_delay": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "flick_release_m": 0.007,
+      "hold_flick_preload_rad": 0.1,
+      "hold_preload_end_s": 0.12,
+      "hold_preload_away_only": true,
+      "opposed_toward_wrist_gain": 3.6,
+      "away_delay_s": 0.008
+    }
+  },
+  "phrases": 6,
+  "chart_seeds": {
+    "100": [
+      2710000,
+      2710001,
+      2710002,
+      2710003,
+      2710004,
+      2710005,
+      2710006,
+      2710007,
+      2710008,
+      2710009,
+      2710010,
+      2710011,
+      2710012,
+      2710013,
+      2710014,
+      2710015,
+      2710016,
+      2710017,
+      2710018,
+      2710019
+    ],
+    "145": [
+      2714500,
+      2714501,
+      2714502,
+      2714503,
+      2714504,
+      2714505,
+      2714506,
+      2714507,
+      2714508,
+      2714509,
+      2714510,
+      2714511,
+      2714512,
+      2714513,
+      2714514,
+      2714515,
+      2714516,
+      2714517,
+      2714518,
+      2714519
+    ],
+    "185": [
+      2718500,
+      2718501,
+      2718502,
+      2718503,
+      2718504,
+      2718505,
+      2718506,
+      2718507,
+      2718508,
+      2718509,
+      2718510,
+      2718511,
+      2718512,
+      2718513,
+      2718514,
+      2718515,
+      2718516,
+      2718517,
+      2718518,
+      2718519
+    ]
+  },
+  "bootstrap_seed": 651090,
+  "chart_family": "standard"
+}

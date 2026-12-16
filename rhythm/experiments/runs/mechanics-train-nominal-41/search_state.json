@@ -1,0 +1,816 @@
+{
+  "config": {
+    "seed": 270041,
+    "iterations": 9,
+    "population": 12,
+    "cases": 12,
+    "motion": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.16,
+      "flick_release_m": 0.007,
+      "hold_flick_preload_rad": 0.1,
+      "hold_preload_end_s": 0.12,
+      "hold_preload_away_only": true,
+      "opposed_toward_wrist_gain": 3.6,
+      "away_delay_s": 0.008,
+      "repeat_away_wait_s": 0.037,
+      "repeat_toward_pressure_rad": 0.015,
+      "hold_velocity_gain_s": 0.05
+    },
+    "suite": "mixed",
+    "start_weights": [
+      -0.3263114504745861,
+      -0.47425265773953607,
+      -0.2632707164824573,
+      -0.486487979316505,
+      -0.2899983797971086,
+      -0.05924590067114685,
+      0.029061609352641418,
+      -0.37058160194478124,
+      0.2095354555010021,
+      0.21295330992712236
+    ],
+    "tempos": [
+      110,
+      156,
+      174,
+      196
+    ],
+    "validation_seed": 1270041,
+    "mujoco": "3.1.6",
+    "numpy": "1.26.4",
+    "source_sha256": {
+      "train.py": "677c63bd05462837dd41b02955fd8343e5d3685082fb23d8a8075e48c078b62e",
+      "play.py": "a2d9d024f7332cdd27fd617382dbff0abc1026e2d4705eb0f805786b1e1e342c",
+      "charts.py": "57cda88a8fe719e3ef38d7d7a9dc9f9aceb2f50c94f1d21d3e1f5c23d31b9bd1",
+      "model.py": "3a83142719f4cec39cbce6bbb9e750187a7551d412b4ac308b269021b29b573b",
+      "judge.py": "8456e9eb1c8704733f0078677e947cbb76cc5db9fd128087dbdd92550583b9c1",
+      "stress_charts.py": "6022e4e27272ce9b8fc9331609a6f2eb25330e676568b3560ddaa461ab0054da",
+      "dynamics.py": "58814e2cdef6723251c578e3b7f24b7c3291aaa78332fba92c518202917dd5d2",
+      "training_domain.py": "18b4960602af4235ee0e20d371ac125df714858e7c93ed990a51b754acceb632"
+    },
+    "domain": {
+      "randomize_training": false,
+      "friction": [
+        0.78,
+        1.22
+      ],
+      "wrist_stiffness": [
+        0.82,
+        1.21
+      ],
+      "nominal_fraction": 0.33
+    },
+    "validation_factors": [
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 0.8727812159190518,
+        "wrist_stiffness": 0.9986880892567108
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 1.0139542684020362,
+        "wrist_stiffness": 1.071719797601761
+      },
+      {
+        "friction": 1.0604794084692477,
+        "wrist_stiffness": 1.129963748544879
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 0.9191414726246236,
+        "wrist_stiffness": 0.9126596380937745
+      },
+      {
+        "friction": 0.7844924176920287,
+        "wrist_stiffness": 1.091362966789012
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 0.9928446081216045,
+        "wrist_stiffness": 1.160647298644912
+      },
+      {
+        "friction": 1.0659137451087601,
+        "wrist_stiffness": 0.9931792918421076
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 0.7823913983750259,
+        "wrist_stiffness": 1.1478021259459044
+      },
+      {
+        "friction": 0.9134510792356234,
+        "wrist_stiffness": 1.0027932124877972
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 1.0835776460006106,
+        "wrist_stiffness": 0.8960863616540119
+      },
+      {
+        "friction": 1.0875725473418167,
+        "wrist_stiffness": 0.8887620698002687
+      },
+      {
+        "friction": 0.8932727133528499,
+        "wrist_stiffness": 1.163766177080431
+      },
+      {
+        "friction": 1.0231466600903005,
+        "wrist_stiffness": 1.1629543622711358
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0
+      },
+      {
+        "friction": 0.9753369445562541,
+        "wrist_stiffness": 0.9657862325377433
+      },
+      {
+        "friction": 0.8995404112316617,
+        "wrist_stiffness": 1.184099892703876
+      },
+      {
+        "friction": 1.0243156383659322,
+        "wrist_stiffness": 1.16649741558969
+      }
+    ]
+  },
+  "rng": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": 248394015374625445245951676129186088003,
+      "inc": 127699543176081178997754244448539623191
+    },
+    "has_uint32": 1,
+    "uinteger": 1902009663
+  },
+  "evaluations": 1296,
+  "log": [
+    {
+      "iteration": 1,
+      "stage": 2,
+      "best_reward_per_note": 1.96428,
+      "factors": [
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "stage": 2,
+      "best_reward_per_note": 1.96954,
+      "factors": [
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "stage": 2,
+      "best_reward_per_note": 1.97043,
+      "factors": [
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        }
+      ]
+    },
+    {
+      "iteration": 4,
+      "stage": 3,
+      "best_reward_per_note": 1.93627,
+      "factors": [
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        }
+      ]
+    },
+    {
+      "iteration": 5,
+      "stage": 3,
+      "best_reward_per_note": 1.93103,
+      "factors": [
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        }
+      ]
+    },
+    {
+      "iteration": 6,
+      "stage": 3,
+      "best_reward_per_note": 1.93722,
+      "factors": [
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        }
+      ]
+    },
+    {
+      "iteration": 7,
+      "stage": 3,
+      "best_reward_per_note": 1.94273,
+      "factors": [
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        }
+      ]
+    },
+    {
+      "iteration": 8,
+      "stage": 3,
+      "best_reward_per_note": 1.93112,
+      "factors": [
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        }
+      ]
+    },
+    {
+      "iteration": 9,
+      "stage": 3,
+      "best_reward_per_note": 1.93805,
+      "factors": [
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0
+        }
+      ]
+    }
+  ],
+  "center": [
+    -0.3033411348800451,
+    -0.5005124993770418,
+    -0.2731601939102206,
+    -0.48546081594942825,
+    -0.28668998988718775,
+    -0.0114292075510664,
+    0.019591633975111385,
+    -0.43562956910328804,
+    0.14864656305733903,
+    0.14045243163896529
+  ],
+  "spread": [
+    0.07,
+    0.07,
+    0.07,
+    0.07,
+    0.07,
+    0.07153811529979347,
+    0.11043200270885069,
+    0.07,
+    0.08874265947807218,
+    0.07
+  ],
+  "champions": [
+    [
+      -0.3263114504745861,
+      -0.47425265773953607,
+      -0.2632707164824573,
+      -0.486487979316505,
+      -0.2899983797971086,
+      -0.05924590067114685,
+      0.029061609352641418,
+      -0.37058160194478124,
+      0.2095354555010021,
+      0.21295330992712236
+    ],
+    [
+      -0.3263114504745861,
+      -0.47425265773953607,
+      -0.2632707164824573,
+      -0.486487979316505,
+      -0.2899983797971086,
+      -0.05924590067114685,
+      0.029061609352641418,
+      -0.37058160194478124,
+      0.2095354555010021,
+      0.21295330992712236
+    ],
+    [
+      -0.3947453113067246,
+      -0.517722091030831,
+      -0.23153026741504834,
+      -0.4769507419812281,
+      -0.18712520992189813,
+      -0.01692822347685715,
+      0.11477491209003743,
+      -0.5539742937694428,
+      -0.020579167273558407,
+      0.2453329173050315
+    ],
+    [
+      -0.3947453113067246,
+      -0.517722091030831,
+      -0.23153026741504834,
+      -0.4769507419812281,
+      -0.18712520992189813,
+      -0.01692822347685715,
+      0.11477491209003743,
+      -0.5539742937694428,
+      -0.020579167273558407,
+      0.2453329173050315
+    ],
+    [
+      -0.3263114504745861,
+      -0.47425265773953607,
+      -0.2632707164824573,
+      -0.486487979316505,
+      -0.2899983797971086,
+      -0.05924590067114685,
+      0.029061609352641418,
+      -0.37058160194478124,
+      0.2095354555010021,
+      0.21295330992712236
+    ],
+    [
+      -0.29260107549067493,
+      -0.5816045880954548,
+      -0.21720766016703064,
+      -0.40892444467454636,
+      -0.32548316396135935,
+      0.014051462905817387,
+      -0.02190163847722783,
+      -0.456497289265932,
+      0.1949509586974429,
+      0.020025360715310248
+    ],
+    [
+      -0.31446209493419797,
+      -0.5044380784146686,
+      -0.19921805561563716,
+      -0.4634901633056481,
+      -0.26895982106653815,
+      -0.01759532465103473,
+      0.01785330703736537,
+      -0.44659490437052685,
+      0.18863547179066664,
+      0.1543137011501651
+    ],
+    [
+      -0.31446209493419797,
+      -0.5044380784146686,
+      -0.19921805561563716,
+      -0.4634901633056481,
+      -0.26895982106653815,
+      -0.01759532465103473,
+      0.01785330703736537,
+      -0.44659490437052685,
+      0.18863547179066664,
+      0.1543137011501651
+    ],
+    [
+      -0.36134890370226247,
+      -0.5846360083805319,
+      -0.29488218831619856,
+      -0.5367202994544364,
+      -0.3297975968607366,
+      -0.046569820554655986,
+      0.01806909783936623,
+      -0.3077855882551438,
+      0.22370009496175486,
+      0.0020466810327597618
+    ],
+    [
+      -0.336712974466816,
+      -0.5357011587093774,
+      -0.3294368689821349,
+      -0.4309712515023121,
+      -0.31658683719638886,
+      0.016303865029702935,
+      0.17544341290771753,
+      -0.5452641693458555,
+      0.14726761704998834,
+      0.14838078918722075
+    ]
+  ]
+}

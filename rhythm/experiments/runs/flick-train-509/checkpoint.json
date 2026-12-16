@@ -1,0 +1,68 @@
+{
+  "version": 2,
+  "method": "episodic cross-entropy policy search with reward from physical contacts",
+  "seed": 509,
+  "iterations": 7,
+  "population": 12,
+  "cases_per_iteration": 3,
+  "episodes": 316,
+  "iteration_scores": [
+    {
+      "iteration": 1,
+      "stage": 2,
+      "best_reward_per_note": 1.95994
+    },
+    {
+      "iteration": 2,
+      "stage": 2,
+      "best_reward_per_note": 1.97584
+    },
+    {
+      "iteration": 3,
+      "stage": 3,
+      "best_reward_per_note": 1.92712
+    },
+    {
+      "iteration": 4,
+      "stage": 3,
+      "best_reward_per_note": 1.94822
+    },
+    {
+      "iteration": 5,
+      "stage": 3,
+      "best_reward_per_note": 1.94486
+    },
+    {
+      "iteration": 6,
+      "stage": 3,
+      "best_reward_per_note": 1.86173
+    },
+    {
+      "iteration": 7,
+      "stage": 3,
+      "best_reward_per_note": 1.93161
+    }
+  ],
+  "validation_reward_per_note": 1.9285,
+  "untrained_validation_reward_per_note": 1.83463,
+  "parameters": {
+    "tap_lead": -0.362943751559963,
+    "hold_lead": -0.45483598267710146,
+    "toward_lead": -0.36284294455181954,
+    "away_lead": -0.23005316559782196,
+    "tap_dwell": 0.18935236551510187,
+    "joint_feedback": -0.40482495765839804,
+    "velocity_feedback": 0.4750057841039772,
+    "contact_feedback": -0.19130466068578253,
+    "toward_sweep": 0.10150022061132909,
+    "away_sweep": -0.23430319142306552
+  },
+  "motion": {
+    "toward_range_s": [
+      0.07,
+      0.082
+    ],
+    "away_start_tendon_rad": 1.25
+  },
+  "command": "/Users/elainechen/Documents/dial-hand-mujoco/.venv/bin/python -m rhythm.train --seed 509 --profile rhythm/experiments/flick_training_profile.json --state rhythm/experiments/runs/flick-train-509/search_state.json --output rhythm/experiments/runs/flick-train-509/checkpoint.json"
+}

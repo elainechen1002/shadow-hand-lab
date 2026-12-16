@@ -1,0 +1,102 @@
+{
+  "states": {
+    "41": "rhythm/experiments/runs/composed-train-learned-41/search_state.json",
+    "137": "rhythm/experiments/runs/composed-train-learned-137/search_state.json",
+    "509": "rhythm/experiments/runs/composed-train-learned-509/search_state.json"
+  },
+  "candidates_per_seed": 11,
+  "factors": {
+    "nominal": {},
+    "slick": {
+      "friction": 0.75
+    },
+    "grippy_soft": {
+      "friction": 1.25,
+      "wrist_stiffness": 0.8
+    },
+    "grippy_firm": {
+      "friction": 1.25,
+      "wrist_stiffness": 1.25
+    }
+  },
+  "phrases": {
+    "standard": 4,
+    "flick_repeats": 4,
+    "hold_with_flicks": 4,
+    "staggered_flicks": 4,
+    "two_holds": 4
+  },
+  "seeds": {
+    "standard": {
+      "100": [
+        15060000,
+        15060001
+      ],
+      "145": [
+        15064500,
+        15064501
+      ],
+      "185": [
+        15068500,
+        15068501
+      ]
+    },
+    "flick_repeats": {
+      "100": [
+        15160000,
+        15160001
+      ],
+      "145": [
+        15164500,
+        15164501
+      ],
+      "185": [
+        15168500,
+        15168501
+      ]
+    },
+    "hold_with_flicks": {
+      "100": [
+        15260000,
+        15260001
+      ],
+      "145": [
+        15264500,
+        15264501
+      ],
+      "185": [
+        15268500,
+        15268501
+      ]
+    },
+    "staggered_flicks": {
+      "100": [
+        15360000,
+        15360001
+      ],
+      "145": [
+        15364500,
+        15364501
+      ],
+      "185": [
+        15368500,
+        15368501
+      ]
+    },
+    "two_holds": {
+      "100": [
+        15460000,
+        15460001
+      ],
+      "145": [
+        15464500,
+        15464501
+      ],
+      "185": [
+        15468500,
+        15468501
+      ]
+    }
+  },
+  "bootstrap_seed": 101707
+}

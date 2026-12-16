@@ -1,0 +1,12 @@
+{
+  "randomize_training": false,
+  "friction": [
+    0.78,
+    1.22
+  ],
+  "wrist_stiffness": [
+    0.82,
+    1.21
+  ],
+  "nominal_fraction": 0.33
+}

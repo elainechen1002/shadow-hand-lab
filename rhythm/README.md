@@ -1,6 +1,6 @@
 # Touch Circuit
 
-The Shadow Hand plays four lanes on a fixed touchscreen. The hand reuses the repository's Menagerie meshes, distal collision shapes, finger joints, and coupled tendons. The wrist and palm are fixed, with the thumb and little-finger metacarpal parked. The policy drives 12 finger actuator targets across the four playing fingers.
+The Shadow Hand plays four lanes on a fixed touchscreen. The hand reuses the repository's Menagerie meshes, distal collision shapes, finger joints, and coupled tendons. The forearm stays mounted and the wrist pitches passively within ±5° joint limits with a return spring and damping. The thumb and little-finger metacarpal stay parked. The policy drives 12 finger actuator targets and compensates for wrist pitch through proximal finger flexion.
 
 ## Run locally
 
@@ -31,18 +31,18 @@ Use `--chart basics` for single taps and chords and `--chart flicks` for both fl
 
 | Scripted stage | Hits | Misses | Extra touches | Broken holds | Timing MAE |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| First Contact | 8/8 | 0 | 0 | 0 | 1.50 ms |
-| Held Line | 4/4 | 0 | 0 | 0 | 2.50 ms |
+| First Contact | 8/8 | 0 | 0 | 0 | 1.88 ms |
+| Held Line | 4/4 | 0 | 0 | 0 | 2.75 ms |
 | Switchback | 8/8 | 0 | 0 | 0 | 3.88 ms |
 
-Both basic chords had 0 ms between fingertip contacts at 1 ms measurement resolution. In Held Line, the index stayed down for 936 ms. The middle and ring landed together, and the ring was off the panel for 245 ms before its second tap. With panel contact disabled the same controller scored 0/4. Additional controls verified that a held contact could not score a second tap, early release broke a hold, and an opposite-direction movement failed a flick.
+Both basic chords had 0 ms between fingertip contacts at 1 ms measurement resolution. In Held Line, the index stayed down for 938 ms, and the ring was off the panel for 246 ms before its second tap. Wrist pitch ranged from about −3.21° to neutral across the scripted charts. With panel contact disabled the same controller scored 0/4. Additional controls verified that a held contact could not score a second tap, early release broke a hold, and an opposite-direction movement failed a flick.
 
-Training ran 332 rollouts including checkpoint selection. Validation reward per note rose from 1.699 for the zero-weight policy to 1.837. The checkpoint scored 4/4 on Held Line with 1.75 ms timing MAE. On four unseen charts at each tempo:
+The checkpoint trained with the compliant wrist for 332 rollouts including selection. Validation reward per note rose from 1.653 for the zero-weight policy to 1.842. The checkpoint scored 4/4 on Held Line with 0.75 ms timing MAE. On four unseen charts at each tempo:
 
 | Tempo | Trained hits | Misses | Extra touches | Broken holds | Failed flicks | Timing MAE |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 100 BPM | 86/89 | 3 | 1 | 0 | 3 | 1.47 ms |
-| 145 BPM | 84/87 | 3 | 1 | 0 | 3 | 2.01 ms |
-| 185 BPM | 92/96 | 4 | 2 | 0 | 4 | 2.17 ms |
+| 100 BPM | 86/89 | 3 | 1 | 0 | 3 | 1.55 ms |
+| 145 BPM | 84/87 | 3 | 2 | 0 | 3 | 3.04 ms |
+| 185 BPM | 94/96 | 2 | 1 | 0 | 2 | 2.68 ms |
 
-The checkpoint hit 262/272 notes. The zero-weight policy hit 258/272 and the calibrated script hit 263/272. The checkpoint reduced the timing error at every tempo compared with both. Its missed notes were six away flicks that timed out and four toward flicks that lost contact. [Recorded checks and comparisons](results.json) · [Training record and checkpoint](checkpoint.json)
+The checkpoint hit 264/272 notes. The zero-weight policy hit 257/272 and the calibrated script hit 260/272. The checkpoint reduced the timing error at every tempo compared with both. Its missed notes were four away flicks that timed out and four toward flicks that lost contact. [Recorded checks and comparisons](results.json) · [Training record and checkpoint](checkpoint.json)

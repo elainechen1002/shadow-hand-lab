@@ -1,6 +1,6 @@
 # Shadow Hand manipulation in MuJoCo
 
-**Touch Circuit** is a four-lane touchscreen rhythm game played by the fixed-wrist Shadow Hand. See the [rhythm demo, checkpoint, and evaluation](rhythm/README.md).
+**Touch Circuit** is a four-lane touchscreen rhythm game played by a mounted Shadow Hand with a limited-motion wrist. See the [rhythm demo, checkpoint, and evaluation](rhythm/README.md).
 
 The [pouring task](pouring/README.md) trains the Shadow Hand to pick up a bottle from the table and fill a mug halfway. Both objects start at randomized positions.
 

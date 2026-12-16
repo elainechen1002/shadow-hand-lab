@@ -1,1 +1,1 @@
-"""Fixed-wrist Shadow Hand touchscreen rhythm game."""
+"""Shadow Hand touchscreen rhythm game."""

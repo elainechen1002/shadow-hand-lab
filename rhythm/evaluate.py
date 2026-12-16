@@ -5,10 +5,12 @@ from dataclasses import asdict
 import json
 from pathlib import Path
 
+import mujoco
 import numpy as np
 
 from .charts import Chart, Note, STAGES, TEST_TEMPOS, held_out_charts
 from .judge import FLICK_WINDOW
+from .model import WRIST_JOINT, WRIST_LIMIT
 from .play import FingerPolicy, Game, PARAMETERS, SCRIPT_WEIGHTS
 from .train import CHECKPOINT, load_policy
 
@@ -26,9 +28,15 @@ def success(judge, hits):
 def physical_checks(game):
     controller = FingerPolicy(SCRIPT_WEIGHTS)
     model = game.model
-    require(model.nu == 12 and model.nq == 16, "Unexpected finger controls.")
-    require(all(model.body(name).jntnum[0] == 0 for name in ("rh_forearm", "rh_wrist", "rh_palm")),
-            "The wrist or palm can move.")
+    require(model.nu == 12 and model.nq == 17, "Unexpected finger controls or joint count.")
+    wrist = model.joint(WRIST_JOINT)
+    require(all(model.body(name).jntnum[0] == 0 for name in ("rh_forearm", "rh_palm"))
+            and model.body("rh_wrist").jntnum[0] == 1,
+            "Only the wrist pitch joint should move the palm relative to the forearm.")
+    require(wrist.limited[0] and np.allclose(wrist.range, (-WRIST_LIMIT, WRIST_LIMIT)),
+            "The wrist pitch range is missing or incorrect.")
+    joint_drives = model.actuator_trntype == mujoco.mjtTrn.mjTRN_JOINT
+    require(not np.any(model.actuator_trnid[joint_drives, 0] == wrist.id), "The wrist must be passive.")
     reports = {}
     for name, chart in STAGES.items():
         judge = game.run(chart, controller)
@@ -36,8 +44,13 @@ def physical_checks(game):
         require(all(result.finger == chart.notes[result.index].lane for result in judge.results),
                 f"{name} used the wrong finger for a lane.")
         require(not np.any(game.data.warning.number), f"MuJoCo reported a warning on {name}.")
+        require(max(abs(game.wrist_min), abs(game.wrist_max)) <= WRIST_LIMIT,
+                f"The wrist moved outside its pitch range on {name}.")
+        require(game.wrist_max - game.wrist_min >= np.deg2rad(.25),
+                f"The wrist scarcely moved on {name}.")
         reports[name] = {"score": judge.score.record(), "touches": [asdict(t) for t in judge.touches],
-                         "results": [asdict(r) for r in sorted(judge.results, key=lambda r: r.index)]}
+                         "results": [asdict(r) for r in sorted(judge.results, key=lambda r: r.index)],
+                         "wrist_pitch_deg": np.round(np.rad2deg((game.wrist_min, game.wrist_max)), 3).tolist()}
         if name == "basics":
             chord = []
             for left, right in ((4, 5), (6, 7)):
@@ -90,7 +103,12 @@ def compare(game, policies, charts):
         rows = {}
         for bpm in TEST_TEMPOS:
             chosen = [chart for chart in charts if chart.bpm == bpm]
-            judges = [game.run(chart, policy) for chart in chosen]
+            judges = []
+            wrist_ranges = []
+            for chart in chosen:
+                judges.append(game.run(chart, policy))
+                wrist_ranges.append((game.wrist_min, game.wrist_max))
+            wrist_min, wrist_max = np.array(wrist_ranges).T
             attempts = [(j, result) for j in judges for result in j.results]
             errors = [abs(result.timing_ms) for _, result in attempts if result.outcome == "hit"]
             failures = {}
@@ -115,6 +133,7 @@ def compare(game, policies, charts):
                 "failed_flicks": sum(j.score.failed_flicks for j in judges),
                 "timing_mae_ms": round(float(np.mean(errors)), 3) if errors else None,
                 "timing_p95_ms": round(float(np.percentile(errors, 95)), 3) if errors else None,
+                "wrist_pitch_deg": np.round(np.rad2deg((min(wrist_min), max(wrist_max))), 3).tolist(),
                 "failures": failures,
                 "flick_failures": flick_failures,
             }

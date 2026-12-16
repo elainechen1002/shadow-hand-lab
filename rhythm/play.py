@@ -6,7 +6,7 @@ import mujoco
 import numpy as np
 
 from .judge import Judge
-from .model import DT, FINGERS, LANE_WIDTH, PANEL_BIT, make_model
+from .model import DT, FINGERS, LANE_WIDTH, PANEL_BIT, WRIST_JOINT, make_model
 
 
 CONTROL_INTERVAL = .004
@@ -14,9 +14,11 @@ LOOKAHEAD = .20
 CONTACT_FORCE = .010
 REST = np.array((0., .22, .28))
 FLAT = np.array((0., .46, .46))
-AWAY_END = np.array((0., .51, .36))
+AWAY_END = np.array((0., .51, .34))
 CURL = np.array((0., .43, 1.40))
-PREP = np.array((0., .04, 1.65))
+PREP = np.array((0., .04, 1.71))
+HOLD_FLEXION_OFFSET = .085
+WRIST_FLEXION_COMPENSATION = 1.5
 PARAMETERS = (
     "tap_lead", "hold_lead", "toward_lead", "away_lead", "tap_dwell",
     "joint_feedback", "velocity_feedback", "contact_feedback",
@@ -32,10 +34,11 @@ class Observation:
     velocity: np.ndarray
     contacts: tuple[int, ...]
     preview: tuple[tuple, ...]
+    wrist_pitch: float
 
 
 class FingerPolicy:
-    """State feedback around fingertip motions, without wrist or palm controls."""
+    """Finger control with feedback from the passive wrist."""
 
     def __init__(self, weights):
         w = np.asarray(weights, dtype=float)
@@ -70,6 +73,8 @@ class FingerPolicy:
                         blend = min(max((age + lead - .045) / sweep_time, 0.), 1.)
                         command = first + blend * (last - first)
                     commands[lane] = command
+                    if note.kind == "hold":
+                        commands[lane, 1] += HOLD_FLEXION_OFFSET
                     commands[lane, 1] += .028 * self.contact_feedback * (1 if contact else -1)
                     break
                 if note.kind == "flick" and note.direction == -1 and -.155 <= age < -lead:
@@ -77,6 +82,9 @@ class FingerPolicy:
             else:
                 if prep:
                     commands[lane] = PREP
+        # Tilt moves the palm and fingers together. Proximal flexion offsets
+        # most of that shared motion while each finger follows its own note.
+        commands[:, 1] -= WRIST_FLEXION_COMPENSATION * observation.wrist_pitch
         return commands.ravel()
 
 
@@ -84,6 +92,10 @@ class Game:
     def __init__(self):
         self.model = make_model()
         self.data = mujoco.MjData(self.model)
+        wrist = self.model.joint(WRIST_JOINT)
+        self.wrist_qpos = int(wrist.qposadr[0])
+        self.finger_qpos = slice(self.wrist_qpos + 1, None)
+        self.finger_qvel = slice(int(wrist.dofadr[0]) + 1, None)
         self.panel = self.model.geom("touchscreen").id
         self.tips = {self.model.geom(f"{finger}_tip").id: i for i, finger in enumerate(FINGERS)}
         self.pads = [self.model.site(f"{finger}_pad").id for finger in FINGERS]
@@ -93,7 +105,7 @@ class Game:
     def reset(self, chart, *, contact=True):
         self.model.geom_conaffinity[self.panel] = PANEL_BIT if contact else 0
         mujoco.mj_resetData(self.model, self.data)
-        self.data.qpos[:] = np.tile((0., REST[1], REST[2]/2, REST[2]/2), 4)
+        self.data.qpos[self.finger_qpos] = np.tile((0., REST[1], REST[2]/2, REST[2]/2), 4)
         self.data.ctrl[:] = np.tile(REST, 4)
         mujoco.mj_forward(self.model, self.data)
         self.chart = chart
@@ -102,6 +114,7 @@ class Game:
         self.lanes = (-1,) * 4
         self.notes = tuple(tuple(note for note in chart.notes if note.lane == lane) for lane in range(4))
         self.cursors = [0] * 4
+        self.wrist_min = self.wrist_max = self.wrist_pitch
 
     @property
     def done(self):
@@ -110,6 +123,10 @@ class Game:
     @property
     def time(self):
         return self.data.time
+
+    @property
+    def wrist_pitch(self):
+        return float(self.data.qpos[self.wrist_qpos])
 
     def observe(self):
         preview = []
@@ -125,8 +142,9 @@ class Game:
                     break
                 visible.append(note)
             preview.append(tuple(visible))
-        return Observation(time, self.data.qpos.reshape(4, 4), self.data.qvel.reshape(4, 4),
-                           self.lanes, tuple(preview))
+        return Observation(time, self.data.qpos[self.finger_qpos].reshape(4, 4),
+                           self.data.qvel[self.finger_qvel].reshape(4, 4), self.lanes,
+                           tuple(preview), self.wrist_pitch)
 
     def contacts(self):
         lanes = [-1] * 4
@@ -159,6 +177,9 @@ class Game:
         self.steps += 1
         if self.data.time <= sample_time:
             raise RuntimeError("MuJoCo reset simulation time during the replay.")
+        pitch = self.wrist_pitch
+        self.wrist_min = min(self.wrist_min, pitch)
+        self.wrist_max = max(self.wrist_max, pitch)
         self.lanes = self.contacts()
         # Contact geometry and sites are from the state used to integrate this step.
         self.judge.sample(sample_time, self.lanes, self.data.site_xpos[self.pads, 1])

@@ -10,51 +10,51 @@
     {
       "iteration": 1,
       "stage": 2,
-      "best_reward_per_note": 1.91324
+      "best_reward_per_note": 1.91634
     },
     {
       "iteration": 2,
       "stage": 2,
-      "best_reward_per_note": 1.95741
+      "best_reward_per_note": 1.95535
     },
     {
       "iteration": 3,
       "stage": 3,
-      "best_reward_per_note": 1.95888
+      "best_reward_per_note": 1.95548
     },
     {
       "iteration": 4,
       "stage": 3,
-      "best_reward_per_note": 1.80612
+      "best_reward_per_note": 1.78318
     },
     {
       "iteration": 5,
       "stage": 3,
-      "best_reward_per_note": 1.84225
+      "best_reward_per_note": 1.87255
     },
     {
       "iteration": 6,
       "stage": 3,
-      "best_reward_per_note": 1.67659
+      "best_reward_per_note": 1.75536
     },
     {
       "iteration": 7,
       "stage": 3,
-      "best_reward_per_note": 1.74118
+      "best_reward_per_note": 1.565
     }
   ],
-  "validation_reward_per_note": 1.83671,
-  "untrained_validation_reward_per_note": 1.69911,
+  "validation_reward_per_note": 1.84244,
+  "untrained_validation_reward_per_note": 1.65266,
   "parameters": {
-    "tap_lead": -0.369058860634884,
-    "hold_lead": -0.4360631536609313,
-    "toward_lead": -0.38907073024351735,
-    "away_lead": -0.41636814817215095,
-    "tap_dwell": -0.255946741596277,
-    "joint_feedback": -0.020434941578790417,
-    "velocity_feedback": -0.25762897215923086,
-    "contact_feedback": -0.5062086230094273,
-    "toward_sweep": 0.27563094199135474,
-    "away_sweep": 0.27014939566887014
+    "tap_lead": -0.40108568404289113,
+    "hold_lead": -0.5294564597690437,
+    "toward_lead": -0.3048359871996731,
+    "away_lead": -0.40445210968974193,
+    "tap_dwell": -0.32412288799634065,
+    "joint_feedback": -0.0016331484781050287,
+    "velocity_feedback": -0.07644129876281132,
+    "contact_feedback": -0.41190698285637795,
+    "toward_sweep": 0.31606713230728944,
+    "away_sweep": 0.21180482036807485
   }
 }

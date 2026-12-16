@@ -17,6 +17,8 @@ COLORS = ((.21, .79, .98), (.29, .92, .67), (1., .68, .29), (.92, .49, .81))
 PANEL_FRONT, PANEL_BACK = -.228, -.128
 PANEL_BIT = 2
 DT = .001
+WRIST_JOINT = "rh_rhythm_wrist_pitch"
+WRIST_LIMIT = np.deg2rad(5.)
 ACTUATORS = tuple(f"rh_A_{digit}J{joint}" for digit in DIGITS for joint in (4, 3, 0))
 VENDOR = Path(__file__).resolve().parents[1] / "vendor" / "shadow_hand"
 
@@ -50,6 +52,12 @@ def make_model():
                 geom.set("contype", "0")
                 geom.set("conaffinity", "0")
     ET.SubElement(root.find("contact"), "exclude", body1="rh_lfmetacarpal", body2="rh_lfknuckle")
+    wrist = forearm.find("body[@name='rh_wrist']")
+    # Spring preload balances the hand's weight around its neutral pitch.
+    ET.SubElement(wrist, "joint", name=WRIST_JOINT, type="hinge", axis="1 0 0",
+                  range=f"{-WRIST_LIMIT} {WRIST_LIMIT}", limited="true",
+                  stiffness="150", springref="-.00523333", damping="2.4", frictionloss="0",
+                  solreflimit=".004 1")
     actuator_group = root.find("actuator")
     for actuator in list(actuator_group):
         if actuator.get("name") not in ACTUATORS:

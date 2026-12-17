@@ -22,6 +22,14 @@ MOBILE_STAGES = {
     ), lane_count=MOBILE_LANE_COUNT),
 }
 
+QUARTET_LANES = tuple(tuple(lane for lane in range(MOBILE_LANE_COUNT) if lane != missing)
+                      for missing in range(MOBILE_LANE_COUNT))
+MOBILE_STAGES["quartets"] = Chart("Four Across", tuple(
+    Note(.60 + step * .25, lane)
+    for step, missing in enumerate((4, 3, 1, 0, 2, 4))
+    for lane in QUARTET_LANES[missing]
+), lane_count=MOBILE_LANE_COUNT)
+
 
 def mobile_chart(rng, bpm, stage=3, phrases=5):
     beat = 60. / bpm

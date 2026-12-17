@@ -18983,5 +18983,3261 @@
         }
       }
     }
+  },
+  "quartet_confirmation": {
+    "seed_base": 9213400,
+    "per_tempo": 8,
+    "controls": {
+      "trained_1": {
+        "checkpoint": "rhythm/experiments/runs/mobile-wide-confirm/spread.json",
+        "crossfade": {
+          "hits": 15,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.4,
+          "return": 29.58,
+          "notes": 15,
+          "tile_hits": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [
+              "little"
+            ],
+            [
+              "little",
+              "ring"
+            ],
+            [
+              "middle",
+              "ring"
+            ],
+            [
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {},
+          "touches": 30,
+          "crossings": 4,
+          "slide_path_mm": 97.974,
+          "slide_range_mm": [
+            -11.337,
+            13.16
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 21.000000000642505,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null
+        },
+        "contact_disabled": {
+          "hits": 0,
+          "misses": 15,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": null,
+          "return": -15.0,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "failures": {
+            "tap/miss": 12,
+            "hold/miss": 1,
+            "toward/no onset": 1,
+            "away/no onset": 1
+          },
+          "touches": 0,
+          "crossings": 4,
+          "slide_path_mm": 90.732,
+          "slide_range_mm": [
+            -11.336,
+            11.336
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 0.0,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null
+        },
+        "parked": {
+          "hits": 12,
+          "misses": 3,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.083,
+          "return": 20.74,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [],
+            [
+              "little"
+            ],
+            [
+              "ring"
+            ],
+            [
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {
+            "tap/miss": 2,
+            "toward/no onset": 1
+          },
+          "touches": 24,
+          "crossings": 0,
+          "slide_path_mm": 7.957,
+          "slide_range_mm": [
+            10.964,
+            13.158
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 13.000000000426448,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null
+        },
+        "wide_step": {
+          "hits": 15,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.2,
+          "return": 29.64,
+          "notes": 15,
+          "tile_hits": [
+            5,
+            2,
+            2,
+            2,
+            4
+          ],
+          "tile_notes": [
+            5,
+            2,
+            2,
+            2,
+            4
+          ],
+          "tile_fingers": [
+            [
+              "little"
+            ],
+            [
+              "little",
+              "ring"
+            ],
+            [
+              "middle",
+              "ring"
+            ],
+            [
+              "index",
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {},
+          "touches": 30,
+          "crossings": 4,
+          "slide_path_mm": 98.025,
+          "slide_range_mm": [
+            -11.336,
+            12.324
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 18.00000000065438,
+          "outer_chords": 3,
+          "outer_chords_hit": 3,
+          "outer_chord_max_gap_ms": 1.0,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null
+        },
+        "wide_step_contact_disabled": {
+          "hits": 0,
+          "misses": 15,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": null,
+          "return": -15.0,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tile_notes": [
+            5,
+            2,
+            2,
+            2,
+            4
+          ],
+          "tile_fingers": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "failures": {
+            "tap/miss": 15
+          },
+          "touches": 0,
+          "crossings": 4,
+          "slide_path_mm": 90.716,
+          "slide_range_mm": [
+            -11.336,
+            11.169
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 0.0,
+          "outer_chords": 3,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null
+        },
+        "quartets": {
+          "hits": 22,
+          "misses": 2,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 0.955,
+          "return": 41.58,
+          "notes": 24,
+          "tile_hits": [
+            4,
+            5,
+            3,
+            5,
+            5
+          ],
+          "tile_notes": [
+            4,
+            5,
+            5,
+            5,
+            5
+          ],
+          "tile_fingers": [
+            [
+              "little"
+            ],
+            [
+              "little",
+              "ring"
+            ],
+            [
+              "middle",
+              "ring"
+            ],
+            [
+              "index",
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {
+            "tap/miss": 2
+          },
+          "touches": 44,
+          "crossings": 2,
+          "slide_path_mm": 72.294,
+          "slide_range_mm": [
+            -11.756,
+            12.264
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 20.99999999984381,
+          "outer_chords": 3,
+          "outer_chords_hit": 3,
+          "outer_chord_max_gap_ms": 1.0,
+          "quartets": 6,
+          "quartets_hit": 4,
+          "quartet_max_gap_ms": 1.0
+        },
+        "quartets_contact_disabled": {
+          "hits": 0,
+          "misses": 24,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": null,
+          "return": -24.0,
+          "notes": 24,
+          "tile_hits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tile_notes": [
+            4,
+            5,
+            5,
+            5,
+            5
+          ],
+          "tile_fingers": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "failures": {
+            "tap/miss": 24
+          },
+          "touches": 0,
+          "crossings": 2,
+          "slide_path_mm": 45.377,
+          "slide_range_mm": [
+            -11.169,
+            11.169
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 0.0,
+          "outer_chords": 3,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 6,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null
+        }
+      },
+      "trained_2": {
+        "checkpoint": "rhythm/experiments/runs/mobile-quartet-probe/center.json",
+        "crossfade": {
+          "hits": 15,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.4,
+          "return": 29.58,
+          "notes": 15,
+          "tile_hits": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [
+              "little"
+            ],
+            [
+              "little",
+              "ring"
+            ],
+            [
+              "middle",
+              "ring"
+            ],
+            [
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {},
+          "touches": 30,
+          "crossings": 4,
+          "slide_path_mm": 97.974,
+          "slide_range_mm": [
+            -11.337,
+            13.16
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 21.000000000642505,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null
+        },
+        "contact_disabled": {
+          "hits": 0,
+          "misses": 15,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": null,
+          "return": -15.0,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "failures": {
+            "tap/miss": 12,
+            "hold/miss": 1,
+            "toward/no onset": 1,
+            "away/no onset": 1
+          },
+          "touches": 0,
+          "crossings": 4,
+          "slide_path_mm": 90.732,
+          "slide_range_mm": [
+            -11.336,
+            11.336
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 0.0,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null
+        },
+        "parked": {
+          "hits": 12,
+          "misses": 3,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.083,
+          "return": 20.74,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [],
+            [
+              "little"
+            ],
+            [
+              "ring"
+            ],
+            [
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {
+            "tap/miss": 2,
+            "toward/no onset": 1
+          },
+          "touches": 24,
+          "crossings": 0,
+          "slide_path_mm": 7.957,
+          "slide_range_mm": [
+            10.964,
+            13.158
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 13.000000000426448,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null
+        },
+        "wide_step": {
+          "hits": 15,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.2,
+          "return": 29.64,
+          "notes": 15,
+          "tile_hits": [
+            5,
+            2,
+            2,
+            2,
+            4
+          ],
+          "tile_notes": [
+            5,
+            2,
+            2,
+            2,
+            4
+          ],
+          "tile_fingers": [
+            [
+              "little"
+            ],
+            [
+              "little",
+              "ring"
+            ],
+            [
+              "middle",
+              "ring"
+            ],
+            [
+              "index",
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {},
+          "touches": 30,
+          "crossings": 4,
+          "slide_path_mm": 98.025,
+          "slide_range_mm": [
+            -11.336,
+            12.324
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 18.00000000065438,
+          "outer_chords": 3,
+          "outer_chords_hit": 3,
+          "outer_chord_max_gap_ms": 1.0,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null
+        },
+        "wide_step_contact_disabled": {
+          "hits": 0,
+          "misses": 15,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": null,
+          "return": -15.0,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tile_notes": [
+            5,
+            2,
+            2,
+            2,
+            4
+          ],
+          "tile_fingers": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "failures": {
+            "tap/miss": 15
+          },
+          "touches": 0,
+          "crossings": 4,
+          "slide_path_mm": 90.716,
+          "slide_range_mm": [
+            -11.336,
+            11.169
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 0.0,
+          "outer_chords": 3,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null
+        },
+        "quartets": {
+          "hits": 24,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.083,
+          "return": 47.48,
+          "notes": 24,
+          "tile_hits": [
+            4,
+            5,
+            5,
+            5,
+            5
+          ],
+          "tile_notes": [
+            4,
+            5,
+            5,
+            5,
+            5
+          ],
+          "tile_fingers": [
+            [
+              "little"
+            ],
+            [
+              "little",
+              "ring"
+            ],
+            [
+              "middle",
+              "ring"
+            ],
+            [
+              "index",
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {},
+          "touches": 48,
+          "crossings": 2,
+          "slide_path_mm": 54.336,
+          "slide_range_mm": [
+            -11.168,
+            12.288
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 25.999999999854584,
+          "outer_chords": 3,
+          "outer_chords_hit": 3,
+          "outer_chord_max_gap_ms": 1.0,
+          "quartets": 6,
+          "quartets_hit": 6,
+          "quartet_max_gap_ms": 1.0
+        },
+        "quartets_contact_disabled": {
+          "hits": 0,
+          "misses": 24,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": null,
+          "return": -24.0,
+          "notes": 24,
+          "tile_hits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tile_notes": [
+            4,
+            5,
+            5,
+            5,
+            5
+          ],
+          "tile_fingers": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "failures": {
+            "tap/miss": 24
+          },
+          "touches": 0,
+          "crossings": 2,
+          "slide_path_mm": 45.679,
+          "slide_range_mm": [
+            -11.164,
+            11.169
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 0.0,
+          "outer_chords": 3,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 6,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null
+        }
+      }
+    },
+    "summary": {
+      "nominal": {
+        "scripted": {
+          "hits": 3376,
+          "notes": 3784,
+          "extra_touches": 32,
+          "broken_holds": 0,
+          "failed_flicks": 47,
+          "crossings": 910,
+          "loaded_shifts": 0,
+          "outer_chords": 336,
+          "outer_chords_hit": 0,
+          "quartets": 360,
+          "quartets_hit": 144,
+          "timing_mae_ms": 4.522,
+          "tile_hits": [
+            539,
+            579,
+            784,
+            590,
+            884
+          ],
+          "tile_notes": [
+            905,
+            586,
+            786,
+            597,
+            910
+          ],
+          "outer_chord_max_gap_ms": null,
+          "quartet_max_gap_ms": 1.0,
+          "failures": {
+            "toward/contact lost": 17,
+            "away/timed out": 20,
+            "away/contact lost": 10,
+            "tap/miss": 361
+          }
+        },
+        "warm": {
+          "hits": 3413,
+          "notes": 3784,
+          "extra_touches": 12,
+          "broken_holds": 0,
+          "failed_flicks": 4,
+          "crossings": 910,
+          "loaded_shifts": 0,
+          "outer_chords": 336,
+          "outer_chords_hit": 0,
+          "quartets": 360,
+          "quartets_hit": 144,
+          "timing_mae_ms": 3.359,
+          "tile_hits": [
+            561,
+            581,
+            784,
+            593,
+            894
+          ],
+          "tile_notes": [
+            905,
+            586,
+            786,
+            597,
+            910
+          ],
+          "outer_chord_max_gap_ms": null,
+          "quartet_max_gap_ms": 2.0,
+          "failures": {
+            "toward/contact lost": 4,
+            "tap/miss": 367
+          }
+        },
+        "trained_1": {
+          "hits": 3636,
+          "notes": 3784,
+          "extra_touches": 4,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "crossings": 910,
+          "loaded_shifts": 0,
+          "outer_chords": 336,
+          "outer_chords_hit": 336,
+          "quartets": 360,
+          "quartets_hit": 216,
+          "timing_mae_ms": 1.63,
+          "tile_hits": [
+            904,
+            586,
+            641,
+            597,
+            908
+          ],
+          "tile_notes": [
+            905,
+            586,
+            786,
+            597,
+            910
+          ],
+          "outer_chord_max_gap_ms": 7.0,
+          "quartet_max_gap_ms": 2.0,
+          "failures": {
+            "toward/contact lost": 1,
+            "tap/miss": 147
+          }
+        },
+        "trained_2": {
+          "hits": 3780,
+          "notes": 3784,
+          "extra_touches": 4,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "crossings": 885,
+          "loaded_shifts": 0,
+          "outer_chords": 336,
+          "outer_chords_hit": 336,
+          "quartets": 360,
+          "quartets_hit": 360,
+          "timing_mae_ms": 1.661,
+          "tile_hits": [
+            904,
+            586,
+            785,
+            597,
+            908
+          ],
+          "tile_notes": [
+            905,
+            586,
+            786,
+            597,
+            910
+          ],
+          "outer_chord_max_gap_ms": 7.0,
+          "quartet_max_gap_ms": 4.0,
+          "failures": {
+            "toward/contact lost": 1,
+            "tap/miss": 3
+          }
+        }
+      },
+      "grippy_soft": {
+        "scripted": {
+          "hits": 3327,
+          "notes": 3784,
+          "extra_touches": 78,
+          "broken_holds": 0,
+          "failed_flicks": 78,
+          "crossings": 910,
+          "loaded_shifts": 0,
+          "outer_chords": 336,
+          "outer_chords_hit": 0,
+          "quartets": 360,
+          "quartets_hit": 144,
+          "timing_mae_ms": 4.23,
+          "tile_hits": [
+            524,
+            573,
+            775,
+            589,
+            866
+          ],
+          "tile_notes": [
+            905,
+            586,
+            786,
+            597,
+            910
+          ],
+          "outer_chord_max_gap_ms": null,
+          "quartet_max_gap_ms": 7.0,
+          "failures": {
+            "toward/contact lost": 33,
+            "away/timed out": 37,
+            "away/contact lost": 8,
+            "tap/miss": 379
+          }
+        },
+        "warm": {
+          "hits": 3395,
+          "notes": 3784,
+          "extra_touches": 25,
+          "broken_holds": 0,
+          "failed_flicks": 9,
+          "crossings": 910,
+          "loaded_shifts": 0,
+          "outer_chords": 336,
+          "outer_chords_hit": 0,
+          "quartets": 360,
+          "quartets_hit": 144,
+          "timing_mae_ms": 3.868,
+          "tile_hits": [
+            551,
+            579,
+            781,
+            592,
+            892
+          ],
+          "tile_notes": [
+            905,
+            586,
+            786,
+            597,
+            910
+          ],
+          "outer_chord_max_gap_ms": null,
+          "quartet_max_gap_ms": 5.0,
+          "failures": {
+            "toward/contact lost": 8,
+            "tap/miss": 380,
+            "away/timed out": 1
+          }
+        },
+        "trained_1": {
+          "hits": 3632,
+          "notes": 3784,
+          "extra_touches": 17,
+          "broken_holds": 0,
+          "failed_flicks": 6,
+          "crossings": 904,
+          "loaded_shifts": 0,
+          "outer_chords": 336,
+          "outer_chords_hit": 336,
+          "quartets": 360,
+          "quartets_hit": 216,
+          "timing_mae_ms": 1.824,
+          "tile_hits": [
+            905,
+            586,
+            641,
+            595,
+            905
+          ],
+          "tile_notes": [
+            905,
+            586,
+            786,
+            597,
+            910
+          ],
+          "outer_chord_max_gap_ms": 8.0,
+          "quartet_max_gap_ms": 4.0,
+          "failures": {
+            "toward/contact lost": 5,
+            "away/timed out": 1,
+            "tap/miss": 146
+          }
+        },
+        "trained_2": {
+          "hits": 3776,
+          "notes": 3784,
+          "extra_touches": 12,
+          "broken_holds": 0,
+          "failed_flicks": 6,
+          "crossings": 885,
+          "loaded_shifts": 0,
+          "outer_chords": 336,
+          "outer_chords_hit": 336,
+          "quartets": 360,
+          "quartets_hit": 360,
+          "timing_mae_ms": 1.844,
+          "tile_hits": [
+            905,
+            586,
+            785,
+            595,
+            905
+          ],
+          "tile_notes": [
+            905,
+            586,
+            786,
+            597,
+            910
+          ],
+          "outer_chord_max_gap_ms": 8.0,
+          "quartet_max_gap_ms": 5.0,
+          "failures": {
+            "toward/contact lost": 5,
+            "away/timed out": 1,
+            "tap/miss": 2
+          }
+        }
+      }
+    },
+    "by_tempo": {
+      "nominal": {
+        "100": {
+          "scripted": {
+            "hits": 1132,
+            "notes": 1263,
+            "extra_touches": 16,
+            "broken_holds": 0,
+            "failed_flicks": 19,
+            "crossings": 309,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 0,
+            "quartets": 120,
+            "quartets_hit": 48,
+            "timing_mae_ms": 3.535,
+            "tile_hits": [
+              184,
+              190,
+              262,
+              200,
+              296
+            ],
+            "tile_notes": [
+              302,
+              191,
+              262,
+              201,
+              307
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": 1.0,
+            "failures": {
+              "toward/contact lost": 8,
+              "away/timed out": 6,
+              "away/contact lost": 5,
+              "tap/miss": 112
+            }
+          },
+          "warm": {
+            "hits": 1150,
+            "notes": 1263,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 1,
+            "crossings": 309,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 0,
+            "quartets": 120,
+            "quartets_hit": 48,
+            "timing_mae_ms": 2.787,
+            "tile_hits": [
+              190,
+              191,
+              262,
+              201,
+              306
+            ],
+            "tile_notes": [
+              302,
+              191,
+              262,
+              201,
+              307
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": 2.0,
+            "failures": {
+              "toward/contact lost": 1,
+              "tap/miss": 112
+            }
+          },
+          "trained_1": {
+            "hits": 1215,
+            "notes": 1263,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 309,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 112,
+            "quartets": 120,
+            "quartets_hit": 72,
+            "timing_mae_ms": 1.5,
+            "tile_hits": [
+              302,
+              191,
+              214,
+              201,
+              307
+            ],
+            "tile_notes": [
+              302,
+              191,
+              262,
+              201,
+              307
+            ],
+            "outer_chord_max_gap_ms": 5.0,
+            "quartet_max_gap_ms": 1.0,
+            "failures": {
+              "tap/miss": 48
+            }
+          },
+          "trained_2": {
+            "hits": 1263,
+            "notes": 1263,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 299,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 112,
+            "quartets": 120,
+            "quartets_hit": 120,
+            "timing_mae_ms": 1.506,
+            "tile_hits": [
+              302,
+              191,
+              262,
+              201,
+              307
+            ],
+            "tile_notes": [
+              302,
+              191,
+              262,
+              201,
+              307
+            ],
+            "outer_chord_max_gap_ms": 5.0,
+            "quartet_max_gap_ms": 3.0,
+            "failures": {}
+          }
+        },
+        "145": {
+          "scripted": {
+            "hits": 1132,
+            "notes": 1259,
+            "extra_touches": 11,
+            "broken_holds": 0,
+            "failed_flicks": 14,
+            "crossings": 299,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 0,
+            "quartets": 120,
+            "quartets_hit": 48,
+            "timing_mae_ms": 3.77,
+            "tile_hits": [
+              181,
+              193,
+              256,
+              203,
+              299
+            ],
+            "tile_notes": [
+              301,
+              195,
+              256,
+              204,
+              303
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": 1.0,
+            "failures": {
+              "toward/contact lost": 6,
+              "away/timed out": 6,
+              "away/contact lost": 2,
+              "tap/miss": 113
+            }
+          },
+          "warm": {
+            "hits": 1145,
+            "notes": 1259,
+            "extra_touches": 1,
+            "broken_holds": 0,
+            "failed_flicks": 1,
+            "crossings": 299,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 0,
+            "quartets": 120,
+            "quartets_hit": 48,
+            "timing_mae_ms": 2.9,
+            "tile_hits": [
+              189,
+              194,
+              256,
+              204,
+              302
+            ],
+            "tile_notes": [
+              301,
+              195,
+              256,
+              204,
+              303
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": 1.0,
+            "failures": {
+              "tap/miss": 113,
+              "toward/contact lost": 1
+            }
+          },
+          "trained_1": {
+            "hits": 1211,
+            "notes": 1259,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 299,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 112,
+            "quartets": 120,
+            "quartets_hit": 72,
+            "timing_mae_ms": 1.515,
+            "tile_hits": [
+              301,
+              195,
+              208,
+              204,
+              303
+            ],
+            "tile_notes": [
+              301,
+              195,
+              256,
+              204,
+              303
+            ],
+            "outer_chord_max_gap_ms": 6.0,
+            "quartet_max_gap_ms": 1.0,
+            "failures": {
+              "tap/miss": 48
+            }
+          },
+          "trained_2": {
+            "hits": 1259,
+            "notes": 1259,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 294,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 112,
+            "quartets": 120,
+            "quartets_hit": 120,
+            "timing_mae_ms": 1.564,
+            "tile_hits": [
+              301,
+              195,
+              256,
+              204,
+              303
+            ],
+            "tile_notes": [
+              301,
+              195,
+              256,
+              204,
+              303
+            ],
+            "outer_chord_max_gap_ms": 6.0,
+            "quartet_max_gap_ms": 3.0,
+            "failures": {}
+          }
+        },
+        "185": {
+          "scripted": {
+            "hits": 1112,
+            "notes": 1262,
+            "extra_touches": 5,
+            "broken_holds": 0,
+            "failed_flicks": 14,
+            "crossings": 302,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 0,
+            "quartets": 120,
+            "quartets_hit": 48,
+            "timing_mae_ms": 6.292,
+            "tile_hits": [
+              174,
+              196,
+              266,
+              187,
+              289
+            ],
+            "tile_notes": [
+              302,
+              200,
+              268,
+              192,
+              300
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": 1.0,
+            "failures": {
+              "toward/contact lost": 3,
+              "away/timed out": 8,
+              "away/contact lost": 3,
+              "tap/miss": 136
+            }
+          },
+          "warm": {
+            "hits": 1118,
+            "notes": 1262,
+            "extra_touches": 7,
+            "broken_holds": 0,
+            "failed_flicks": 2,
+            "crossings": 302,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 0,
+            "quartets": 120,
+            "quartets_hit": 48,
+            "timing_mae_ms": 4.417,
+            "tile_hits": [
+              182,
+              196,
+              266,
+              188,
+              286
+            ],
+            "tile_notes": [
+              302,
+              200,
+              268,
+              192,
+              300
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": 1.0,
+            "failures": {
+              "toward/contact lost": 2,
+              "tap/miss": 142
+            }
+          },
+          "trained_1": {
+            "hits": 1210,
+            "notes": 1262,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 1,
+            "crossings": 302,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 112,
+            "quartets": 120,
+            "quartets_hit": 72,
+            "timing_mae_ms": 1.876,
+            "tile_hits": [
+              301,
+              200,
+              219,
+              192,
+              298
+            ],
+            "tile_notes": [
+              302,
+              200,
+              268,
+              192,
+              300
+            ],
+            "outer_chord_max_gap_ms": 7.0,
+            "quartet_max_gap_ms": 2.0,
+            "failures": {
+              "toward/contact lost": 1,
+              "tap/miss": 51
+            }
+          },
+          "trained_2": {
+            "hits": 1258,
+            "notes": 1262,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 1,
+            "crossings": 292,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 112,
+            "quartets": 120,
+            "quartets_hit": 120,
+            "timing_mae_ms": 1.912,
+            "tile_hits": [
+              301,
+              200,
+              267,
+              192,
+              298
+            ],
+            "tile_notes": [
+              302,
+              200,
+              268,
+              192,
+              300
+            ],
+            "outer_chord_max_gap_ms": 7.0,
+            "quartet_max_gap_ms": 4.0,
+            "failures": {
+              "toward/contact lost": 1,
+              "tap/miss": 3
+            }
+          }
+        }
+      },
+      "grippy_soft": {
+        "100": {
+          "scripted": {
+            "hits": 1121,
+            "notes": 1263,
+            "extra_touches": 36,
+            "broken_holds": 0,
+            "failed_flicks": 30,
+            "crossings": 309,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 0,
+            "quartets": 120,
+            "quartets_hit": 48,
+            "timing_mae_ms": 3.294,
+            "tile_hits": [
+              181,
+              187,
+              261,
+              200,
+              292
+            ],
+            "tile_notes": [
+              302,
+              191,
+              262,
+              201,
+              307
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": 5.0,
+            "failures": {
+              "toward/contact lost": 14,
+              "away/timed out": 11,
+              "away/contact lost": 5,
+              "tap/miss": 112
+            }
+          },
+          "warm": {
+            "hits": 1148,
+            "notes": 1263,
+            "extra_touches": 9,
+            "broken_holds": 0,
+            "failed_flicks": 3,
+            "crossings": 309,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 0,
+            "quartets": 120,
+            "quartets_hit": 48,
+            "timing_mae_ms": 3.205,
+            "tile_hits": [
+              189,
+              191,
+              262,
+              201,
+              305
+            ],
+            "tile_notes": [
+              302,
+              191,
+              262,
+              201,
+              307
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": 5.0,
+            "failures": {
+              "toward/contact lost": 3,
+              "tap/miss": 112
+            }
+          },
+          "trained_1": {
+            "hits": 1213,
+            "notes": 1263,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 2,
+            "crossings": 309,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 112,
+            "quartets": 120,
+            "quartets_hit": 72,
+            "timing_mae_ms": 1.637,
+            "tile_hits": [
+              302,
+              191,
+              214,
+              201,
+              305
+            ],
+            "tile_notes": [
+              302,
+              191,
+              262,
+              201,
+              307
+            ],
+            "outer_chord_max_gap_ms": 5.0,
+            "quartet_max_gap_ms": 3.0,
+            "failures": {
+              "toward/contact lost": 2,
+              "tap/miss": 48
+            }
+          },
+          "trained_2": {
+            "hits": 1261,
+            "notes": 1263,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 2,
+            "crossings": 299,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 112,
+            "quartets": 120,
+            "quartets_hit": 120,
+            "timing_mae_ms": 1.647,
+            "tile_hits": [
+              302,
+              191,
+              262,
+              201,
+              305
+            ],
+            "tile_notes": [
+              302,
+              191,
+              262,
+              201,
+              307
+            ],
+            "outer_chord_max_gap_ms": 5.0,
+            "quartet_max_gap_ms": 4.0,
+            "failures": {
+              "toward/contact lost": 2
+            }
+          }
+        },
+        "145": {
+          "scripted": {
+            "hits": 1121,
+            "notes": 1259,
+            "extra_touches": 21,
+            "broken_holds": 0,
+            "failed_flicks": 25,
+            "crossings": 299,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 0,
+            "quartets": 120,
+            "quartets_hit": 48,
+            "timing_mae_ms": 3.618,
+            "tile_hits": [
+              177,
+              191,
+              254,
+              203,
+              296
+            ],
+            "tile_notes": [
+              301,
+              195,
+              256,
+              204,
+              303
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": 6.0,
+            "failures": {
+              "toward/contact lost": 11,
+              "away/timed out": 12,
+              "away/contact lost": 2,
+              "tap/miss": 113
+            }
+          },
+          "warm": {
+            "hits": 1140,
+            "notes": 1259,
+            "extra_touches": 11,
+            "broken_holds": 0,
+            "failed_flicks": 4,
+            "crossings": 299,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 0,
+            "quartets": 120,
+            "quartets_hit": 48,
+            "timing_mae_ms": 3.439,
+            "tile_hits": [
+              186,
+              193,
+              256,
+              203,
+              302
+            ],
+            "tile_notes": [
+              301,
+              195,
+              256,
+              204,
+              303
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": 5.0,
+            "failures": {
+              "toward/contact lost": 4,
+              "tap/miss": 115
+            }
+          },
+          "trained_1": {
+            "hits": 1208,
+            "notes": 1259,
+            "extra_touches": 3,
+            "broken_holds": 0,
+            "failed_flicks": 2,
+            "crossings": 299,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 112,
+            "quartets": 120,
+            "quartets_hit": 72,
+            "timing_mae_ms": 1.703,
+            "tile_hits": [
+              301,
+              195,
+              207,
+              203,
+              302
+            ],
+            "tile_notes": [
+              301,
+              195,
+              256,
+              204,
+              303
+            ],
+            "outer_chord_max_gap_ms": 6.0,
+            "quartet_max_gap_ms": 3.0,
+            "failures": {
+              "away/timed out": 1,
+              "tap/miss": 49,
+              "toward/contact lost": 1
+            }
+          },
+          "trained_2": {
+            "hits": 1256,
+            "notes": 1259,
+            "extra_touches": 2,
+            "broken_holds": 0,
+            "failed_flicks": 2,
+            "crossings": 294,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 112,
+            "quartets": 120,
+            "quartets_hit": 120,
+            "timing_mae_ms": 1.744,
+            "tile_hits": [
+              301,
+              195,
+              255,
+              203,
+              302
+            ],
+            "tile_notes": [
+              301,
+              195,
+              256,
+              204,
+              303
+            ],
+            "outer_chord_max_gap_ms": 6.0,
+            "quartet_max_gap_ms": 4.0,
+            "failures": {
+              "away/timed out": 1,
+              "tap/miss": 1,
+              "toward/contact lost": 1
+            }
+          }
+        },
+        "185": {
+          "scripted": {
+            "hits": 1085,
+            "notes": 1262,
+            "extra_touches": 21,
+            "broken_holds": 0,
+            "failed_flicks": 23,
+            "crossings": 302,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 0,
+            "quartets": 120,
+            "quartets_hit": 48,
+            "timing_mae_ms": 5.829,
+            "tile_hits": [
+              166,
+              195,
+              260,
+              186,
+              278
+            ],
+            "tile_notes": [
+              302,
+              200,
+              268,
+              192,
+              300
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": 7.0,
+            "failures": {
+              "away/timed out": 14,
+              "toward/contact lost": 8,
+              "tap/miss": 154,
+              "away/contact lost": 1
+            }
+          },
+          "warm": {
+            "hits": 1107,
+            "notes": 1262,
+            "extra_touches": 5,
+            "broken_holds": 0,
+            "failed_flicks": 2,
+            "crossings": 302,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 0,
+            "quartets": 120,
+            "quartets_hit": 48,
+            "timing_mae_ms": 4.996,
+            "tile_hits": [
+              176,
+              195,
+              263,
+              188,
+              285
+            ],
+            "tile_notes": [
+              302,
+              200,
+              268,
+              192,
+              300
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": 5.0,
+            "failures": {
+              "toward/contact lost": 1,
+              "away/timed out": 1,
+              "tap/miss": 153
+            }
+          },
+          "trained_1": {
+            "hits": 1211,
+            "notes": 1262,
+            "extra_touches": 10,
+            "broken_holds": 0,
+            "failed_flicks": 2,
+            "crossings": 296,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 112,
+            "quartets": 120,
+            "quartets_hit": 72,
+            "timing_mae_ms": 2.132,
+            "tile_hits": [
+              302,
+              200,
+              220,
+              191,
+              298
+            ],
+            "tile_notes": [
+              302,
+              200,
+              268,
+              192,
+              300
+            ],
+            "outer_chord_max_gap_ms": 8.0,
+            "quartet_max_gap_ms": 4.0,
+            "failures": {
+              "toward/contact lost": 2,
+              "tap/miss": 49
+            }
+          },
+          "trained_2": {
+            "hits": 1259,
+            "notes": 1262,
+            "extra_touches": 6,
+            "broken_holds": 0,
+            "failed_flicks": 2,
+            "crossings": 292,
+            "loaded_shifts": 0,
+            "outer_chords": 112,
+            "outer_chords_hit": 112,
+            "quartets": 120,
+            "quartets_hit": 120,
+            "timing_mae_ms": 2.142,
+            "tile_hits": [
+              302,
+              200,
+              268,
+              191,
+              298
+            ],
+            "tile_notes": [
+              302,
+              200,
+              268,
+              192,
+              300
+            ],
+            "outer_chord_max_gap_ms": 8.0,
+            "quartet_max_gap_ms": 5.0,
+            "failures": {
+              "toward/contact lost": 2,
+              "tap/miss": 1
+            }
+          }
+        }
+      }
+    },
+    "by_family": {
+      "nominal": {
+        "mobile_chart": {
+          "scripted": {
+            "hits": 544,
+            "notes": 560,
+            "extra_touches": 12,
+            "broken_holds": 0,
+            "failed_flicks": 16,
+            "crossings": 91,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 3.483,
+            "tile_hits": [
+              83,
+              109,
+              129,
+              133,
+              90
+            ],
+            "tile_notes": [
+              89,
+              113,
+              130,
+              134,
+              94
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 9,
+              "away/timed out": 5,
+              "away/contact lost": 2
+            }
+          },
+          "warm": {
+            "hits": 557,
+            "notes": 560,
+            "extra_touches": 9,
+            "broken_holds": 0,
+            "failed_flicks": 3,
+            "crossings": 91,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 2.755,
+            "tile_hits": [
+              89,
+              113,
+              130,
+              134,
+              91
+            ],
+            "tile_notes": [
+              89,
+              113,
+              130,
+              134,
+              94
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 3
+            }
+          },
+          "trained_1": {
+            "hits": 559,
+            "notes": 560,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 1,
+            "crossings": 91,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 1.976,
+            "tile_hits": [
+              89,
+              113,
+              130,
+              134,
+              93
+            ],
+            "tile_notes": [
+              89,
+              113,
+              130,
+              134,
+              94
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 1
+            }
+          },
+          "trained_2": {
+            "hits": 559,
+            "notes": 560,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 1,
+            "crossings": 91,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 1.976,
+            "tile_hits": [
+              89,
+              113,
+              130,
+              134,
+              93
+            ],
+            "tile_notes": [
+              89,
+              113,
+              130,
+              134,
+              94
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 1
+            }
+          }
+        },
+        "relay_chart": {
+          "scripted": {
+            "hits": 340,
+            "notes": 373,
+            "extra_touches": 20,
+            "broken_holds": 0,
+            "failed_flicks": 31,
+            "crossings": 136,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 4.164,
+            "tile_hits": [
+              57,
+              86,
+              68,
+              73,
+              56
+            ],
+            "tile_notes": [
+              72,
+              86,
+              68,
+              75,
+              72
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 8,
+              "away/timed out": 15,
+              "away/contact lost": 8,
+              "tap/miss": 2
+            }
+          },
+          "warm": {
+            "hits": 371,
+            "notes": 373,
+            "extra_touches": 3,
+            "broken_holds": 0,
+            "failed_flicks": 1,
+            "crossings": 136,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 3.171,
+            "tile_hits": [
+              72,
+              85,
+              68,
+              75,
+              71
+            ],
+            "tile_notes": [
+              72,
+              86,
+              68,
+              75,
+              72
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "tap/miss": 1,
+              "toward/contact lost": 1
+            }
+          },
+          "trained_1": {
+            "hits": 373,
+            "notes": 373,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 136,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 2.372,
+            "tile_hits": [
+              72,
+              86,
+              68,
+              75,
+              72
+            ],
+            "tile_notes": [
+              72,
+              86,
+              68,
+              75,
+              72
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {}
+          },
+          "trained_2": {
+            "hits": 373,
+            "notes": 373,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 136,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 2.372,
+            "tile_hits": [
+              72,
+              86,
+              68,
+              75,
+              72
+            ],
+            "tile_notes": [
+              72,
+              86,
+              68,
+              75,
+              72
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {}
+          }
+        },
+        "sprint_chart": {
+          "scripted": {
+            "hits": 594,
+            "notes": 616,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 418,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 7.609,
+            "tile_hits": [
+              208,
+              54,
+              59,
+              63,
+              210
+            ],
+            "tile_notes": [
+              216,
+              57,
+              60,
+              67,
+              216
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "tap/miss": 22
+            }
+          },
+          "warm": {
+            "hits": 586,
+            "notes": 616,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 418,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 5.929,
+            "tile_hits": [
+              208,
+              53,
+              58,
+              63,
+              204
+            ],
+            "tile_notes": [
+              216,
+              57,
+              60,
+              67,
+              216
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "tap/miss": 30
+            }
+          },
+          "trained_1": {
+            "hits": 613,
+            "notes": 616,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 418,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 1.989,
+            "tile_hits": [
+              215,
+              57,
+              59,
+              67,
+              215
+            ],
+            "tile_notes": [
+              216,
+              57,
+              60,
+              67,
+              216
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "tap/miss": 3
+            }
+          },
+          "trained_2": {
+            "hits": 613,
+            "notes": 616,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 418,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 1.989,
+            "tile_hits": [
+              215,
+              57,
+              59,
+              67,
+              215
+            ],
+            "tile_notes": [
+              216,
+              57,
+              60,
+              67,
+              216
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "tap/miss": 3
+            }
+          }
+        },
+        "wide_chart": {
+          "scripted": {
+            "hits": 674,
+            "notes": 795,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 130,
+            "loaded_shifts": 0,
+            "outer_chords": 120,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 4.298,
+            "tile_hits": [
+              119,
+              42,
+              240,
+              33,
+              240
+            ],
+            "tile_notes": [
+              240,
+              42,
+              240,
+              33,
+              240
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "tap/miss": 121
+            }
+          },
+          "warm": {
+            "hits": 675,
+            "notes": 795,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 130,
+            "loaded_shifts": 0,
+            "outer_chords": 120,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 3.148,
+            "tile_hits": [
+              120,
+              42,
+              240,
+              33,
+              240
+            ],
+            "tile_notes": [
+              240,
+              42,
+              240,
+              33,
+              240
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "tap/miss": 120
+            }
+          },
+          "trained_1": {
+            "hits": 795,
+            "notes": 795,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 130,
+            "loaded_shifts": 0,
+            "outer_chords": 120,
+            "outer_chords_hit": 120,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 1.767,
+            "tile_hits": [
+              240,
+              42,
+              240,
+              33,
+              240
+            ],
+            "tile_notes": [
+              240,
+              42,
+              240,
+              33,
+              240
+            ],
+            "outer_chord_max_gap_ms": 7.0,
+            "quartet_max_gap_ms": null,
+            "failures": {}
+          },
+          "trained_2": {
+            "hits": 795,
+            "notes": 795,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 130,
+            "loaded_shifts": 0,
+            "outer_chords": 120,
+            "outer_chords_hit": 120,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 1.767,
+            "tile_hits": [
+              240,
+              42,
+              240,
+              33,
+              240
+            ],
+            "tile_notes": [
+              240,
+              42,
+              240,
+              33,
+              240
+            ],
+            "outer_chord_max_gap_ms": 7.0,
+            "quartet_max_gap_ms": null,
+            "failures": {}
+          }
+        },
+        "quartet_chart": {
+          "scripted": {
+            "hits": 1224,
+            "notes": 1440,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 135,
+            "loaded_shifts": 0,
+            "outer_chords": 216,
+            "outer_chords_hit": 0,
+            "quartets": 360,
+            "quartets_hit": 144,
+            "timing_mae_ms": 3.708,
+            "tile_hits": [
+              72,
+              288,
+              288,
+              288,
+              288
+            ],
+            "tile_notes": [
+              288,
+              288,
+              288,
+              288,
+              288
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": 1.0,
+            "failures": {
+              "tap/miss": 216
+            }
+          },
+          "warm": {
+            "hits": 1224,
+            "notes": 1440,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 135,
+            "loaded_shifts": 0,
+            "outer_chords": 216,
+            "outer_chords_hit": 0,
+            "quartets": 360,
+            "quartets_hit": 144,
+            "timing_mae_ms": 2.576,
+            "tile_hits": [
+              72,
+              288,
+              288,
+              288,
+              288
+            ],
+            "tile_notes": [
+              288,
+              288,
+              288,
+              288,
+              288
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": 2.0,
+            "failures": {
+              "tap/miss": 216
+            }
+          },
+          "trained_1": {
+            "hits": 1296,
+            "notes": 1440,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 135,
+            "loaded_shifts": 0,
+            "outer_chords": 216,
+            "outer_chords_hit": 216,
+            "quartets": 360,
+            "quartets_hit": 216,
+            "timing_mae_ms": 1.013,
+            "tile_hits": [
+              288,
+              288,
+              144,
+              288,
+              288
+            ],
+            "tile_notes": [
+              288,
+              288,
+              288,
+              288,
+              288
+            ],
+            "outer_chord_max_gap_ms": 2.0,
+            "quartet_max_gap_ms": 2.0,
+            "failures": {
+              "tap/miss": 144
+            }
+          },
+          "trained_2": {
+            "hits": 1440,
+            "notes": 1440,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 110,
+            "loaded_shifts": 0,
+            "outer_chords": 216,
+            "outer_chords_hit": 216,
+            "quartets": 360,
+            "quartets_hit": 360,
+            "timing_mae_ms": 1.155,
+            "tile_hits": [
+              288,
+              288,
+              288,
+              288,
+              288
+            ],
+            "tile_notes": [
+              288,
+              288,
+              288,
+              288,
+              288
+            ],
+            "outer_chord_max_gap_ms": 4.0,
+            "quartet_max_gap_ms": 4.0,
+            "failures": {}
+          }
+        }
+      },
+      "grippy_soft": {
+        "mobile_chart": {
+          "scripted": {
+            "hits": 527,
+            "notes": 560,
+            "extra_touches": 34,
+            "broken_holds": 0,
+            "failed_flicks": 33,
+            "crossings": 91,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 3.394,
+            "tile_hits": [
+              80,
+              104,
+              125,
+              132,
+              86
+            ],
+            "tile_notes": [
+              89,
+              113,
+              130,
+              134,
+              94
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 14,
+              "away/timed out": 17,
+              "away/contact lost": 2
+            }
+          },
+          "warm": {
+            "hits": 559,
+            "notes": 560,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 1,
+            "crossings": 91,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 3.028,
+            "tile_hits": [
+              89,
+              113,
+              130,
+              134,
+              93
+            ],
+            "tile_notes": [
+              89,
+              113,
+              130,
+              134,
+              94
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 1
+            }
+          },
+          "trained_1": {
+            "hits": 556,
+            "notes": 560,
+            "extra_touches": 9,
+            "broken_holds": 0,
+            "failed_flicks": 4,
+            "crossings": 91,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 2.153,
+            "tile_hits": [
+              89,
+              113,
+              129,
+              134,
+              91
+            ],
+            "tile_notes": [
+              89,
+              113,
+              130,
+              134,
+              94
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 3,
+              "away/timed out": 1
+            }
+          },
+          "trained_2": {
+            "hits": 556,
+            "notes": 560,
+            "extra_touches": 9,
+            "broken_holds": 0,
+            "failed_flicks": 4,
+            "crossings": 91,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 2.153,
+            "tile_hits": [
+              89,
+              113,
+              129,
+              134,
+              91
+            ],
+            "tile_notes": [
+              89,
+              113,
+              130,
+              134,
+              94
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 3,
+              "away/timed out": 1
+            }
+          }
+        },
+        "relay_chart": {
+          "scripted": {
+            "hits": 326,
+            "notes": 373,
+            "extra_touches": 44,
+            "broken_holds": 0,
+            "failed_flicks": 45,
+            "crossings": 136,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 4.567,
+            "tile_hits": [
+              50,
+              86,
+              68,
+              73,
+              49
+            ],
+            "tile_notes": [
+              72,
+              86,
+              68,
+              75,
+              72
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 19,
+              "away/timed out": 20,
+              "away/contact lost": 6,
+              "tap/miss": 2
+            }
+          },
+          "warm": {
+            "hits": 362,
+            "notes": 373,
+            "extra_touches": 21,
+            "broken_holds": 0,
+            "failed_flicks": 8,
+            "crossings": 136,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 3.551,
+            "tile_hits": [
+              67,
+              84,
+              68,
+              74,
+              69
+            ],
+            "tile_notes": [
+              72,
+              86,
+              68,
+              75,
+              72
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 7,
+              "tap/miss": 3,
+              "away/timed out": 1
+            }
+          },
+          "trained_1": {
+            "hits": 369,
+            "notes": 373,
+            "extra_touches": 3,
+            "broken_holds": 0,
+            "failed_flicks": 2,
+            "crossings": 136,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 2.513,
+            "tile_hits": [
+              72,
+              86,
+              68,
+              73,
+              70
+            ],
+            "tile_notes": [
+              72,
+              86,
+              68,
+              75,
+              72
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 2,
+              "tap/miss": 2
+            }
+          },
+          "trained_2": {
+            "hits": 369,
+            "notes": 373,
+            "extra_touches": 3,
+            "broken_holds": 0,
+            "failed_flicks": 2,
+            "crossings": 136,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 2.513,
+            "tile_hits": [
+              72,
+              86,
+              68,
+              73,
+              70
+            ],
+            "tile_notes": [
+              72,
+              86,
+              68,
+              75,
+              72
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 2,
+              "tap/miss": 2
+            }
+          }
+        },
+        "sprint_chart": {
+          "scripted": {
+            "hits": 583,
+            "notes": 616,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 418,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 7.129,
+            "tile_hits": [
+              206,
+              53,
+              58,
+              63,
+              203
+            ],
+            "tile_notes": [
+              216,
+              57,
+              60,
+              67,
+              216
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "tap/miss": 33
+            }
+          },
+          "warm": {
+            "hits": 581,
+            "notes": 616,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 418,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 6.514,
+            "tile_hits": [
+              207,
+              52,
+              57,
+              63,
+              202
+            ],
+            "tile_notes": [
+              216,
+              57,
+              60,
+              67,
+              216
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "tap/miss": 35
+            }
+          },
+          "trained_1": {
+            "hits": 616,
+            "notes": 616,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 418,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 2.421,
+            "tile_hits": [
+              216,
+              57,
+              60,
+              67,
+              216
+            ],
+            "tile_notes": [
+              216,
+              57,
+              60,
+              67,
+              216
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {}
+          },
+          "trained_2": {
+            "hits": 616,
+            "notes": 616,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 418,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 2.421,
+            "tile_hits": [
+              216,
+              57,
+              60,
+              67,
+              216
+            ],
+            "tile_notes": [
+              216,
+              57,
+              60,
+              67,
+              216
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {}
+          }
+        },
+        "wide_chart": {
+          "scripted": {
+            "hits": 667,
+            "notes": 795,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 130,
+            "loaded_shifts": 0,
+            "outer_chords": 120,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 4.067,
+            "tile_hits": [
+              116,
+              42,
+              236,
+              33,
+              240
+            ],
+            "tile_notes": [
+              240,
+              42,
+              240,
+              33,
+              240
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "tap/miss": 128
+            }
+          },
+          "warm": {
+            "hits": 669,
+            "notes": 795,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 130,
+            "loaded_shifts": 0,
+            "outer_chords": 120,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 3.334,
+            "tile_hits": [
+              116,
+              42,
+              238,
+              33,
+              240
+            ],
+            "tile_notes": [
+              240,
+              42,
+              240,
+              33,
+              240
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "tap/miss": 126
+            }
+          },
+          "trained_1": {
+            "hits": 795,
+            "notes": 795,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 130,
+            "loaded_shifts": 0,
+            "outer_chords": 120,
+            "outer_chords_hit": 120,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 1.828,
+            "tile_hits": [
+              240,
+              42,
+              240,
+              33,
+              240
+            ],
+            "tile_notes": [
+              240,
+              42,
+              240,
+              33,
+              240
+            ],
+            "outer_chord_max_gap_ms": 8.0,
+            "quartet_max_gap_ms": null,
+            "failures": {}
+          },
+          "trained_2": {
+            "hits": 795,
+            "notes": 795,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 130,
+            "loaded_shifts": 0,
+            "outer_chords": 120,
+            "outer_chords_hit": 120,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "timing_mae_ms": 1.828,
+            "tile_hits": [
+              240,
+              42,
+              240,
+              33,
+              240
+            ],
+            "tile_notes": [
+              240,
+              42,
+              240,
+              33,
+              240
+            ],
+            "outer_chord_max_gap_ms": 8.0,
+            "quartet_max_gap_ms": null,
+            "failures": {}
+          }
+        },
+        "quartet_chart": {
+          "scripted": {
+            "hits": 1224,
+            "notes": 1440,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 135,
+            "loaded_shifts": 0,
+            "outer_chords": 216,
+            "outer_chords_hit": 0,
+            "quartets": 360,
+            "quartets_hit": 144,
+            "timing_mae_ms": 3.208,
+            "tile_hits": [
+              72,
+              288,
+              288,
+              288,
+              288
+            ],
+            "tile_notes": [
+              288,
+              288,
+              288,
+              288,
+              288
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": 7.0,
+            "failures": {
+              "tap/miss": 216
+            }
+          },
+          "warm": {
+            "hits": 1224,
+            "notes": 1440,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 135,
+            "loaded_shifts": 0,
+            "outer_chords": 216,
+            "outer_chords_hit": 0,
+            "quartets": 360,
+            "quartets_hit": 144,
+            "timing_mae_ms": 3.381,
+            "tile_hits": [
+              72,
+              288,
+              288,
+              288,
+              288
+            ],
+            "tile_notes": [
+              288,
+              288,
+              288,
+              288,
+              288
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": 5.0,
+            "failures": {
+              "tap/miss": 216
+            }
+          },
+          "trained_1": {
+            "hits": 1296,
+            "notes": 1440,
+            "extra_touches": 5,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 129,
+            "loaded_shifts": 0,
+            "outer_chords": 216,
+            "outer_chords_hit": 216,
+            "quartets": 360,
+            "quartets_hit": 216,
+            "timing_mae_ms": 1.201,
+            "tile_hits": [
+              288,
+              288,
+              144,
+              288,
+              288
+            ],
+            "tile_notes": [
+              288,
+              288,
+              288,
+              288,
+              288
+            ],
+            "outer_chord_max_gap_ms": 4.0,
+            "quartet_max_gap_ms": 4.0,
+            "failures": {
+              "tap/miss": 144
+            }
+          },
+          "trained_2": {
+            "hits": 1440,
+            "notes": 1440,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 110,
+            "loaded_shifts": 0,
+            "outer_chords": 216,
+            "outer_chords_hit": 216,
+            "quartets": 360,
+            "quartets_hit": 360,
+            "timing_mae_ms": 1.316,
+            "tile_hits": [
+              288,
+              288,
+              288,
+              288,
+              288
+            ],
+            "tile_notes": [
+              288,
+              288,
+              288,
+              288,
+              288
+            ],
+            "outer_chord_max_gap_ms": 5.0,
+            "quartet_max_gap_ms": 5.0,
+            "failures": {}
+          }
+        }
+      }
+    }
   }
 }

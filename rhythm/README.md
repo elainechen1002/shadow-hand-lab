@@ -1,6 +1,6 @@
 # Touch Circuit
 
-The Shadow Hand plays five tiles on a fixed touchscreen by sliding its forearm sideways. Two side positions each cover four adjacent tiles. The hand can also stop at midline and spread its fingers for simultaneous outer-tile taps. The hand reuses the repository's Menagerie meshes, distal collision shapes, finger joints, and coupled tendons. The wrist pitches passively within ±5° joint limits with a return spring and damping. The policy drives the lateral slide and 12 finger actuators. Four-lane charts use the original fixed mount.
+The Shadow Hand plays five tiles on a fixed touchscreen by sliding its forearm sideways. Two side positions each cover four adjacent tiles. At midline the hand spreads its fingers to play chords that use both outer tiles. The three midline poses and two side poses cover every four-tile combination. The hand reuses the repository's Menagerie meshes, distal collision shapes, finger joints, and coupled tendons. The wrist pitches passively within ±5° joint limits with a return spring and damping. The policy drives the lateral slide and 12 finger actuators. Four-lane charts use the original fixed mount.
 
 ## Run locally
 
@@ -13,18 +13,19 @@ Use the project's Python 3.12 virtual environment and install the root `requirem
 .venv/bin/python -m rhythm.demo --chart relay --bpm 185 --seed 81
 .venv/bin/python -m rhythm.demo --chart sprint --bpm 185 --seed 7628504
 .venv/bin/python -m rhythm.demo --chart spread --speed 0.5
+.venv/bin/python -m rhythm.demo --chart quartets --speed 0.5
 ```
 
 ### Five-lane training and verification
 
 The default **Crossfade** chart uses all five tiles, with chords, a hold, repeated taps, and flicks. The packaged [moving-hand checkpoint](checkpoint_mobile.json) hit 15/15. With the slide parked it hit 12/15 and could no longer reach Tile 1. With panel contact disabled it continued moving and scored 0/15.
 
-On 96 fresh charts at 100, 145, and 185 BPM, the checkpoint hit 2,356/2,357 notes with one extra touch and 1.991 ms mean timing error. It hit 2,350/2,357 with seven extras and 2.189 ms mean timing error under higher friction and a softer wrist. Neither condition broke a hold. The hand hit both notes in all 120 simultaneous outer-tile chords in each condition. The largest interval between the two fingertip contacts was 8 ms. [Saved metrics](experiments/mobile_results.json)
+On 120 fresh charts at 100, 145, and 185 BPM, the checkpoint hit 3,780/3,784 notes with four extra touches and 1.661 ms mean timing error. It hit 3,776/3,784 with 12 extras and 1.844 ms mean timing error under higher friction and a softer wrist. Neither condition broke a hold. All 360 four-note chords landed in each condition, with at most 5 ms between the first and last fingertip contact. [Saved metrics](experiments/mobile_results.json)
 
 Cross-entropy reinforcement learning tuned the finger and slide timing. Two subsequent controller changes use fresh contact to release the fingers sooner on fast charts and select the spread pose for outer chords. Three paired training seeds tested a fast-chart curriculum. The selected default uses the first trained seed 24509 with contact-triggered release and spreading. [Experiment notes](experiments/NOTES.md)
 
 ```sh
-.venv/bin/python -m rhythm.mobile_evaluate --checkpoint rhythm/checkpoint_mobile.json --seed 7541300 --per-tempo 8 --perturb --sprint --wide
+.venv/bin/python -m rhythm.mobile_evaluate --checkpoint rhythm/checkpoint_mobile.json --seed 9213400 --per-tempo 8 --perturb --sprint --wide --quartets
 .venv/bin/python -m rhythm.train --suite mobile --seed 24509 --iterations 8 --population 12 --cases 10 --tempos 106 126 156 174 196 --profile rhythm/experiments/mobile_profile.json --motion-bounds rhythm/experiments/mobile_motion_bounds.json --domain rhythm/experiments/training_domain_randomized.json --warm-start rhythm/checkpoint_precision.json --state rhythm/experiments/runs/mobile-retrain/search_state.json --output rhythm/experiments/runs/mobile-retrain/checkpoint.json
 ```
 

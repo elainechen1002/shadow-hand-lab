@@ -15,15 +15,20 @@ MOBILE_MOTION = {
     "settle_speed_mps": .115,
     "shift_lift_rad": .040,
 }
-MOBILE_SWITCHES = {"shift_after_tap": False, "recover_late_tap": False, "spread_outer_chords": False}
+MOBILE_SWITCHES = {
+    "shift_after_tap": False, "recover_late_tap": False,
+    "spread_outer_chords": False, "spread_center_chords": False,
+}
 SPREAD_LANES = (0, 1, 3, 4)
-SPREAD_ANGLES = (-.14, -.094, -.094, -.14)
+SPREAD_POSES = {
+    SPREAD_LANES: (-.14, -.094, -.094, -.14),
+    (0, 1, 2, 4): (-.14, -.094, .12, -.14),
+    (0, 2, 3, 4): (-.14, .12, -.094, -.14),
+}
 
 
 def reachable_lanes(target):
     # Fingers are ordered index to little; the scene's lane indices follow the same direction.
-    if target == 0.:
-        return SPREAD_LANES
     bank = int(target < 0.)
     return tuple(range(bank, bank + len(FINGERS)))
 
@@ -35,6 +40,7 @@ class MobilePolicy:
         self.motion = MOBILE_MOTION.copy()
         self.switches = MOBILE_SWITCHES.copy()
         self.last_shift = -np.inf
+        self.spread_lanes = SPREAD_LANES
 
     def configure_flicks(self, motion):
         self.fingers.configure_flicks({name: value for name, value in motion.items()
@@ -54,7 +60,7 @@ class MobilePolicy:
         poses = np.tile(REST, (len(FINGERS), 1))
         poses[:, 1] = self.motion["shift_lift_rad"]
         if target == 0.:
-            poses[:, 0] = SPREAD_ANGLES
+            poses[:, 0] = SPREAD_POSES[self.spread_lanes]
         return np.append(poses.ravel(), target)
 
     def tapped(self, observation, note, lanes):
@@ -98,8 +104,14 @@ class MobilePolicy:
         if self.switches["spread_outer_chords"] and edge.kind == "tap" and any(
             note.kind == "tap" and note.time == edge.time for note in opposite
         ):
-            return 0.
-        return SLIDE_POSITIONS[int(edge.lane != 0)]
+            if self.switches["spread_center_chords"]:
+                chord = {lane for lane, pending in enumerate(observation.preview)
+                         if any(note.kind == "tap" and note.time == edge.time for note in pending)}
+                for candidate in (self.spread_lanes, *SPREAD_POSES):
+                    if chord.issubset(candidate):
+                        return 0., candidate
+            return 0., SPREAD_LANES
+        return SLIDE_POSITIONS[int(edge.lane != 0)], self.spread_lanes
 
     def next_move(self, observation, target, lanes):
         earliest = max(self.last_shift, observation.time - .018)
@@ -107,28 +119,35 @@ class MobilePolicy:
                     if note.time >= earliest
                     and not (self.switches["shift_after_tap"] and self.tapped(observation, note, lanes))), default=None)
         if target == 0.:
-            middle = next((note for note in observation.preview[2] if note.time >= earliest), None)
-            if middle is not None and (edge is None or middle.time < edge.time):
+            missing = next(lane for lane in range(len(observation.preview)) if lane not in lanes)
+            pending = next((note for note in observation.preview[missing] if note.time >= earliest), None)
+            if pending is not None and (edge is None or pending.time < edge.time):
                 side = SLIDE_POSITIONS[int(edge is not None and edge.lane != 0)]
-                return middle, side
-        return (edge, self.next_target(observation, edge)) if edge is not None else (None, target)
+                return pending, side, self.spread_lanes
+        requested, spread = self.next_target(observation, edge) if edge is not None else (target, self.spread_lanes)
+        return edge, requested, spread
 
     def action(self, observation):
         if observation.time == 0.:
             self.last_shift = -np.inf
+            self.spread_lanes = SPREAD_LANES
         target = observation.slide_target
-        lanes = reachable_lanes(target)
+        lanes = self.spread_lanes if target == 0. else reachable_lanes(target)
         if (abs(observation.slide_x - target) > self.motion["settle_tolerance_m"]
                 or abs(observation.slide_rate) > self.motion["settle_speed_mps"]):
             return self.lifting(target)
+        if (target == 0. and self.spread_lanes != SPREAD_LANES
+                and np.max(np.abs(observation.position[:, 0] - SPREAD_POSES[self.spread_lanes])) > .055):
+            return self.lifting(target)
         if self.move:
-            edge, requested = self.next_move(observation, target, lanes)
-            if (edge is not None and requested != target
-                    and edge.time - observation.time <= self.motion["shift_lead_s"]
-                    and not self.busy(observation, lanes, edge)):
+            note, requested, spread = self.next_move(observation, target, lanes)
+            if (note is not None and (requested != target or spread != self.spread_lanes)
+                    and note.time - observation.time <= self.motion["shift_lead_s"]
+                    and not self.busy(observation, lanes, note)):
                 if max(observation.contacts) < 0:
                     self.last_shift = observation.time
                     target = requested
+                    self.spread_lanes = spread
                 return self.lifting(target)
 
         def remap(note, finger):
@@ -151,5 +170,5 @@ class MobilePolicy:
                                                    for lane in observation.contact_lane]))
         commands = self.fingers.action(fingers)
         if target == 0.:
-            commands[::3] = SPREAD_ANGLES
+            commands[::3] = SPREAD_POSES[self.spread_lanes]
         return np.append(commands, target)

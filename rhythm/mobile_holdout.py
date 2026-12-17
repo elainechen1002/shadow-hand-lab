@@ -1,6 +1,7 @@
 """Alternate outer tiles on a different timing structure from the training mix."""
 
 from .charts import Chart, Note
+from .mobile_charts import QUARTET_LANES
 from .model import MOBILE_LANE_COUNT
 
 
@@ -62,3 +63,15 @@ def wide_chart(rng, bpm, phrases=5):
         time = follow + max(.135, .32 * beat)
         bank = 1 - bank
     return Chart("Wide Step Variations", tuple(notes), bpm, MOBILE_LANE_COUNT)
+
+
+def quartet_chart(rng, bpm, phrases=3):
+    beat = 60. / bpm
+    time = .60
+    notes = []
+    for _ in range(phrases):
+        for missing in rng.permutation(MOBILE_LANE_COUNT):
+            notes.extend(Note(time, lane) for lane in QUARTET_LANES[missing])
+            time += max(.150, float(rng.uniform(.50, .73)) * beat)
+        time += .075
+    return Chart("Four Across Variations", tuple(notes), bpm, MOBILE_LANE_COUNT)

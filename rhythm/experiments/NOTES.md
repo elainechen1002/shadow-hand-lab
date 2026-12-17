@@ -977,3 +977,42 @@ run=rhythm/experiments/runs/mobile-mechanics-scan
 Before adding the final standalone Tile 3 tap, the Wide Step replay went from 11/14 to 14/14. All three outer tap pairs landed within 1 ms. Independently, the randomized Wide Step family went from 621/797 to 797/797 nominal and 619/797 to 797/797 under higher friction and a softer wrist. The 120 pairs per condition all used two distinct fresh fingertip contacts. Their maximum onset separation was 6 ms nominal and 8 ms perturbed. Other chart families scored identically with and without the spreading stance. With the new final Tile 3 tap, the default Wide Step replay hit 15/15 and returned to a side stance after the last outer chord. The default Crossfade still hit 15/15 with 1.4 ms mean timing error.
 
 On 48 new charts, the packaged control hit 1,175/1,175 at 1.0, 0.5, and 0.25 ms physics steps and under the low-friction stiff-wrist condition. Combining the quarter step with high friction and low wrist stiffness reduced it to 1,169/1,175. Raising the mount 0.75 mm scored 1,172 and lowering it 0.75 mm scored 1,173. There were zero broken holds across all seven conditions. The fixed-step controller updated every 4 ms in each case. See `mobile_results.json` for per-condition and per-tempo counts.
+
+### Four-note chord confirmation started
+
+Both inner fingers can reach Tile 3 from midline when the hand spreads. Select which one reaches the center from the other lanes in the chord, and change layouts only after the earlier contacts clear. The first trial improved from 22/24 to 24/24 on Four Across and from 54/60 to 60/60 on a new 185 BPM chart, with the same gains at higher friction and lower wrist stiffness. The matched bank varies all five possible four-tile combinations and the timing between them. The generator never asks one finger to make two simultaneous fresh contacts.
+
+```sh
+run=rhythm/experiments/runs/mobile-quartet-probe
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-wide-confirm/spread.json \
+  --checkpoint "$run/center.json" --seed 9213400 --per-tempo 8 \
+  --perturb --sprint --wide --quartets --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Quartet confirmation and contact-loss development
+
+Four Across scored 24/24, with each four-note chord within 1 ms, and 0/24 with fingertip contact disabled. On 24 fresh quartet charts, every note landed (1,440/1,440) under both nominal and grippy/soft physics. The earlier layout hit 1,296 and completed 216 of 360 quartets in both conditions. With the new layout all 360 quartets completed in each condition, and no shift command started with a loaded finger. The mix, relay, sprint, and wide chart scores stayed identical. Across all 120 chart variants, the candidate hit 3,780/3,784 nominal and 3,776/3,784 perturbed.
+
+An index toward flick on seed 9398407 made contact 4.62 ms early. It lost contact after 47 ms with 2.44 mm of travel nominal and after 77 ms with 6.99 mm perturbed. A quarter-step away flick on seed 8327303 remained loaded through the 145 ms limit but traveled only 6.62 mm. An alternating sprint on seed 11398403 missed a chord after arriving late, beginning to press about 20 ms after the note and lifting before its fingertips landed. Traces include each tip's position and normal force, contact lane, wrist pitch, carriage position and velocity, and actuator targets.
+
+```sh
+run=rhythm/experiments/runs/mobile-contact-traces
+.venv/bin/python -m rhythm.experiments.mobile_trace --family mobile_chart --bpm 185 --seed 9398407 --checkpoint rhythm/experiments/runs/mobile-quartet-probe/center.json --out "$run/toward-nominal"
+.venv/bin/python -m rhythm.experiments.mobile_trace --family mobile_chart --bpm 145 --seed 8327303 --friction 1.25 --wrist-stiffness .8 --timestep-ms .25 --checkpoint rhythm/experiments/runs/mobile-quartet-probe/center.json --out "$run/away-fine"
+.venv/bin/python -m rhythm.experiments.mobile_trace --family sprint_chart --bpm 185 --seed 11398403 --checkpoint rhythm/experiments/runs/mobile-quartet-probe/center.json --out "$run/sprint-nominal"
+```
+
+On the 389-note bank formed from reproducible failures, the reference scored 366 with 21 extras. Adding .038 rad of gradual proximal flexion once a real toward contact is established raised hits to 371 and reduced extras to 11. Permitting the fingers to descend at up to 0.19 m/s horizontal carriage speed once the carriage was within 4 mm raised hits to 374 and reduced extras to 16. Lengthening late tap commands alone gave 373 and 21. The existing early-away feedback did not improve this bank. Test pressure support, relaxed carriage settling, and their combination on separate fresh charts before selecting either change.
+
+```sh
+candidates=rhythm/experiments/runs/mobile-contact-candidates
+run=rhythm/experiments/runs/mobile-contact-confirm
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$candidates/baseline.json" --checkpoint "$candidates/pressure_38.json" \
+  --checkpoint "$candidates/faster_settle.json" --checkpoint "$candidates/pressure_and_settle.json" \
+  --seed 10585100 --per-tempo 8 --perturb --sprint --wide \
+  --mechanics rhythm/experiments/mobile_contact_mechanics.json --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```

@@ -73,6 +73,7 @@ class FingerPolicy:
         self.slow_away_advance = 0.
         self.repeat_away_wait = None
         self.repeat_toward_pressure = 0.
+        self.toward_contact_pressure = 0.
         self.away_release = .143
         self.away_delay = 0.
         self.toward_delay = 0.
@@ -126,6 +127,7 @@ class FingerPolicy:
             "opposed_toward_wrist_gain": "opposed_toward_wrist_gain",
             "opposed_toward_velocity_gain_s": "opposed_toward_velocity_gain",
             "repeat_toward_pressure_rad": "repeat_toward_pressure",
+            "toward_contact_pressure_rad": "toward_contact_pressure",
             "parallel_toward_stagger_s": "parallel_toward_stagger",
             "parallel_away_stagger_s": "parallel_away_stagger",
             "parallel_toward_wrist_gain": "parallel_toward_wrist_gain",
@@ -286,10 +288,13 @@ class FingerPolicy:
                                 wait = max(0., wait - self.slow_away_advance)
                         blend = min(max((age + lead - wait) / sweep_time, 0.), 1.)
                         command = first + blend * (last - first)
-                        if (quick_reversal and note.direction == 1 and self.repeat_toward_pressure
-                                and observation.contacts[lane] == lane
+                        if (note.direction == 1 and observation.contacts[lane] == lane
                                 and abs(observation.contact_start[lane] - note.time) <= HIT_WINDOW):
-                            command[1] += self.repeat_toward_pressure
+                            if quick_reversal:
+                                command[1] += self.repeat_toward_pressure
+                            if self.toward_contact_pressure:
+                                elapsed = observation.time - observation.contact_start[lane]
+                                command[1] += self.toward_contact_pressure * np.clip((elapsed - .012) / .024, 0., 1.)
                     commands[lane] = command
                     if note.kind == "flick" and note.direction == 1 and abs(separation) <= self.opposed_support_window:
                         commands[lane, 1] += self.opposed_toward_pressure

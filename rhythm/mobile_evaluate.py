@@ -21,14 +21,14 @@ from .evaluate import flick_failure, require
 from .experiments.mechanics_bank import load_journal
 from .mobile_charts import MOBILE_STAGES, mobile_chart
 from .mobile_control import MobilePolicy
-from .mobile_holdout import relay_chart, sprint_chart, wide_chart
+from .mobile_holdout import quartet_chart, relay_chart, sprint_chart, wide_chart
 from .model import FINGERS, MOBILE_LANE_COUNT, SLIDE_LIMIT
 from .play import Game, PARAMETERS, SCRIPT_WEIGHTS
 from .train import MOBILE_CHECKPOINT, load_policy, save
 
 
 TEST_SEED = 3_104_600
-GENERATORS = {chart.__name__: chart for chart in (mobile_chart, relay_chart, sprint_chart, wide_chart)}
+GENERATORS = {chart.__name__: chart for chart in (mobile_chart, relay_chart, sprint_chart, wide_chart, quartet_chart)}
 
 
 def measure(game, chart, policy, *, contact=True):
@@ -54,6 +54,7 @@ def measure(game, chart, policy, *, contact=True):
     fingers = [set() for _ in range(chart.lane_count)]
     failures = Counter()
     outer_taps = {}
+    tap_groups = {}
     for result in judge.results:
         note = chart.notes[result.index]
         tile = chart.lane_count - 1 - note.lane
@@ -66,27 +67,35 @@ def measure(game, chart, policy, *, contact=True):
             failures[failure] += 1
         if note.kind == "tap" and tile in (0, chart.lane_count - 1):
             outer_taps.setdefault(note.time, []).append(result.timing_ms if result.outcome == "hit" else None)
+        if note.kind == "tap":
+            tap_groups.setdefault(note.time, []).append(result.timing_ms if result.outcome == "hit" else None)
     pairs = [errors for errors in outer_taps.values() if len(errors) == 2]
     onset_gaps = [abs(first - second) for first, second in pairs if first is not None and second is not None]
+    quartets = [errors for errors in tap_groups.values() if len(errors) == 4]
+    quartet_gaps = [max(errors) - min(errors) for errors in quartets if None not in errors]
     return {**judge.score.record(), "notes": len(chart.notes), "tile_hits": hits, "tile_notes": notes,
             "tile_fingers": [sorted(names) for names in fingers], "failures": dict(failures),
             "touches": len(judge.touches), "crossings": crossings, "slide_path_mm": round(1000 * path, 3),
             "slide_range_mm": [round(1000 * x, 3) for x in (game.slide_min, game.slide_max)],
             "loaded_shifts": loaded_shifts, "abs_timing_error_sum_ms": float(sum(abs(e) for e in judge.score.errors_ms)),
             "outer_chords": len(pairs), "outer_chords_hit": len(onset_gaps),
-            "outer_chord_max_gap_ms": round(max(onset_gaps), 3) if onset_gaps else None}
+            "outer_chord_max_gap_ms": round(max(onset_gaps), 3) if onset_gaps else None,
+            "quartets": len(quartets), "quartets_hit": len(quartet_gaps),
+            "quartet_max_gap_ms": round(max(quartet_gaps), 3) if quartet_gaps else None}
 
 
 def summarize(rows):
     totals = {field: sum(row[field] for row in rows) for field in (
         "hits", "notes", "extra_touches", "broken_holds", "failed_flicks", "crossings", "loaded_shifts",
-        "outer_chords", "outer_chords_hit",
+        "outer_chords", "outer_chords_hit", "quartets", "quartets_hit",
     )}
     totals["timing_mae_ms"] = round(sum(row["abs_timing_error_sum_ms"] for row in rows) / max(totals["hits"], 1), 3)
     totals["tile_hits"] = [sum(values) for values in zip(*(row["tile_hits"] for row in rows), strict=True)]
     totals["tile_notes"] = [sum(values) for values in zip(*(row["tile_notes"] for row in rows), strict=True)]
     totals["outer_chord_max_gap_ms"] = max((row["outer_chord_max_gap_ms"] for row in rows
                                              if row["outer_chord_max_gap_ms"] is not None), default=None)
+    totals["quartet_max_gap_ms"] = max((row["quartet_max_gap_ms"] for row in rows
+                                        if row["quartet_max_gap_ms"] is not None), default=None)
     failures = Counter()
     for row in rows:
         failures.update(row["failures"])
@@ -189,6 +198,7 @@ def main():
     parser.add_argument("--mechanics", type=Path, help="JSON object of additional named mechanics conditions")
     parser.add_argument("--sprint", action="store_true", help="Include fast alternating outer-tile charts")
     parser.add_argument("--wide", action="store_true", help="Include simultaneous outer-tile tap charts")
+    parser.add_argument("--quartets", action="store_true", help="Include four-note chords")
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -233,6 +243,10 @@ def main():
             wide = MOBILE_STAGES["spread"]
             controls[name]["wide_step"] = measure(bench.game, wide, policy)
             controls[name]["wide_step_contact_disabled"] = measure(bench.game, wide, policy, contact=False)
+        if args.quartets:
+            quartets = MOBILE_STAGES["quartets"]
+            controls[name]["quartets"] = measure(bench.game, quartets, policy)
+            controls[name]["quartets_contact_disabled"] = measure(bench.game, quartets, policy, contact=False)
         print(f"{name} Crossfade {nominal['hits']}/{nominal['notes']}, parked {stationary['hits']}/{stationary['notes']}, "
               f"contact disabled {disabled['hits']}/{disabled['notes']}, range {nominal['slide_range_mm']} mm", flush=True)
 
@@ -241,6 +255,8 @@ def main():
         generators.append("sprint_chart")
     if args.wide:
         generators.append("wide_chart")
+    if args.quartets:
+        generators.append("quartet_chart")
     rows = run_bank(bench, paths, names, generators, args)
     report = {"seed_base": args.seed, "per_tempo": args.per_tempo, "controls": controls, "rows": rows}
     report["summary"] = {key: {policy: summarize([row for row in rows if row["condition"] == key and row["policy"] == policy])

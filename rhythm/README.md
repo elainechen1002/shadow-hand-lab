@@ -4,7 +4,7 @@ The Shadow Hand plays five tiles on a fixed touchscreen by sliding its forearm s
 
 ## Run locally
 
-Use the project's Python 3.12 virtual environment and install the root `requirements.txt`. The desktop demo opens a MuJoCo and GLFW window. Press **R** to replay, **Space** to pause, or **Esc** to close.
+Use the project's Python 3.12 virtual environment and install the root `requirements.txt`. The desktop demo opens a MuJoCo and GLFW window. Press **R** to replay, **Space** to pause, or **Esc** to close. [Watch the recorded replay](preview.mp4).
 
 ```sh
 .venv/bin/python -m pip install -r requirements.txt
@@ -22,12 +22,12 @@ Use the project's Python 3.12 virtual environment and install the root `requirem
 
 The default **Crossfade** chart uses all five tiles, with chords, a hold, repeated taps, and flicks. The packaged [moving-hand checkpoint](checkpoint_mobile.json) hit 15/15. With the slide parked it hit 12/15 and could no longer reach Tile 1. With panel contact disabled it continued moving and scored 0/15.
 
-On 168 fresh charts at 100, 145, and 185 BPM, the checkpoint hit 4,875/4,884 notes with zero extra touches and 1.972 ms mean timing error. It hit 4,869/4,884 with three extras and 2.083 ms mean timing error under higher friction and a softer wrist. Neither condition broke a hold. The four-note chords landed under both conditions in their dedicated benchmark. The Held Reach chart verifies continuous outer-tile holds while fingers tap and repeat elsewhere on the panel. [Saved metrics](experiments/mobile_results.json)
+On 168 fresh charts at 100, 145, and 185 BPM, the release checkpoint hit 4,876/4,881 notes with seven extra touches and 2.083 ms mean timing error. It hit 4,870/4,881 with 13 extras under higher friction and a softer wrist, and 4,878/4,881 with five extras when that condition was replayed at a 0.25 ms physics step. No holds broke. The same motion controller with scripted finger weights hit 4,880/4,881 nominal, with 3.915 ms mean timing error. [Saved metrics](experiments/mobile_results.json)
 
-Cross-entropy reinforcement learning tuned the finger and slide timing. The controller uses fresh contact to prepare the next move and short chart lookahead to select a side or midline stance. A separate set of training runs compared sprint training and varying the physics step across three matched seeds each. [Experiment notes](experiments/NOTES.md)
+Cross-entropy reinforcement learning tuned the finger and slide timing. The controller uses fresh contact to prepare the next move and short chart lookahead to select a side or midline stance. The release uses seed 41989 from the varied-physics-step runs. Held Reach verifies continuous outer-tile holds while other fingers tap and repeat. Four Across verifies all five four-tile combinations. [Experiment notes](experiments/NOTES.md)
 
 ```sh
-.venv/bin/python -m rhythm.mobile_evaluate --checkpoint rhythm/checkpoint_mobile.json --seed 13873300 --per-tempo 8 --perturb --sprint --wide --quartets --span --transfer
+.venv/bin/python -m rhythm.mobile_evaluate --checkpoint rhythm/checkpoint_mobile.json --seed 15791800 --per-tempo 8 --perturb --mechanics rhythm/experiments/mobile_contact_mechanics.json --sprint --wide --quartets --span --transfer --motion-matched-script
 .venv/bin/python -m rhythm.train --suite mobile --seed 24509 --iterations 8 --population 12 --cases 10 --tempos 106 126 156 174 196 --profile rhythm/experiments/mobile_profile.json --motion-bounds rhythm/experiments/mobile_motion_bounds.json --domain rhythm/experiments/training_domain_randomized.json --warm-start rhythm/checkpoint_precision.json --state rhythm/experiments/runs/mobile-retrain/search_state.json --output rhythm/experiments/runs/mobile-retrain/checkpoint.json
 ```
 

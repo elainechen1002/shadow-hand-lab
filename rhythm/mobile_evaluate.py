@@ -145,7 +145,7 @@ def run_bank(bench, paths, names, generators, args):
     conditions = bench.conditions
     cases = [(condition, name, bpm, args.seed + family * 1_000_000 + 1000 * bpm + trial)
              for condition in conditions for family, name in enumerate(generators)
-             for bpm in TEST_TEMPOS for trial in range(args.per_tempo)]
+             for bpm in args.tempos for trial in range(args.per_tempo)]
     sources = [Path(__file__).with_name(f"{name}.py") for name in (
         "mobile_evaluate", "mobile_charts", "mobile_control", "mobile_holdout", "charts", "play", "model",
         "judge", "evaluate", "dynamics", "train", "motion_search", "training_domain",
@@ -200,6 +200,8 @@ def main():
     parser.add_argument("--checkpoint", type=Path, action="append")
     parser.add_argument("--per-tempo", type=int, default=6)
     parser.add_argument("--seed", type=int, default=TEST_SEED)
+    parser.add_argument("--tempos", type=int, nargs="+", default=TEST_TEMPOS, metavar="BPM",
+                        help="Evaluation tempos, 100 145 185 by default")
     parser.add_argument("--perturb", action="store_true", help="Include a high-friction soft-wrist condition")
     parser.add_argument("--mechanics", type=Path, help="JSON object of additional named mechanics conditions")
     parser.add_argument("--sprint", action="store_true", help="Include fast alternating outer-tile charts")
@@ -214,6 +216,8 @@ def main():
     args = parser.parse_args()
     if args.per_tempo < 1 or args.seed < 0 or args.workers < 1:
         parser.error("Use at least one chart per tempo, a nonnegative seed, and at least one worker.")
+    if len(set(args.tempos)) != len(args.tempos) or any(not 60 <= bpm <= 220 for bpm in args.tempos):
+        parser.error("Choose distinct evaluation tempos from 60 to 220 BPM.")
     paths = args.checkpoint or [MOBILE_CHECKPOINT]
     if len(paths) != 1 and args.motion_matched_script:
         parser.error("Compare scripted weights with one checkpoint at a time.")
@@ -283,7 +287,7 @@ def main():
                                for policy in policies} for key in conditions}
     report["by_tempo"] = {key: {str(bpm): {policy: summarize([row for row in rows if row["condition"] == key
                                                               and row["policy"] == policy and row["bpm"] == bpm])
-                                          for policy in policies} for bpm in TEST_TEMPOS} for key in conditions}
+                                          for policy in policies} for bpm in args.tempos} for key in conditions}
     report["by_family"] = {
         condition: {
             family: {

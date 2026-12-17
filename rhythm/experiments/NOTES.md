@@ -1106,3 +1106,61 @@ run=rhythm/experiments/runs/mobile-policy-confirm
   --sprint --wide --quartets --span --transfer --workers 6 --output "$run/results.json"
 .venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
 ```
+
+### Final policy selected and independent audit started
+
+The integrated seed 41989 hit 3,648/3,650 nominal, 3,642/3,650 under grippy/soft physics, and 3,646/3,650 under grippy/soft quarter-step physics. The matched reference with the earlier weights hit 3,645, 3,639, and 3,644. Seed 41989 gained eight total hits, with nine extra touches versus eight and no broken holds in either. It now supplies the default weights. The only added controller settings after training are the tested outer hold and transfer routing.
+
+The final audit freezes those weights before using another seed bank. Compare with the original script, the earlier warm start, and the script's finger weights using the exact same motion settings and route planner. This distinguishes what the reinforcement learning contributed from the midline layout, release feedback, and other choreography.
+
+```sh
+run=rhythm/experiments/runs/mobile-release-audit
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-policy-confirm/varied_41989.json \
+  --seed 15791800 --per-tempo 8 --perturb --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --sprint --wide --quartets --span --transfer --motion-matched-script --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Away-flick preparation confirmation started
+
+Three grippy/soft misses were finger contacts made during the preparation pose, roughly 100 ms before the note, rather than carriage tracking errors. They stayed loaded through the hit window and the judge correctly rejected that contact. Reduce proximal preparation flexion from 0.04 to 0 rad so the fingertip clears the panel until the timed descent. The isolated change recovered all three notes and removed the early touches at both 1.0 and 0.25 ms. It also scored 348/348 on the fresh development mix at each tested setting. Freeze the simpler pose change for a paired check on the same independent audit charts. The hit windows and physical contact rules stay the same.
+
+```sh
+run=rhythm/experiments/runs/mobile-away-final
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-away-prep/flexion_+0.000.json \
+  --seed 15791800 --per-tempo 8 --perturb --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --sprint --wide --quartets --span --transfer --motion-matched-script --workers 5 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Mobility tempo envelope started
+
+The benchmark tempos stop at 185 BPM. Measure the two release profiles at 195, 210 and 220 BPM using all seven chart families and a separate seed stream. This checks the remaining limits of reach and timing at the fastest playable tempos without changing the benchmark's scoring or the main checkpoint selection.
+
+```sh
+run=rhythm/experiments/runs/mobile-tempo-envelope
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-policy-confirm/varied_41989.json \
+  --checkpoint rhythm/experiments/runs/mobile-away-prep/flexion_+0.000.json \
+  --seed 16802100 --tempos 195 210 220 --per-tempo 5 --sprint --wide --quartets --span --transfer \
+  --workers 4 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Physical replay and tempo checks
+
+All four desktop demo charts passed with the release policy at nominal 1.0 ms, nominal 0.5 ms, and grippy/soft 0.25 ms physics. The repeated little finger in Crossfade stays completely clear of the panel for 109 ms before making a fresh tap. Held Reach includes overlapping physical index and little finger holds. Contact-disabled trials scored zero on each chart. Specific fingers, completed hold durations, and passive wrist angles are saved in `mobile_signatures.json`.
+
+The nominal tempo envelope was 1,031/1,033 at 195 BPM, 1,012/1,013 at 210 BPM, and 1,029/1,029 at 220 BPM. The three misses were taps. There were no extra touches, broken holds, or failed flicks in the 105-chart envelope. The 220 BPM bank has a different chart seed and mix of spaces between notes, so these scores do not imply failures decline as tempo rises.
+
+On a fresh clone, the consolidated source snapshot for the mechanics runs is `rhythm/experiments/runs/mobile-robust-shared-source`. It works with each saved state and the corresponding command above. The actual desktop replay is available at `rhythm/preview.mp4`.
+
+### Release audit completed
+
+Seed 41989 with the hold and transfer routing hit 4,876/4,881 nominal, 4,870/4,881 grippy/soft, and 4,878/4,881 grippy/soft at 0.25 ms. Mean timing error was 2.083, 2.183, and 1.988 ms, respectively. The motion-matched scripted weights hit 4,880, 4,875, and 4,878 and had mean timing error of 3.915, 3.848, and 3.600 ms. Thus learned weights improved timing, whereas the scripted weights recovered nine additional notes across these three settings. Both finished with 25 extras and zero broken holds. The trained policy made 1,133 measured carriage crossings in each condition and started none with a loaded fingertip. Resuming the audit from its journal and saved source reproduced its report byte for byte.
+
+The alternate away pose removed both premature-contact misses and one extra touch overall, but introduced two nominal misses from contact loss. Both poses hit 14,624/14,643 in aggregate. The default keeps the pose with the better nominal score. The alternative, its development sweep, and the measured fine-step improvement are saved for future work. The earlier four-lane benchmark independently reproduced 264/272 and its contact-gated signature.
+
+The reference demo replay, measured results, and training configurations are checked in. The benchmark can recreate the case and seed list directly from the documented command. The original and resumed reports, substep force traces, and journals are stored in the local experiment run directories.

@@ -1,0 +1,164 @@
+{
+  "settings": [
+    {
+      "hits": 68,
+      "extra": 0,
+      "delta": {
+        "away_prep_flexion_rad": 0.0,
+        "away_start_tendon_rad": 1.08,
+        "away_end_tendon_rad": 0.25,
+        "away_wait_s": 0.032
+      }
+    },
+    {
+      "hits": 68,
+      "extra": 0,
+      "delta": {
+        "away_prep_flexion_rad": 0.0,
+        "away_start_tendon_rad": 1.08,
+        "away_end_tendon_rad": 0.25,
+        "away_wait_s": 0.045
+      }
+    },
+    {
+      "hits": 68,
+      "extra": 0,
+      "delta": {
+        "away_prep_flexion_rad": 0.0,
+        "away_start_tendon_rad": 1.08,
+        "away_end_tendon_rad": 0.34,
+        "away_wait_s": 0.032
+      }
+    },
+    {
+      "hits": 68,
+      "extra": 0,
+      "delta": {
+        "away_prep_flexion_rad": 0.0,
+        "away_start_tendon_rad": 1.08,
+        "away_end_tendon_rad": 0.34,
+        "away_wait_s": 0.045
+      }
+    },
+    {
+      "hits": 68,
+      "extra": 0,
+      "delta": {
+        "away_prep_flexion_rad": 0.0,
+        "away_start_tendon_rad": 1.1,
+        "away_end_tendon_rad": 0.25,
+        "away_wait_s": 0.032
+      }
+    },
+    {
+      "hits": 68,
+      "extra": 0,
+      "delta": {
+        "away_prep_flexion_rad": 0.0,
+        "away_start_tendon_rad": 1.1,
+        "away_end_tendon_rad": 0.25,
+        "away_wait_s": 0.045
+      }
+    },
+    {
+      "hits": 68,
+      "extra": 0,
+      "delta": {
+        "away_prep_flexion_rad": 0.0,
+        "away_start_tendon_rad": 1.1,
+        "away_end_tendon_rad": 0.34,
+        "away_wait_s": 0.032
+      }
+    },
+    {
+      "hits": 68,
+      "extra": 0,
+      "delta": {
+        "away_prep_flexion_rad": 0.0,
+        "away_start_tendon_rad": 1.1,
+        "away_end_tendon_rad": 0.34,
+        "away_wait_s": 0.045
+      }
+    },
+    {
+      "hits": 65,
+      "extra": 0,
+      "delta": {
+        "away_prep_flexion_rad": 0.02,
+        "away_start_tendon_rad": 1.08,
+        "away_end_tendon_rad": 0.25,
+        "away_wait_s": 0.032
+      }
+    },
+    {
+      "hits": 65,
+      "extra": 0,
+      "delta": {
+        "away_prep_flexion_rad": 0.02,
+        "away_start_tendon_rad": 1.08,
+        "away_end_tendon_rad": 0.25,
+        "away_wait_s": 0.045
+      }
+    },
+    {
+      "hits": 65,
+      "extra": 0,
+      "delta": {
+        "away_prep_flexion_rad": 0.02,
+        "away_start_tendon_rad": 1.08,
+        "away_end_tendon_rad": 0.34,
+        "away_wait_s": 0.032
+      }
+    },
+    {
+      "hits": 65,
+      "extra": 0,
+      "delta": {
+        "away_prep_flexion_rad": 0.02,
+        "away_start_tendon_rad": 1.08,
+        "away_end_tendon_rad": 0.34,
+        "away_wait_s": 0.045
+      }
+    },
+    {
+      "hits": 65,
+      "extra": 0,
+      "delta": {
+        "away_prep_flexion_rad": 0.02,
+        "away_start_tendon_rad": 1.1,
+        "away_end_tendon_rad": 0.25,
+        "away_wait_s": 0.032
+      }
+    },
+    {
+      "hits": 65,
+      "extra": 0,
+      "delta": {
+        "away_prep_flexion_rad": 0.02,
+        "away_start_tendon_rad": 1.1,
+        "away_end_tendon_rad": 0.25,
+        "away_wait_s": 0.045
+      }
+    },
+    {
+      "hits": 65,
+      "extra": 0,
+      "delta": {
+        "away_prep_flexion_rad": 0.02,
+        "away_start_tendon_rad": 1.1,
+        "away_end_tendon_rad": 0.34,
+        "away_wait_s": 0.032
+      }
+    },
+    {
+      "hits": 65,
+      "extra": 0,
+      "delta": {
+        "away_prep_flexion_rad": 0.02,
+        "away_start_tendon_rad": 1.1,
+        "away_end_tendon_rad": 0.34,
+        "away_wait_s": 0.045
+      }
+    }
+  ]
+}

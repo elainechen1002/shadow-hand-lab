@@ -902,7 +902,9 @@
     "shift_lead_s": 0.16210525303353868,
     "settle_tolerance_m": 0.0035879788350413008,
     "settle_speed_mps": 0.12762259899574013,
-    "shift_lift_rad": 0.058738455567979936
+    "shift_lift_rad": 0.058738455567979936,
+    "shift_after_tap": true,
+    "spread_outer_chords": true
   },
   "suite": "mobile",
   "tempos": [

@@ -16,7 +16,7 @@ from .experiments.stress_charts import STRESS_FAMILIES, stress_chart
 from .judge import OPEN, TRACKING
 from .mobile_charts import MOBILE_STAGES, mobile_chart
 from .mobile_control import MobilePolicy
-from .mobile_holdout import relay_chart
+from .mobile_holdout import relay_chart, sprint_chart, wide_chart
 from .model import FINGERS, MOBILE_LANE_COUNT, lane_colors
 from .play import Game, FingerPolicy, SCRIPT_WEIGHTS
 from .train import MOBILE_CHECKPOINT, load_policy
@@ -221,7 +221,7 @@ def run_window(game, controller, label, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--chart", choices=(*MOBILE_STAGES, "five-lane", "relay", *STAGES, "generated",
+    parser.add_argument("--chart", choices=(*MOBILE_STAGES, "five-lane", "relay", "sprint", "wide", *STAGES, "generated",
                                             *STRESS_FAMILIES, *CHALLENGE_FAMILIES, *HOLDOUT_FAMILIES))
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--scripted", action="store_true", help="Play with the deterministic controller")
@@ -258,6 +258,10 @@ def main():
         chart = mobile_chart(rng, args.bpm, phrases=args.phrases or 5)
     elif args.chart == "relay":
         chart = relay_chart(rng, args.bpm, phrases=args.phrases or 6)
+    elif args.chart == "sprint":
+        chart = sprint_chart(rng, args.bpm, phrases=args.phrases or 3)
+    elif args.chart == "wide":
+        chart = wide_chart(rng, args.bpm, phrases=args.phrases or 5)
     elif args.chart in STAGES:
         chart = STAGES[args.chart]
     elif args.chart == "generated":
@@ -280,7 +284,8 @@ def main():
     Dynamics(game).apply(factors)
     if args.headless:
         judge = game.run(chart, policy)
-        print(chart.name, json.dumps(judge.score.record()))
+        label = f"{chart.name} · {chart.bpm} BPM" if chart.bpm else chart.name
+        print(label, json.dumps(judge.score.record()))
         return
     game.reset(chart)
     run_window(game, policy, label, args)

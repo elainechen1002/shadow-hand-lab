@@ -15,6 +15,17 @@ MOBILE_MOTION = {
     "settle_speed_mps": .115,
     "shift_lift_rad": .040,
 }
+MOBILE_SWITCHES = {"shift_after_tap": False, "recover_late_tap": False, "spread_outer_chords": False}
+SPREAD_LANES = (0, 1, 3, 4)
+SPREAD_ANGLES = (-.14, -.094, -.094, -.14)
+
+
+def reachable_lanes(target):
+    # Fingers are ordered index to little; the scene's lane indices follow the same direction.
+    if target == 0.:
+        return SPREAD_LANES
+    bank = int(target < 0.)
+    return tuple(range(bank, bank + len(FINGERS)))
 
 
 class MobilePolicy:
@@ -22,30 +33,55 @@ class MobilePolicy:
         self.fingers = FingerPolicy(weights)
         self.move = move
         self.motion = MOBILE_MOTION.copy()
+        self.switches = MOBILE_SWITCHES.copy()
         self.last_shift = -np.inf
 
     def configure_flicks(self, motion):
-        self.fingers.configure_flicks({name: value for name, value in motion.items() if name not in MOBILE_MOTION})
+        self.fingers.configure_flicks({name: value for name, value in motion.items()
+                                       if name not in MOBILE_MOTION and name not in MOBILE_SWITCHES})
         for name in MOBILE_MOTION.keys() & motion.keys():
             value = motion[name]
             if not np.isfinite(value) or value < 0.:
                 raise ValueError(f"{name} must be finite and nonnegative.")
             self.motion[name] = value
+        for name in MOBILE_SWITCHES.keys() & motion.keys():
+            if type(motion[name]) is not bool:
+                raise ValueError(f"{name} must be boolean.")
+            self.switches[name] = motion[name]
         return self
 
     def lifting(self, target):
-        pose = REST.copy()
-        pose[1] = self.motion["shift_lift_rad"]
-        return np.append(np.tile(pose, len(FINGERS)), target)
+        poses = np.tile(REST, (len(FINGERS), 1))
+        poses[:, 1] = self.motion["shift_lift_rad"]
+        if target == 0.:
+            poses[:, 0] = SPREAD_ANGLES
+        return np.append(poses.ravel(), target)
 
-    def busy(self, observation, bank, next_edge):
-        for finger, notes in enumerate(observation.preview[bank:bank + len(FINGERS)]):
-            for note in notes:
+    def tapped(self, observation, note, lanes):
+        if note.kind != "tap" or note.lane not in lanes:
+            return False
+        finger = lanes.index(note.lane)
+        if observation.contact_lane[finger] != note.lane:
+            return False
+        onset = observation.contact_start[finger]
+        if abs(onset - note.time) > HIT_WINDOW:
+            return False
+        nearest = min((n for n in observation.preview[note.lane] if n.time >= self.last_shift),
+                      key=lambda n: abs(onset - n.time), default=None)
+        return note == nearest
+
+    def busy(self, observation, lanes, next_edge):
+        for finger, lane in enumerate(lanes):
+            for note in observation.preview[lane]:
                 age = observation.time - note.time
                 if note.time < self.last_shift or note.time >= next_edge.time - HIT_WINDOW or age < -.028:
                     continue
-                if note.kind == "tap" and age <= self.fingers.tap_dwell:
-                    return True
+                if note.kind == "tap":
+                    if self.switches["shift_after_tap"] and self.tapped(observation, note, lanes):
+                        continue
+                    until = max(.038, self.fingers.tap_dwell) if self.switches["recover_late_tap"] else self.fingers.tap_dwell
+                    if age <= until:
+                        return True
                 if note.kind == "hold" and observation.time < note.end:
                     return True
                 if note.kind == "flick" and age <= .144:
@@ -57,31 +93,63 @@ class MobilePolicy:
                         return True
         return False
 
+    def next_target(self, observation, edge):
+        opposite = observation.preview[-1 if edge.lane == 0 else 0]
+        if self.switches["spread_outer_chords"] and edge.kind == "tap" and any(
+            note.kind == "tap" and note.time == edge.time for note in opposite
+        ):
+            return 0.
+        return SLIDE_POSITIONS[int(edge.lane != 0)]
+
+    def next_move(self, observation, target, lanes):
+        earliest = max(self.last_shift, observation.time - .018)
+        edge = min((note for notes in (observation.preview[0], observation.preview[-1]) for note in notes
+                    if note.time >= earliest
+                    and not (self.switches["shift_after_tap"] and self.tapped(observation, note, lanes))), default=None)
+        if target == 0.:
+            middle = next((note for note in observation.preview[2] if note.time >= earliest), None)
+            if middle is not None and (edge is None or middle.time < edge.time):
+                side = SLIDE_POSITIONS[int(edge is not None and edge.lane != 0)]
+                return middle, side
+        return (edge, self.next_target(observation, edge)) if edge is not None else (None, target)
+
     def action(self, observation):
         if observation.time == 0.:
             self.last_shift = -np.inf
-        bank = int(observation.slide_target < 0.)
-        target = SLIDE_POSITIONS[bank]
+        target = observation.slide_target
+        lanes = reachable_lanes(target)
         if (abs(observation.slide_x - target) > self.motion["settle_tolerance_m"]
                 or abs(observation.slide_rate) > self.motion["settle_speed_mps"]):
             return self.lifting(target)
         if self.move:
-            edge = min((note for notes in (observation.preview[0], observation.preview[-1]) for note in notes
-                        if note.time >= max(self.last_shift, observation.time - .018)), default=None)
-            if (edge is not None and int(edge.lane != 0) != bank
+            edge, requested = self.next_move(observation, target, lanes)
+            if (edge is not None and requested != target
                     and edge.time - observation.time <= self.motion["shift_lead_s"]
-                    and not self.busy(observation, bank, edge)):
+                    and not self.busy(observation, lanes, edge)):
                 if max(observation.contacts) < 0:
                     self.last_shift = observation.time
-                    target = SLIDE_POSITIONS[1 - bank]
+                    target = requested
                 return self.lifting(target)
 
-        notes = tuple(tuple(replace(note, lane=finger) for note in pending if note.time >= self.last_shift)
-                      for finger, pending in enumerate(observation.preview[bank:bank + len(FINGERS)]))
+        def remap(note, finger):
+            time = note.time
+            if (self.switches["recover_late_tap"] and note.kind == "tap"
+                    and self.fingers.tap_dwell < observation.time - time <= .038
+                    and not self.tapped(observation, note, lanes)):
+                time += .016
+            return replace(note, lane=finger, time=time)
+
+        notes = tuple(tuple(remap(note, finger) for note in observation.preview[lane] if note.time >= self.last_shift)
+                      for finger, lane in enumerate(lanes))
+        prior = (observation.prior_notes[lane] for lane in lanes)
         preceding = tuple(replace(note, lane=finger) if note is not None and note.time >= self.last_shift else None
-                          for finger, note in enumerate(observation.prior_notes[bank:bank + len(FINGERS)]))
-        contacts = tuple(-1 if lane < 0 else lane - bank if lane >= bank else len(FINGERS)
+                          for finger, note in enumerate(prior))
+        contacts = tuple(-1 if lane < 0 else lanes.index(lane) if lane in lanes else len(FINGERS)
                          for lane in observation.contacts)
         fingers = replace(observation, preview=notes, prior_notes=preceding, contacts=contacts,
-                          contact_lane=observation.contact_lane - bank)
-        return np.append(self.fingers.action(fingers), target)
+                          contact_lane=np.asarray([lanes.index(lane) if lane in lanes else -1
+                                                   for lane in observation.contact_lane]))
+        commands = self.fingers.action(fingers)
+        if target == 0.:
+            commands[::3] = SPREAD_ANGLES
+        return np.append(commands, target)

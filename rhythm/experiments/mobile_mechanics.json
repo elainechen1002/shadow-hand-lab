@@ -1,0 +1,8 @@
+{
+  "half_step": {"timestep_s": 0.0005},
+  "quarter_step": {"timestep_s": 0.00025},
+  "quarter_step_grippy_soft": {"timestep_s": 0.00025, "friction": 1.25, "wrist_stiffness": 0.8},
+  "slick_stiff": {"friction": 0.75, "wrist_stiffness": 1.2},
+  "raised_mount": {"hand_height_m": 0.00075},
+  "lowered_mount": {"hand_height_m": -0.00075}
+}

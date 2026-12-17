@@ -897,3 +897,83 @@ The validation-selected seed 24509 scored 931/932 on nominal charts and 928/932 
 ### Rapid shift baseline
 
 The first packaged policy hit 18/18 on consecutive opposite-edge taps spaced at 140 ms. At 130 ms it hit 17/18, and at 120 ms it hit 10/18. At 110 ms it recovered 16/18 with 23.4 ms mean timing error, which shows the failure depends on control phase as well as the average movement time. Use this sweep to guide a closer look at how long the controller waits after a successful tap.
+
+### Fast alternating tiles development
+
+Edge Sprint alternates the outer tiles with irregular spacing and occasional chords. In a simple 130 ms alternating chart, release after measured tap contact recovered two hits and cut timing MAE from 13.3 to 3.5 ms. Extending very late taps recovered some shorter cases but increased the error on successful hits. Compare these two controller changes individually and together on fresh charts in the mix, relay, and sprint families. The carriage still waits until all fingertips are clear.
+
+```sh
+run="rhythm/experiments/runs/mobile-sprint-probe"
+.venv/bin/python -u -m rhythm.mobile_evaluate --checkpoint rhythm/checkpoint_mobile.json --checkpoint "$run/release.json" --checkpoint "$run/late.json" --checkpoint "$run/combined.json" --seed 5518210 --per-tempo 6 --perturb --sprint --output "$run/results.json"
+```
+
+### Contact-triggered release comparison and sprint training
+
+On the development charts, the first five-lane release hit 460/477 sprint notes under nominal physics and 452/477 when friction was high and the wrist was softer. Shifting once the controller detects a fresh tap improved both to 477/477 and reduced mean sprint timing error by 2.08 and 1.79 ms, respectively. The ordinary patterns retained the same hit and hold scores. Late recovery alone was slower. Keep the simpler contact-triggered release as the reference for a paired curriculum test.
+
+Run six matched searches. Each pair starts from identical finger and carriage settings and selects on the same sprint-inclusive chart bank. Only one arm receives fast sprint charts during training. Both use identical episode budgets and the same training tempo list. The training charts use their own random streams so the policy search gets the same sequence of Gaussian draws in both arms.
+
+```sh
+for arm in mix sprint; do
+  for seed in 31141 31237 31509; do
+    run="rhythm/experiments/runs/mobile-curriculum-$arm-$seed"
+    mkdir -p "$run"
+    flag=--mobile-validation-sprints
+    if [ "$arm" = sprint ]; then flag=--mobile-sprints; fi
+    .venv/bin/python -u -m rhythm.train --suite mobile "$flag" --seed "$seed" --iterations 8 --population 14 --cases 12 --tempos 112 130 157 176 196 216 --profile rhythm/experiments/mobile_sprint_profile.json --motion-bounds rhythm/experiments/mobile_sprint_bounds.json --domain rhythm/experiments/training_domain_randomized.json --warm-start rhythm/checkpoint_mobile.json --state "$run/search_state.json" --output "$run/checkpoint.json" | tee -a "$run/train.log"
+  done
+done
+```
+
+### Paired sprint curriculum confirmation started
+
+All six searches completed their eight iterations. Three sprint-trained checkpoints improved validation reward per note by 0.020, 0.009 and 0.006. Their mixed-chart counterparts improved by 0.020, 0.001 and 0.000. Compare all six with the unchanged contact-triggered reference on independent chart seeds, the same physics conditions, and the same signature checks. The evaluation resumes after the last completed chart and uses a snapshot of its source. The smoke test resumed with two workers and reproduced the original report byte for byte.
+
+```sh
+run=rhythm/experiments/runs/mobile-curriculum-confirm
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-sprint-probe/release.json \
+  --checkpoint rhythm/experiments/runs/mobile-curriculum-mix-31141/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-curriculum-mix-31237/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-curriculum-mix-31509/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-curriculum-sprint-31141/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-curriculum-sprint-31237/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-curriculum-sprint-31509/checkpoint.json \
+  --seed 6627500 --per-tempo 8 --perturb --sprint --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Sprint curriculum result and wide-chord confirmation started
+
+The contact-triggered reference hit 1,582/1,583 nominal and 1,576/1,583 perturbed. The best sprint-trained seed 31509 hit 1,583 and 1,575. It traded one fewer nominal miss for one more perturbed miss and five more aggregate extras. The other two sprint-trained seeds scored fewer total hits than the reference. Keep the trained seed 24509 with contact-triggered release as the default. The starting warm weights and older release remain available.
+
+On a prototype 14-note chart, stepping toward midline and spreading the fingers hit 14/14 versus the earlier 11/14. Each edge had its own real fingertip contact. Compare on fresh, randomized Wide Step charts with releases from short holds, different approach sides, and variable chord spacing. Other chart families act as a preservation check. The paired trial counts both complete outer chords and the separation between fresh contact onsets.
+
+```sh
+run=rhythm/experiments/runs/mobile-wide-confirm
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-sprint-probe/release.json \
+  --checkpoint "$run/spread.json" --seed 7541300 --per-tempo 8 \
+  --perturb --wide --sprint --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Moving-hand mechanics bank started
+
+The Wide Step bank scored 2,356/2,357 nominal and 2,350/2,357 with higher friction and a softer wrist. The previous routing scored 2,180 and 2,172. Scoring on ordinary charts is independent of the center stance. Check whether the same routing works with shorter physics steps, lower friction, and a 0.75 mm mount-height offset in each direction. The mechanics vary in matched conditions and the controller sees only measured state.
+
+```sh
+run=rhythm/experiments/runs/mobile-mechanics-scan
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-sprint-probe/release.json \
+  --checkpoint rhythm/experiments/runs/mobile-wide-confirm/spread.json \
+  --seed 8182300 --per-tempo 4 --sprint --wide \
+  --mechanics rhythm/experiments/mobile_mechanics.json --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Wide Step and moving-hand mechanics results
+
+Before adding the final standalone Tile 3 tap, the Wide Step replay went from 11/14 to 14/14. All three outer tap pairs landed within 1 ms. Independently, the randomized Wide Step family went from 621/797 to 797/797 nominal and 619/797 to 797/797 under higher friction and a softer wrist. The 120 pairs per condition all used two distinct fresh fingertip contacts. Their maximum onset separation was 6 ms nominal and 8 ms perturbed. Other chart families scored identically with and without the spreading stance. With the new final Tile 3 tap, the default Wide Step replay hit 15/15 and returned to a side stance after the last outer chord. The default Crossfade still hit 15/15 with 1.4 ms mean timing error.
+
+On 48 new charts, the packaged control hit 1,175/1,175 at 1.0, 0.5, and 0.25 ms physics steps and under the low-friction stiff-wrist condition. Combining the quarter step with high friction and low wrist stiffness reduced it to 1,169/1,175. Raising the mount 0.75 mm scored 1,172 and lowering it 0.75 mm scored 1,173. There were zero broken holds across all seven conditions. The fixed-step controller updated every 4 ms in each case. See `mobile_results.json` for per-condition and per-tempo counts.

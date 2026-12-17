@@ -2,23 +2,33 @@
 
 import argparse
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import ExitStack
+from dataclasses import asdict
+import fcntl
+from hashlib import sha256
 import json
 from pathlib import Path
+import shlex
+import sys
 
+import mujoco
 import numpy as np
 
 from .charts import TEST_TEMPOS
 from .dynamics import Dynamics, Factors
 from .evaluate import flick_failure, require
+from .experiments.mechanics_bank import load_journal
 from .mobile_charts import MOBILE_STAGES, mobile_chart
 from .mobile_control import MobilePolicy
-from .mobile_holdout import relay_chart
+from .mobile_holdout import relay_chart, sprint_chart, wide_chart
 from .model import FINGERS, MOBILE_LANE_COUNT, SLIDE_LIMIT
 from .play import Game, PARAMETERS, SCRIPT_WEIGHTS
 from .train import MOBILE_CHECKPOINT, load_policy, save
 
 
 TEST_SEED = 3_104_600
+GENERATORS = {chart.__name__: chart for chart in (mobile_chart, relay_chart, sprint_chart, wide_chart)}
 
 
 def measure(game, chart, policy, *, contact=True):
@@ -43,6 +53,7 @@ def measure(game, chart, policy, *, contact=True):
     notes = [0] * chart.lane_count
     fingers = [set() for _ in range(chart.lane_count)]
     failures = Counter()
+    outer_taps = {}
     for result in judge.results:
         note = chart.notes[result.index]
         tile = chart.lane_count - 1 - note.lane
@@ -53,25 +64,120 @@ def measure(game, chart, policy, *, contact=True):
         else:
             failure = flick_failure(note, result) if note.kind == "flick" else f"{note.kind}/{result.outcome}"
             failures[failure] += 1
+        if note.kind == "tap" and tile in (0, chart.lane_count - 1):
+            outer_taps.setdefault(note.time, []).append(result.timing_ms if result.outcome == "hit" else None)
+    pairs = [errors for errors in outer_taps.values() if len(errors) == 2]
+    onset_gaps = [abs(first - second) for first, second in pairs if first is not None and second is not None]
     return {**judge.score.record(), "notes": len(chart.notes), "tile_hits": hits, "tile_notes": notes,
             "tile_fingers": [sorted(names) for names in fingers], "failures": dict(failures),
             "touches": len(judge.touches), "crossings": crossings, "slide_path_mm": round(1000 * path, 3),
             "slide_range_mm": [round(1000 * x, 3) for x in (game.slide_min, game.slide_max)],
-            "loaded_shifts": loaded_shifts, "abs_timing_error_sum_ms": float(sum(abs(e) for e in judge.score.errors_ms))}
+            "loaded_shifts": loaded_shifts, "abs_timing_error_sum_ms": float(sum(abs(e) for e in judge.score.errors_ms)),
+            "outer_chords": len(pairs), "outer_chords_hit": len(onset_gaps),
+            "outer_chord_max_gap_ms": round(max(onset_gaps), 3) if onset_gaps else None}
 
 
 def summarize(rows):
     totals = {field: sum(row[field] for row in rows) for field in (
         "hits", "notes", "extra_touches", "broken_holds", "failed_flicks", "crossings", "loaded_shifts",
+        "outer_chords", "outer_chords_hit",
     )}
     totals["timing_mae_ms"] = round(sum(row["abs_timing_error_sum_ms"] for row in rows) / max(totals["hits"], 1), 3)
     totals["tile_hits"] = [sum(values) for values in zip(*(row["tile_hits"] for row in rows), strict=True)]
     totals["tile_notes"] = [sum(values) for values in zip(*(row["tile_notes"] for row in rows), strict=True)]
+    totals["outer_chord_max_gap_ms"] = max((row["outer_chord_max_gap_ms"] for row in rows
+                                             if row["outer_chord_max_gap_ms"] is not None), default=None)
     failures = Counter()
     for row in rows:
         failures.update(row["failures"])
     totals["failures"] = dict(failures)
     return totals
+
+
+class Bench:
+    def __init__(self, paths, names, conditions):
+        self.game = Game(MOBILE_LANE_COUNT)
+        self.dynamics = Dynamics(self.game)
+        self.conditions = conditions
+        source = json.loads(Path(__file__).with_name("checkpoint_precision.json").read_text())
+        warm_weights = [source["parameters"][name] for name in PARAMETERS]
+        self.policies = {"scripted": MobilePolicy(SCRIPT_WEIGHTS),
+                         "warm": MobilePolicy(warm_weights).configure_flicks(source["motion"])}
+        self.policies.update({name: load_policy(path) for name, path in zip(names, paths, strict=True)})
+
+    def trial(self, case):
+        condition, family, bpm, seed = case
+        chart = GENERATORS[family](np.random.default_rng(seed), bpm)
+        self.dynamics.apply(self.conditions[condition])
+        return {"case": list(case), "rows": [
+            {"condition": condition, "family": family, "bpm": bpm, "seed": seed, "policy": name,
+             **measure(self.game, chart, policy)} for name, policy in self.policies.items()
+        ]}
+
+
+worker_bench = None
+
+
+def init_worker(paths, names, conditions):
+    global worker_bench
+    worker_bench = Bench(paths, names, conditions)
+
+
+def trial_worker(case):
+    return worker_bench.trial(case)
+
+
+def run_bank(bench, paths, names, generators, args):
+    conditions = bench.conditions
+    cases = [(condition, name, bpm, args.seed + family * 1_000_000 + 1000 * bpm + trial)
+             for condition in conditions for family, name in enumerate(generators)
+             for bpm in TEST_TEMPOS for trial in range(args.per_tempo)]
+    sources = [Path(__file__).with_name(f"{name}.py") for name in (
+        "mobile_evaluate", "mobile_charts", "mobile_control", "mobile_holdout", "charts", "play", "model",
+        "judge", "evaluate", "dynamics", "train", "motion_search", "training_domain",
+    )]
+    sources.extend(Path(__file__).with_name("experiments") / f"{name}.py"
+                   for name in ("parallel_feedback", "mechanics_bank"))
+    config = {"cases": [list(case) for case in cases], "conditions": {k: asdict(v) for k, v in conditions.items()},
+              "checkpoint_sha256": [sha256(path.read_bytes()).hexdigest() for path in paths],
+              "warm_sha256": sha256(Path(__file__).with_name("checkpoint_precision.json").read_bytes()).hexdigest(),
+              "sources": {path.name: sha256(path.read_bytes()).hexdigest() for path in sources},
+              "mujoco": mujoco.__version__, "numpy": np.__version__}
+    with ExitStack() as stack:
+        journal = None
+        completed = {}
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            lock = stack.enter_context(args.output.with_suffix(".lock").open("w"))
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            manifest = args.output.with_suffix(".manifest.json")
+            journal = stack.enter_context(args.output.with_suffix(".jsonl").open("a+b"))
+            if manifest.exists():
+                require(json.loads(manifest.read_text())["config"] == config,
+                        "Resume with the original checkpoints, evaluator, and chart bank.")
+                completed = {tuple(item["case"]): item for item in load_journal(journal)}
+            else:
+                snapshot = args.output.parent / "source"
+                snapshot.mkdir(exist_ok=True)
+                for path in sources:
+                    (snapshot / path.name).write_bytes(path.read_bytes())
+                save(manifest, {"config": config, "command": shlex.join([sys.executable, "-m", __spec__.name, *sys.argv[1:]])})
+        pending = [case for case in cases if case not in completed]
+        print(f"Saved {len(completed)}/{len(cases)} matched charts", flush=True)
+        if args.workers > 1 and pending:
+            workers = stack.enter_context(ProcessPoolExecutor(max_workers=args.workers, initializer=init_worker,
+                                                              initargs=(paths, names, conditions)))
+            results = workers.map(trial_worker, pending)
+        else:
+            results = map(bench.trial, pending)
+        for item in results:
+            if journal is not None:
+                journal.write((json.dumps(item, allow_nan=False, separators=(",", ":")) + "\n").encode())
+                journal.flush()
+            completed[tuple(item["case"])] = item
+            if len(completed) % 24 == 0:
+                print(f"Saved {len(completed)}/{len(cases)} matched charts", flush=True)
+    return [row for case in cases for row in completed[case]["rows"]]
 
 
 def main():
@@ -80,29 +186,39 @@ def main():
     parser.add_argument("--per-tempo", type=int, default=6)
     parser.add_argument("--seed", type=int, default=TEST_SEED)
     parser.add_argument("--perturb", action="store_true", help="Include a high-friction soft-wrist condition")
+    parser.add_argument("--mechanics", type=Path, help="JSON object of additional named mechanics conditions")
+    parser.add_argument("--sprint", action="store_true", help="Include fast alternating outer-tile charts")
+    parser.add_argument("--wide", action="store_true", help="Include simultaneous outer-tile tap charts")
+    parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    if args.per_tempo < 1 or args.seed < 0:
-        parser.error("Use at least one chart per tempo and a nonnegative seed.")
+    if args.per_tempo < 1 or args.seed < 0 or args.workers < 1:
+        parser.error("Use at least one chart per tempo, a nonnegative seed, and at least one worker.")
     paths = args.checkpoint or [MOBILE_CHECKPOINT]
-    game = Game(MOBILE_LANE_COUNT)
-    dynamics = Dynamics(game)
-    source = json.loads(Path(__file__).with_name("checkpoint_precision.json").read_text())
-    warm_weights = [source["parameters"][name] for name in PARAMETERS]
-    policies = {"scripted": MobilePolicy(SCRIPT_WEIGHTS),
-                "warm": MobilePolicy(warm_weights).configure_flicks(source["motion"])}
+    names = ["trained" if len(paths) == 1 else f"trained_{index + 1}" for index in range(len(paths))]
+    conditions = {"nominal": Factors()}
+    if args.perturb:
+        conditions["grippy_soft"] = Factors(friction=1.25, wrist_stiffness=.8)
+    if args.mechanics:
+        try:
+            custom = json.loads(args.mechanics.read_text())
+            if not isinstance(custom, dict) or conditions.keys() & custom.keys():
+                raise ValueError("Use unique names for additional mechanics conditions.")
+            conditions.update({name: Factors(**values) for name, values in custom.items()})
+        except (OSError, ValueError, TypeError) as error:
+            parser.error(str(error))
+    bench = Bench(paths, names, conditions)
+    policies = bench.policies
     controls = {}
-    for index, path in enumerate(paths):
-        policy = load_policy(path)
+    for name, path in zip(names, paths, strict=True):
+        policy = policies[name]
         require(isinstance(policy, MobilePolicy), "Evaluate with a five-lane checkpoint.")
-        name = "trained" if len(paths) == 1 else f"trained_{index + 1}"
-        policies[name] = policy
         launch = MOBILE_STAGES["sweep"]
-        nominal = measure(game, launch, policy)
-        disabled = measure(game, launch, policy, contact=False)
+        nominal = measure(bench.game, launch, policy)
+        disabled = measure(bench.game, launch, policy, contact=False)
         parked = load_policy(path)
         parked.move = False
-        stationary = measure(game, launch, parked)
+        stationary = measure(bench.game, launch, parked)
         require(nominal["hits"] == nominal["notes"] and nominal["extra_touches"] == 0
                 and min(nominal["tile_hits"]) > 0 and nominal["crossings"] > 0,
                 "The mobile checkpoint must clear Crossfade and hit each tile.")
@@ -113,29 +229,36 @@ def main():
         require(stationary["tile_hits"][0] == 0 and stationary["crossings"] == 0 and stationary["hits"] < nominal["hits"],
                 "The parked carriage must leave tile one out of reach.")
         controls[name] = {"checkpoint": str(path), "crossfade": nominal, "contact_disabled": disabled, "parked": stationary}
+        if args.wide:
+            wide = MOBILE_STAGES["spread"]
+            controls[name]["wide_step"] = measure(bench.game, wide, policy)
+            controls[name]["wide_step_contact_disabled"] = measure(bench.game, wide, policy, contact=False)
         print(f"{name} Crossfade {nominal['hits']}/{nominal['notes']}, parked {stationary['hits']}/{stationary['notes']}, "
               f"contact disabled {disabled['hits']}/{disabled['notes']}, range {nominal['slide_range_mm']} mm", flush=True)
 
-    conditions = {"nominal": Factors()}
-    if args.perturb:
-        conditions["grippy_soft"] = Factors(friction=1.25, wrist_stiffness=.8)
-    rows = []
-    for condition, factors in conditions.items():
-        dynamics.apply(factors)
-        for family, generator in enumerate((mobile_chart, relay_chart)):
-            for bpm in TEST_TEMPOS:
-                for trial in range(args.per_tempo):
-                    seed = args.seed + family * 1_000_000 + 1000 * bpm + trial
-                    chart = generator(np.random.default_rng(seed), bpm)
-                    for name, policy in policies.items():
-                        rows.append({"condition": condition, "family": generator.__name__, "bpm": bpm,
-                                     "seed": seed, "policy": name, **measure(game, chart, policy)})
+    generators = ["mobile_chart", "relay_chart"]
+    if args.sprint:
+        generators.append("sprint_chart")
+    if args.wide:
+        generators.append("wide_chart")
+    rows = run_bank(bench, paths, names, generators, args)
     report = {"seed_base": args.seed, "per_tempo": args.per_tempo, "controls": controls, "rows": rows}
     report["summary"] = {key: {policy: summarize([row for row in rows if row["condition"] == key and row["policy"] == policy])
                                for policy in policies} for key in conditions}
     report["by_tempo"] = {key: {str(bpm): {policy: summarize([row for row in rows if row["condition"] == key
                                                               and row["policy"] == policy and row["bpm"] == bpm])
                                           for policy in policies} for bpm in TEST_TEMPOS} for key in conditions}
+    report["by_family"] = {
+        condition: {
+            family: {
+                policy: summarize([row for row in rows if row["condition"] == condition
+                                   and row["family"] == family and row["policy"] == policy])
+                for policy in policies
+            }
+            for family in generators
+        }
+        for condition in conditions
+    }
     for condition, scores in report["summary"].items():
         for policy, entry in scores.items():
             print(f"{condition} {policy} {entry['hits']}/{entry['notes']} hits, "

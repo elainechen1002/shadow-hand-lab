@@ -12,6 +12,14 @@ MOBILE_STAGES = {
         Note(2.46, 4, "flick", direction=1), Note(2.67, 3, "flick", direction=-1),
         Note(3.07, 0), Note(3.07, 1),
     ), lane_count=MOBILE_LANE_COUNT),
+    "spread": Chart("Wide Step", (
+        Note(.60, 2), Note(.60, 4),
+        Note(.90, 0), Note(.90, 4),
+        Note(1.16, 0), Note(1.16, 1), Note(1.16, 3),
+        Note(1.42, 0), Note(1.42, 3), Note(1.42, 4),
+        Note(1.68, 1), Note(1.68, 4),
+        Note(1.90, 0), Note(1.90, 4), Note(2.15, 2),
+    ), lane_count=MOBILE_LANE_COUNT),
 }
 
 
@@ -41,4 +49,4 @@ def mobile_chart(rng, bpm, stage=3, phrases=5):
             notes += [Note(last, lane), Note(last, b)]
             tail = last + .035
         start = tail + max(.167, (.52 + .17 * float(rng.random())) * beat)
-    return Chart(f"Five-lane Mix {bpm} BPM", tuple(notes), bpm, MOBILE_LANE_COUNT)
+    return Chart("Five-lane Mix", tuple(notes), bpm, MOBILE_LANE_COUNT)

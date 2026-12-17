@@ -13,12 +13,16 @@ import numpy as np
 
 from .charts import STAGES, TRAIN_TEMPOS, generated_chart
 from .dynamics import Dynamics, Factors
+from .mobile_charts import MOBILE_STAGES, mobile_chart
+from .mobile_control import MobilePolicy
+from .model import MOBILE_LANE_COUNT
 from .motion_search import MotionSearch
 from .play import FingerPolicy, Game, PARAMETERS
 from .training_domain import Domain
 
 
 CHECKPOINT = Path(__file__).with_name("checkpoint.json")
+MOBILE_CHECKPOINT = Path(__file__).with_name("checkpoint_mobile.json")
 VERSION = 2
 
 
@@ -26,7 +30,8 @@ def load_policy(path):
     record = json.loads(Path(path).read_text())
     if record.get("version") not in (1, VERSION) or set(record.get("parameters", {})) != set(PARAMETERS):
         raise ValueError("Incompatible rhythm checkpoint.")
-    return FingerPolicy([record["parameters"][name] for name in PARAMETERS]).configure_flicks(record.get("motion", {}))
+    policy = MobilePolicy if record.get("suite") == "mobile" else FingerPolicy
+    return policy([record["parameters"][name] for name in PARAMETERS]).configure_flicks(record.get("motion", {}))
 
 
 def save(path, record):
@@ -37,6 +42,8 @@ def save(path, record):
 
 
 def batch(rng, cases, stage, suite="standard", tempos=TRAIN_TEMPOS):
+    if suite == "mobile":
+        return tuple(mobile_chart(rng, int(rng.choice(tempos)), stage, phrases=4) for _ in range(cases))
     if suite == "standard" or stage == 2:
         return tuple(generated_chart(rng, int(rng.choice(tempos)), stage, phrases=4)
                      for _ in range(cases))
@@ -67,15 +74,17 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
     motion = {} if motion is None else motion
     rng = np.random.default_rng(seed)
     validation = batch(np.random.default_rng(seed + 1_000_000), max(8, 2*cases), 3, suite, tempos)
-    game = Game()
+    mobile = suite == "mobile"
+    game = Game(MOBILE_LANE_COUNT if mobile else 4)
+    policy_type = MobilePolicy if mobile else FingerPolicy
     dynamics = Dynamics(game) if domain else None
     validation_factors = domain.sample(len(validation), seed, 0, validation=True) if domain else None
     base = np.zeros(len(PARAMETERS)) if start_weights is None else np.asarray(start_weights)
-    FingerPolicy(base).configure_flicks(motion)
+    policy_type(base).configure_flicks(motion)
     search = MotionSearch(motion, motion_bounds) if motion_bounds else None
     if search:
         for edge in (np.zeros_like(search.initial) - 1, np.ones_like(search.initial)):
-            FingerPolicy(base).configure_flicks({**motion, **search.decode(edge)})
+            policy_type(base).configure_flicks({**motion, **search.decode(edge)})
     initial = np.concatenate((base, search.initial)) if search else base
     center = initial.copy()
     spread = np.full_like(center, .48 if start_weights is None else .33)
@@ -96,6 +105,8 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
         extra_sources.append(source_dir / "experiments" / "stress_charts.py")
     if suite == "composed":
         extra_sources.append(source_dir / "experiments" / "challenge_charts.py")
+    if mobile:
+        extra_sources.extend(source_dir / name for name in ("mobile_charts.py", "mobile_control.py"))
     if search:
         config["motion_bounds"] = {name: list(bounds) for name, bounds in motion_bounds.items()}
         extra_sources.append(source_dir / "motion_search.py")
@@ -116,7 +127,7 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
         champions = [np.array(candidate) for candidate in state["champions"]]
         evaluations, log = state["evaluations"], state["log"]
         print(f"Resuming seed {seed} after {len(log)} saved iterations", flush=True)
-    elif state_path is not None and (domain or suite == "composed" or search):
+    elif state_path is not None and (domain or suite in ("composed", "mobile") or search):
         snapshot = state_path.parent / "source"
         snapshot.mkdir(parents=True, exist_ok=True)
         local = [source_dir / name for name in config["source_sha256"] if (source_dir / name).exists()]
@@ -127,7 +138,7 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
         return {**motion, **search.decode(weights[len(PARAMETERS):])} if search else motion
 
     def policy_for(weights):
-        return FingerPolicy(weights[:len(PARAMETERS)]).configure_flicks(motion_for(weights))
+        return policy_type(weights[:len(PARAMETERS)]).configure_flicks(motion_for(weights))
 
     def rollout(weights, charts, factors):
         nonlocal evaluations
@@ -176,10 +187,11 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
     eligible = range(len(finalists))
     if suite != "standard":
         eligible = []
+        signature = MOBILE_STAGES["sweep"] if mobile else STAGES["signature"]
         for index, weights in enumerate(finalists):
-            score = game.run(STAGES["signature"], policy_for(weights)).score
+            score = game.run(signature, policy_for(weights)).score
             evaluations += 1
-            if score.hits == 4 and not (score.misses or score.extras or score.broken_holds or score.failed_flicks):
+            if score.hits == len(signature.notes) and not (score.misses or score.extras or score.broken_holds or score.failed_flicks):
                 eligible.append(index)
         if not eligible:
             raise RuntimeError("No trained finalist passed the complete signature sequence.")
@@ -216,16 +228,18 @@ def main():
     parser.add_argument("--iterations", type=int, default=7)
     parser.add_argument("--population", type=int, default=12)
     parser.add_argument("--cases", type=int, default=3)
-    parser.add_argument("--output", type=Path, default=CHECKPOINT)
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--profile", type=Path, help="JSON motion profile")
     parser.add_argument("--state", type=Path, help="Save and resume after each search iteration")
-    parser.add_argument("--suite", choices=("standard", "mixed", "composed"), default="standard")
+    parser.add_argument("--suite", choices=("standard", "mixed", "composed", "mobile"), default="standard")
     parser.add_argument("--tempos", nargs="+", type=int, default=TRAIN_TEMPOS, metavar="BPM",
                         help="Training tempos used for chart sampling and validation")
     parser.add_argument("--domain", type=Path, help="JSON configuration for paired mechanics training and validation")
     parser.add_argument("--motion-bounds", type=Path, help="JSON bounds for motion settings to learn alongside timing")
     parser.add_argument("--warm-start", type=Path, help="Seed the search with the learned weights from this checkpoint")
     args = parser.parse_args()
+    if args.output is None:
+        args.output = MOBILE_CHECKPOINT if args.suite == "mobile" else CHECKPOINT
     if not 0 <= args.seed < 900_000 or args.iterations < 2 or args.population < 5 or args.cases < 1:
         parser.error("Use a seed in [0, 900000), at least two iterations, five candidates, and one chart.")
     if any(bpm <= 0 for bpm in args.tempos):

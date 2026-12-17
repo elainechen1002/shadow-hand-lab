@@ -14,6 +14,17 @@ DIGITS = ("FF", "MF", "RF", "LF")
 LANE_X = np.array((.033, .011, -.011, -.033))
 LANE_WIDTH = .022
 COLORS = ((.21, .79, .98), (.29, .92, .67), (1., .68, .29), (.92, .49, .81))
+MOBILE_LANE_COUNT = 5
+SLIDE_JOINT = "rh_rhythm_slide"
+SLIDE_ACTUATOR = "rh_rhythm_slide_position"
+SLIDE_POSITIONS = (LANE_WIDTH / 2, -LANE_WIDTH / 2)
+SLIDE_LIMIT = .017
+
+
+def lane_colors(lane_count):
+    return COLORS if lane_count == len(COLORS) else (*COLORS, (.72, .67, 1.))
+
+
 PANEL_FRONT, PANEL_BACK = -.228, -.128
 PANEL_BIT = 2
 DT = .001
@@ -29,7 +40,10 @@ def box(parent, name, position, size, color, **attributes):
     return ET.SubElement(parent, "geom", name=name, type="box", **values, **attributes)
 
 
-def make_model():
+def make_model(lane_count=4):
+    if lane_count not in (len(FINGERS), MOBILE_LANE_COUNT):
+        raise ValueError("The touchscreen supports four or five lanes.")
+    mobile = lane_count == MOBILE_LANE_COUNT
     root = ET.parse(VENDOR / "right_hand.xml").getroot()
     root.set("model", "Touch Circuit")
     ET.SubElement(root, "compiler", angle="radian", meshdir=str(VENDOR / "assets"), autolimits="true")
@@ -65,6 +79,17 @@ def make_model():
         else:
             actuator.set("kp", "8")
             actuator.set("kv", ".065")
+    if mobile:
+        # A world-aligned carriage keeps the original forearm and passive wrist geometry.
+        carriage = ET.SubElement(world, "body", name="rh_rhythm_carriage")
+        ET.SubElement(carriage, "inertial", pos="0 .24701 .065", mass=".12", diaginertia=".00015 .00015 .00015")
+        ET.SubElement(carriage, "joint", name=SLIDE_JOINT, type="slide", axis="1 0 0",
+                      range=f"{-SLIDE_LIMIT} {SLIDE_LIMIT}", damping="1")
+        world.remove(forearm)
+        carriage.append(forearm)
+        ET.SubElement(actuator_group, "position", name=SLIDE_ACTUATOR, joint=SLIDE_JOINT,
+                      kp="6100", kv="250", ctrlrange=f"{min(SLIDE_POSITIONS)} {max(SLIDE_POSITIONS)}",
+                      forcerange="-100 100")
     for digit, finger, color in zip(DIGITS, FINGERS, COLORS):
         distal = palm.find(f".//body[@name='rh_{digit.lower()}distal']")
         material = f"rhythm_{finger}"
@@ -80,12 +105,14 @@ def make_model():
                   rgba=".07 .09 .13 1", contype="0", conaffinity="0")
     center = (PANEL_FRONT + PANEL_BACK) / 2
     half = (PANEL_BACK - PANEL_FRONT) / 2
-    box(world, "panel_shell", (0, center, -.009), (.049, half + .005, .007), (.11, .15, .21, 1),
+    half_width = lane_count * LANE_WIDTH / 2
+    box(world, "panel_shell", (0, center, -.009), (half_width + .005, half + .005, .007), (.11, .15, .21, 1),
         contype="0", conaffinity="0")
-    box(world, "touchscreen", (0, center, -.001), (.044, half, .001), (.10, .14, .20, 1),
+    box(world, "touchscreen", (0, center, -.001), (half_width, half, .001), (.10, .14, .20, 1),
         contype="0", conaffinity=str(PANEL_BIT), condim="3", friction=".23 .01 .0001",
         solref=".011 1", solimp=".80 .95 .001")
-    for lane, (x, color) in enumerate(zip(LANE_X, COLORS)):
+    centers = LANE_X if not mobile else half_width - (np.arange(lane_count) + .5) * LANE_WIDTH
+    for lane, (x, color) in enumerate(zip(centers, lane_colors(lane_count), strict=True)):
         box(world, f"lane_{lane}", (x, center, .0001), (.0103, half - .001, .0001),
             (*(channel * .23 for channel in color), 1), contype="0", conaffinity="0")
         box(world, f"lane_mark_{lane}", (x, -.173, .0003), (.0085, .0006, .0001),

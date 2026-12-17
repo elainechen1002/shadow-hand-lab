@@ -23,12 +23,15 @@ class Chart:
     name: str
     notes: tuple[Note, ...]
     bpm: int | None = None
+    lane_count: int = 4
 
     def __post_init__(self):
         object.__setattr__(self, "notes", tuple(sorted(self.notes)))
-        previous = [-1.] * 4
+        if self.lane_count not in (4, 5):
+            raise ValueError("A chart must have four or five lanes.")
+        previous = [-1.] * self.lane_count
         for note in self.notes:
-            if (note.lane not in range(4) or not np.isfinite(note.end) or note.time < 0
+            if (note.lane not in range(self.lane_count) or not np.isfinite(note.end) or note.time < 0
                     or note.kind not in {"tap", "hold", "flick"}
                     or (note.kind == "hold" and note.duration < .10)
                     or (note.kind != "hold" and note.duration != 0)

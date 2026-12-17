@@ -1,0 +1,1581 @@
+{
+  "first_confirmation": {
+    "seed_base": 3104600,
+    "per_tempo": 8,
+    "controls": {
+      "trained_1": {
+        "checkpoint": "rhythm/experiments/runs/mobile-train-24041/checkpoint.json",
+        "crossfade": {
+          "hits": 15,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 2.0,
+          "return": 29.4,
+          "notes": 15,
+          "tile_hits": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [
+              "little"
+            ],
+            [
+              "little",
+              "ring"
+            ],
+            [
+              "middle",
+              "ring"
+            ],
+            [
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {},
+          "touches": 30,
+          "crossings": 4,
+          "slide_path_mm": 97.67,
+          "slide_range_mm": [
+            -11.336,
+            13.169
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 30.000000000548475
+        },
+        "contact_disabled": {
+          "hits": 0,
+          "misses": 15,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": null,
+          "return": -15.0,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "failures": {
+            "tap/miss": 12,
+            "hold/miss": 1,
+            "toward/no onset": 1,
+            "away/no onset": 1
+          },
+          "touches": 0,
+          "crossings": 4,
+          "slide_path_mm": 90.733,
+          "slide_range_mm": [
+            -11.336,
+            11.336
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 0.0
+        },
+        "parked": {
+          "hits": 12,
+          "misses": 3,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.5,
+          "return": 20.64,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [],
+            [
+              "little"
+            ],
+            [
+              "ring"
+            ],
+            [
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {
+            "tap/miss": 2,
+            "toward/no onset": 1
+          },
+          "touches": 24,
+          "crossings": 0,
+          "slide_path_mm": 7.966,
+          "slide_range_mm": [
+            10.963,
+            13.157
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 18.00000000042612
+        }
+      },
+      "trained_2": {
+        "checkpoint": "rhythm/experiments/runs/mobile-train-24137/checkpoint.json",
+        "crossfade": {
+          "hits": 15,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.4,
+          "return": 29.58,
+          "notes": 15,
+          "tile_hits": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [
+              "little"
+            ],
+            [
+              "little",
+              "ring"
+            ],
+            [
+              "middle",
+              "ring"
+            ],
+            [
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {},
+          "touches": 30,
+          "crossings": 4,
+          "slide_path_mm": 97.968,
+          "slide_range_mm": [
+            -11.337,
+            13.167
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 21.00000000054947
+        },
+        "contact_disabled": {
+          "hits": 0,
+          "misses": 15,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": null,
+          "return": -15.0,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "failures": {
+            "tap/miss": 12,
+            "hold/miss": 1,
+            "toward/no onset": 1,
+            "away/no onset": 1
+          },
+          "touches": 0,
+          "crossings": 4,
+          "slide_path_mm": 90.733,
+          "slide_range_mm": [
+            -11.336,
+            11.336
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 0.0
+        },
+        "parked": {
+          "hits": 12,
+          "misses": 3,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.583,
+          "return": 20.62,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [],
+            [
+              "little"
+            ],
+            [
+              "ring"
+            ],
+            [
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {
+            "tap/miss": 2,
+            "toward/no onset": 1
+          },
+          "touches": 24,
+          "crossings": 0,
+          "slide_path_mm": 8.1,
+          "slide_range_mm": [
+            10.963,
+            13.149
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 19.00000000042601
+        }
+      },
+      "trained_3": {
+        "checkpoint": "rhythm/experiments/runs/mobile-train-24509/checkpoint.json",
+        "crossfade": {
+          "hits": 15,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.4,
+          "return": 29.58,
+          "notes": 15,
+          "tile_hits": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [
+              "little"
+            ],
+            [
+              "little",
+              "ring"
+            ],
+            [
+              "middle",
+              "ring"
+            ],
+            [
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {},
+          "touches": 30,
+          "crossings": 4,
+          "slide_path_mm": 97.974,
+          "slide_range_mm": [
+            -11.337,
+            13.16
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 21.000000000642505
+        },
+        "contact_disabled": {
+          "hits": 0,
+          "misses": 15,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": null,
+          "return": -15.0,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "failures": {
+            "tap/miss": 12,
+            "hold/miss": 1,
+            "toward/no onset": 1,
+            "away/no onset": 1
+          },
+          "touches": 0,
+          "crossings": 4,
+          "slide_path_mm": 90.732,
+          "slide_range_mm": [
+            -11.336,
+            11.336
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 0.0
+        },
+        "parked": {
+          "hits": 12,
+          "misses": 3,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.083,
+          "return": 20.74,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [],
+            [
+              "little"
+            ],
+            [
+              "ring"
+            ],
+            [
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {
+            "tap/miss": 2,
+            "toward/no onset": 1
+          },
+          "touches": 24,
+          "crossings": 0,
+          "slide_path_mm": 7.957,
+          "slide_range_mm": [
+            10.964,
+            13.158
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 13.000000000426448
+        }
+      }
+    },
+    "summary": {
+      "nominal": {
+        "scripted": {
+          "hits": 893,
+          "notes": 932,
+          "extra_touches": 41,
+          "broken_holds": 0,
+          "failed_flicks": 39,
+          "crossings": 220,
+          "loaded_shifts": 0,
+          "timing_mae_ms": 3.702,
+          "tile_hits": [
+            143,
+            188,
+            207,
+            203,
+            152
+          ],
+          "tile_notes": [
+            157,
+            189,
+            210,
+            204,
+            172
+          ],
+          "failures": {
+            "away/contact lost": 8,
+            "toward/contact lost": 19,
+            "away/timed out": 12
+          }
+        },
+        "warm": {
+          "hits": 928,
+          "notes": 932,
+          "extra_touches": 10,
+          "broken_holds": 0,
+          "failed_flicks": 4,
+          "crossings": 220,
+          "loaded_shifts": 0,
+          "timing_mae_ms": 2.853,
+          "tile_hits": [
+            157,
+            189,
+            210,
+            204,
+            168
+          ],
+          "tile_notes": [
+            157,
+            189,
+            210,
+            204,
+            172
+          ],
+          "failures": {
+            "toward/contact lost": 4
+          }
+        },
+        "trained_1": {
+          "hits": 929,
+          "notes": 932,
+          "extra_touches": 6,
+          "broken_holds": 0,
+          "failed_flicks": 3,
+          "crossings": 220,
+          "loaded_shifts": 0,
+          "timing_mae_ms": 2.271,
+          "tile_hits": [
+            156,
+            189,
+            210,
+            204,
+            170
+          ],
+          "tile_notes": [
+            157,
+            189,
+            210,
+            204,
+            172
+          ],
+          "failures": {
+            "toward/contact lost": 2,
+            "away/contact lost": 1
+          }
+        },
+        "trained_2": {
+          "hits": 931,
+          "notes": 932,
+          "extra_touches": 5,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "crossings": 220,
+          "loaded_shifts": 0,
+          "timing_mae_ms": 2.02,
+          "tile_hits": [
+            157,
+            189,
+            210,
+            204,
+            171
+          ],
+          "tile_notes": [
+            157,
+            189,
+            210,
+            204,
+            172
+          ],
+          "failures": {
+            "toward/contact lost": 1
+          }
+        },
+        "trained_3": {
+          "hits": 931,
+          "notes": 932,
+          "extra_touches": 4,
+          "broken_holds": 0,
+          "failed_flicks": 1,
+          "crossings": 220,
+          "loaded_shifts": 0,
+          "timing_mae_ms": 2.02,
+          "tile_hits": [
+            157,
+            189,
+            210,
+            204,
+            171
+          ],
+          "tile_notes": [
+            157,
+            189,
+            210,
+            204,
+            172
+          ],
+          "failures": {
+            "toward/contact lost": 1
+          }
+        }
+      },
+      "grippy_soft": {
+        "scripted": {
+          "hits": 871,
+          "notes": 932,
+          "extra_touches": 98,
+          "broken_holds": 0,
+          "failed_flicks": 60,
+          "crossings": 220,
+          "loaded_shifts": 0,
+          "timing_mae_ms": 3.683,
+          "tile_hits": [
+            138,
+            185,
+            206,
+            200,
+            142
+          ],
+          "tile_notes": [
+            157,
+            189,
+            210,
+            204,
+            172
+          ],
+          "failures": {
+            "away/timed out": 23,
+            "away/contact lost": 5,
+            "toward/contact lost": 32,
+            "tap/miss": 1
+          }
+        },
+        "warm": {
+          "hits": 929,
+          "notes": 932,
+          "extra_touches": 13,
+          "broken_holds": 0,
+          "failed_flicks": 3,
+          "crossings": 220,
+          "loaded_shifts": 0,
+          "timing_mae_ms": 3.033,
+          "tile_hits": [
+            157,
+            189,
+            210,
+            204,
+            169
+          ],
+          "tile_notes": [
+            157,
+            189,
+            210,
+            204,
+            172
+          ],
+          "failures": {
+            "toward/contact lost": 3
+          }
+        },
+        "trained_1": {
+          "hits": 921,
+          "notes": 932,
+          "extra_touches": 22,
+          "broken_holds": 0,
+          "failed_flicks": 11,
+          "crossings": 220,
+          "loaded_shifts": 0,
+          "timing_mae_ms": 2.397,
+          "tile_hits": [
+            153,
+            189,
+            209,
+            204,
+            166
+          ],
+          "tile_notes": [
+            157,
+            189,
+            210,
+            204,
+            172
+          ],
+          "failures": {
+            "toward/contact lost": 8,
+            "away/timed out": 2,
+            "away/contact lost": 1
+          }
+        },
+        "trained_2": {
+          "hits": 927,
+          "notes": 932,
+          "extra_touches": 15,
+          "broken_holds": 0,
+          "failed_flicks": 5,
+          "crossings": 220,
+          "loaded_shifts": 0,
+          "timing_mae_ms": 2.16,
+          "tile_hits": [
+            157,
+            189,
+            209,
+            204,
+            168
+          ],
+          "tile_notes": [
+            157,
+            189,
+            210,
+            204,
+            172
+          ],
+          "failures": {
+            "toward/contact lost": 4,
+            "away/timed out": 1
+          }
+        },
+        "trained_3": {
+          "hits": 928,
+          "notes": 932,
+          "extra_touches": 7,
+          "broken_holds": 0,
+          "failed_flicks": 3,
+          "crossings": 220,
+          "loaded_shifts": 0,
+          "timing_mae_ms": 2.201,
+          "tile_hits": [
+            157,
+            189,
+            209,
+            203,
+            170
+          ],
+          "tile_notes": [
+            157,
+            189,
+            210,
+            204,
+            172
+          ],
+          "failures": {
+            "away/timed out": 1,
+            "away/no onset": 1,
+            "toward/contact lost": 2
+          }
+        }
+      }
+    },
+    "by_tempo": {
+      "nominal": {
+        "100": {
+          "scripted": {
+            "hits": 302,
+            "notes": 312,
+            "extra_touches": 11,
+            "broken_holds": 0,
+            "failed_flicks": 10,
+            "crossings": 77,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 3.435,
+            "tile_hits": [
+              46,
+              66,
+              67,
+              72,
+              51
+            ],
+            "tile_notes": [
+              48,
+              67,
+              67,
+              72,
+              58
+            ],
+            "failures": {
+              "away/contact lost": 2,
+              "toward/contact lost": 5,
+              "away/timed out": 3
+            }
+          },
+          "warm": {
+            "hits": 311,
+            "notes": 312,
+            "extra_touches": 6,
+            "broken_holds": 0,
+            "failed_flicks": 1,
+            "crossings": 77,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.997,
+            "tile_hits": [
+              48,
+              67,
+              67,
+              72,
+              57
+            ],
+            "tile_notes": [
+              48,
+              67,
+              67,
+              72,
+              58
+            ],
+            "failures": {
+              "toward/contact lost": 1
+            }
+          },
+          "trained_1": {
+            "hits": 312,
+            "notes": 312,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 77,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.13,
+            "tile_hits": [
+              48,
+              67,
+              67,
+              72,
+              58
+            ],
+            "tile_notes": [
+              48,
+              67,
+              67,
+              72,
+              58
+            ],
+            "failures": {}
+          },
+          "trained_2": {
+            "hits": 312,
+            "notes": 312,
+            "extra_touches": 1,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 77,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 1.936,
+            "tile_hits": [
+              48,
+              67,
+              67,
+              72,
+              58
+            ],
+            "tile_notes": [
+              48,
+              67,
+              67,
+              72,
+              58
+            ],
+            "failures": {}
+          },
+          "trained_3": {
+            "hits": 312,
+            "notes": 312,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 77,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 1.922,
+            "tile_hits": [
+              48,
+              67,
+              67,
+              72,
+              58
+            ],
+            "tile_notes": [
+              48,
+              67,
+              67,
+              72,
+              58
+            ],
+            "failures": {}
+          }
+        },
+        "145": {
+          "scripted": {
+            "hits": 301,
+            "notes": 314,
+            "extra_touches": 16,
+            "broken_holds": 0,
+            "failed_flicks": 13,
+            "crossings": 73,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 3.658,
+            "tile_hits": [
+              55,
+              57,
+              74,
+              65,
+              50
+            ],
+            "tile_notes": [
+              60,
+              57,
+              75,
+              65,
+              57
+            ],
+            "failures": {
+              "away/timed out": 3,
+              "toward/contact lost": 6,
+              "away/contact lost": 4
+            }
+          },
+          "warm": {
+            "hits": 314,
+            "notes": 314,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 73,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.851,
+            "tile_hits": [
+              60,
+              57,
+              75,
+              65,
+              57
+            ],
+            "tile_notes": [
+              60,
+              57,
+              75,
+              65,
+              57
+            ],
+            "failures": {}
+          },
+          "trained_1": {
+            "hits": 314,
+            "notes": 314,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 73,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.267,
+            "tile_hits": [
+              60,
+              57,
+              75,
+              65,
+              57
+            ],
+            "tile_notes": [
+              60,
+              57,
+              75,
+              65,
+              57
+            ],
+            "failures": {}
+          },
+          "trained_2": {
+            "hits": 314,
+            "notes": 314,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 73,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 1.978,
+            "tile_hits": [
+              60,
+              57,
+              75,
+              65,
+              57
+            ],
+            "tile_notes": [
+              60,
+              57,
+              75,
+              65,
+              57
+            ],
+            "failures": {}
+          },
+          "trained_3": {
+            "hits": 314,
+            "notes": 314,
+            "extra_touches": 0,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 73,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 1.978,
+            "tile_hits": [
+              60,
+              57,
+              75,
+              65,
+              57
+            ],
+            "tile_notes": [
+              60,
+              57,
+              75,
+              65,
+              57
+            ],
+            "failures": {}
+          }
+        },
+        "185": {
+          "scripted": {
+            "hits": 290,
+            "notes": 306,
+            "extra_touches": 14,
+            "broken_holds": 0,
+            "failed_flicks": 16,
+            "crossings": 70,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 4.026,
+            "tile_hits": [
+              42,
+              65,
+              66,
+              66,
+              51
+            ],
+            "tile_notes": [
+              49,
+              65,
+              68,
+              67,
+              57
+            ],
+            "failures": {
+              "toward/contact lost": 8,
+              "away/timed out": 6,
+              "away/contact lost": 2
+            }
+          },
+          "warm": {
+            "hits": 303,
+            "notes": 306,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 3,
+            "crossings": 70,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.707,
+            "tile_hits": [
+              49,
+              65,
+              68,
+              67,
+              54
+            ],
+            "tile_notes": [
+              49,
+              65,
+              68,
+              67,
+              57
+            ],
+            "failures": {
+              "toward/contact lost": 3
+            }
+          },
+          "trained_1": {
+            "hits": 303,
+            "notes": 306,
+            "extra_touches": 6,
+            "broken_holds": 0,
+            "failed_flicks": 3,
+            "crossings": 70,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.42,
+            "tile_hits": [
+              48,
+              65,
+              68,
+              67,
+              55
+            ],
+            "tile_notes": [
+              49,
+              65,
+              68,
+              67,
+              57
+            ],
+            "failures": {
+              "toward/contact lost": 2,
+              "away/contact lost": 1
+            }
+          },
+          "trained_2": {
+            "hits": 305,
+            "notes": 306,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 1,
+            "crossings": 70,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.15,
+            "tile_hits": [
+              49,
+              65,
+              68,
+              67,
+              56
+            ],
+            "tile_notes": [
+              49,
+              65,
+              68,
+              67,
+              57
+            ],
+            "failures": {
+              "toward/contact lost": 1
+            }
+          },
+          "trained_3": {
+            "hits": 305,
+            "notes": 306,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 1,
+            "crossings": 70,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.164,
+            "tile_hits": [
+              49,
+              65,
+              68,
+              67,
+              56
+            ],
+            "tile_notes": [
+              49,
+              65,
+              68,
+              67,
+              57
+            ],
+            "failures": {
+              "toward/contact lost": 1
+            }
+          }
+        }
+      },
+      "grippy_soft": {
+        "100": {
+          "scripted": {
+            "hits": 296,
+            "notes": 312,
+            "extra_touches": 27,
+            "broken_holds": 0,
+            "failed_flicks": 16,
+            "crossings": 77,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 3.409,
+            "tile_hits": [
+              44,
+              65,
+              67,
+              71,
+              49
+            ],
+            "tile_notes": [
+              48,
+              67,
+              67,
+              72,
+              58
+            ],
+            "failures": {
+              "away/timed out": 6,
+              "away/contact lost": 2,
+              "toward/contact lost": 8
+            }
+          },
+          "warm": {
+            "hits": 312,
+            "notes": 312,
+            "extra_touches": 3,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 77,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 3.163,
+            "tile_hits": [
+              48,
+              67,
+              67,
+              72,
+              58
+            ],
+            "tile_notes": [
+              48,
+              67,
+              67,
+              72,
+              58
+            ],
+            "failures": {}
+          },
+          "trained_1": {
+            "hits": 311,
+            "notes": 312,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 1,
+            "crossings": 77,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.307,
+            "tile_hits": [
+              47,
+              67,
+              67,
+              72,
+              58
+            ],
+            "tile_notes": [
+              48,
+              67,
+              67,
+              72,
+              58
+            ],
+            "failures": {
+              "toward/contact lost": 1
+            }
+          },
+          "trained_2": {
+            "hits": 312,
+            "notes": 312,
+            "extra_touches": 2,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 77,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.074,
+            "tile_hits": [
+              48,
+              67,
+              67,
+              72,
+              58
+            ],
+            "tile_notes": [
+              48,
+              67,
+              67,
+              72,
+              58
+            ],
+            "failures": {}
+          },
+          "trained_3": {
+            "hits": 312,
+            "notes": 312,
+            "extra_touches": 1,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 77,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.114,
+            "tile_hits": [
+              48,
+              67,
+              67,
+              72,
+              58
+            ],
+            "tile_notes": [
+              48,
+              67,
+              67,
+              72,
+              58
+            ],
+            "failures": {}
+          }
+        },
+        "145": {
+          "scripted": {
+            "hits": 295,
+            "notes": 314,
+            "extra_touches": 27,
+            "broken_holds": 0,
+            "failed_flicks": 18,
+            "crossings": 73,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 3.571,
+            "tile_hits": [
+              54,
+              57,
+              74,
+              63,
+              47
+            ],
+            "tile_notes": [
+              60,
+              57,
+              75,
+              65,
+              57
+            ],
+            "failures": {
+              "away/timed out": 7,
+              "toward/contact lost": 8,
+              "away/contact lost": 3,
+              "tap/miss": 1
+            }
+          },
+          "warm": {
+            "hits": 314,
+            "notes": 314,
+            "extra_touches": 1,
+            "broken_holds": 0,
+            "failed_flicks": 0,
+            "crossings": 73,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 3.067,
+            "tile_hits": [
+              60,
+              57,
+              75,
+              65,
+              57
+            ],
+            "tile_notes": [
+              60,
+              57,
+              75,
+              65,
+              57
+            ],
+            "failures": {}
+          },
+          "trained_1": {
+            "hits": 312,
+            "notes": 314,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 2,
+            "crossings": 73,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.403,
+            "tile_hits": [
+              60,
+              57,
+              75,
+              65,
+              55
+            ],
+            "tile_notes": [
+              60,
+              57,
+              75,
+              65,
+              57
+            ],
+            "failures": {
+              "toward/contact lost": 1,
+              "away/timed out": 1
+            }
+          },
+          "trained_2": {
+            "hits": 313,
+            "notes": 314,
+            "extra_touches": 6,
+            "broken_holds": 0,
+            "failed_flicks": 1,
+            "crossings": 73,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.152,
+            "tile_hits": [
+              60,
+              57,
+              75,
+              65,
+              56
+            ],
+            "tile_notes": [
+              60,
+              57,
+              75,
+              65,
+              57
+            ],
+            "failures": {
+              "toward/contact lost": 1
+            }
+          },
+          "trained_3": {
+            "hits": 313,
+            "notes": 314,
+            "extra_touches": 1,
+            "broken_holds": 0,
+            "failed_flicks": 1,
+            "crossings": 73,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.138,
+            "tile_hits": [
+              60,
+              57,
+              75,
+              64,
+              57
+            ],
+            "tile_notes": [
+              60,
+              57,
+              75,
+              65,
+              57
+            ],
+            "failures": {
+              "away/timed out": 1
+            }
+          }
+        },
+        "185": {
+          "scripted": {
+            "hits": 280,
+            "notes": 306,
+            "extra_touches": 44,
+            "broken_holds": 0,
+            "failed_flicks": 26,
+            "crossings": 70,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 4.092,
+            "tile_hits": [
+              40,
+              63,
+              65,
+              66,
+              46
+            ],
+            "tile_notes": [
+              49,
+              65,
+              68,
+              67,
+              57
+            ],
+            "failures": {
+              "toward/contact lost": 16,
+              "away/timed out": 10
+            }
+          },
+          "warm": {
+            "hits": 303,
+            "notes": 306,
+            "extra_touches": 9,
+            "broken_holds": 0,
+            "failed_flicks": 3,
+            "crossings": 70,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.863,
+            "tile_hits": [
+              49,
+              65,
+              68,
+              67,
+              54
+            ],
+            "tile_notes": [
+              49,
+              65,
+              68,
+              67,
+              57
+            ],
+            "failures": {
+              "toward/contact lost": 3
+            }
+          },
+          "trained_1": {
+            "hits": 298,
+            "notes": 306,
+            "extra_touches": 14,
+            "broken_holds": 0,
+            "failed_flicks": 8,
+            "crossings": 70,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.485,
+            "tile_hits": [
+              46,
+              65,
+              67,
+              67,
+              53
+            ],
+            "tile_notes": [
+              49,
+              65,
+              68,
+              67,
+              57
+            ],
+            "failures": {
+              "away/timed out": 1,
+              "toward/contact lost": 6,
+              "away/contact lost": 1
+            }
+          },
+          "trained_2": {
+            "hits": 302,
+            "notes": 306,
+            "extra_touches": 7,
+            "broken_holds": 0,
+            "failed_flicks": 4,
+            "crossings": 70,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.257,
+            "tile_hits": [
+              49,
+              65,
+              67,
+              67,
+              54
+            ],
+            "tile_notes": [
+              49,
+              65,
+              68,
+              67,
+              57
+            ],
+            "failures": {
+              "away/timed out": 1,
+              "toward/contact lost": 3
+            }
+          },
+          "trained_3": {
+            "hits": 303,
+            "notes": 306,
+            "extra_touches": 5,
+            "broken_holds": 0,
+            "failed_flicks": 2,
+            "crossings": 70,
+            "loaded_shifts": 0,
+            "timing_mae_ms": 2.355,
+            "tile_hits": [
+              49,
+              65,
+              67,
+              67,
+              55
+            ],
+            "tile_notes": [
+              49,
+              65,
+              68,
+              67,
+              57
+            ],
+            "failures": {
+              "away/no onset": 1,
+              "toward/contact lost": 2
+            }
+          }
+        }
+      }
+    }
+  }
+}

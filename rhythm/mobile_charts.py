@@ -1,0 +1,44 @@
+"""Original five-lane charts that require moving the hand between outer tiles."""
+
+from .charts import Chart, Note
+from .model import MOBILE_LANE_COUNT
+
+
+MOBILE_STAGES = {
+    "sweep": Chart("Crossfade", (
+        Note(.60, 0), Note(.75, 1), Note(.75, 2),
+        Note(1.10, 4), Note(1.27, 2), Note(1.27, 3), Note(1.43, 4),
+        Note(1.79, 0, "hold", .40), Note(1.96, 2), Note(1.96, 3), Note(2.10, 3),
+        Note(2.46, 4, "flick", direction=1), Note(2.67, 3, "flick", direction=-1),
+        Note(3.07, 0), Note(3.07, 1),
+    ), lane_count=MOBILE_LANE_COUNT),
+}
+
+
+def mobile_chart(rng, bpm, stage=3, phrases=5):
+    beat = 60. / bpm
+    notes = []
+    start = .60
+    bank = int(rng.integers(2))
+    for index in range(phrases):
+        if index == 1 or (index > 1 and rng.random() < .79):
+            bank = 1 - bank
+        edge = 4 if bank else 0
+        a, b, c = map(int, rng.permutation((1, 2, 3)))
+        turnaround = (.24 + .10 * float(rng.random())) * beat
+        notes += [Note(start, edge), Note(start + turnaround, a), Note(start + turnaround, b)]
+        last = start + (.67 + .14 * float(rng.random())) * beat
+        kind = str(rng.choice(("tap", "hold") if stage == 2 else ("tap", "hold", "flick")))
+        lane = c if rng.random() < .5 else edge
+        if kind == "hold":
+            duration = .67 * beat
+            notes += [Note(last, lane, kind, duration), Note(last + .39 * beat, a)]
+            tail = last + duration
+        elif kind == "flick":
+            notes += [Note(last, lane, kind, direction=int(rng.choice((-1, 1))))]
+            tail = last + .14
+        else:
+            notes += [Note(last, lane), Note(last, b)]
+            tail = last + .035
+        start = tail + max(.167, (.52 + .17 * float(rng.random())) * beat)
+    return Chart(f"Five-lane Mix {bpm} BPM", tuple(notes), bpm, MOBILE_LANE_COUNT)

@@ -7,11 +7,13 @@ import numpy as np
 
 from .experiments.parallel_feedback import ParallelFlickControl
 from .judge import FLICK_DISTANCE, HIT_WINDOW, Judge
-from .model import DT, FINGERS, LANE_WIDTH, PANEL_BIT, WRIST_JOINT, make_model
+from .model import (DT, FINGERS, LANE_WIDTH, MOBILE_LANE_COUNT, PANEL_BIT, SLIDE_ACTUATOR,
+                    SLIDE_JOINT, SLIDE_POSITIONS, WRIST_JOINT, make_model)
 
 
 CONTROL_INTERVAL = .004
 LOOKAHEAD = .20
+MOBILE_LOOKAHEAD = .28
 CONTACT_FORCE = .010
 EARLY_SLIDE_SAMPLE = .020
 REST = np.array((0., .22, .28))
@@ -45,6 +47,9 @@ class Observation:
     prior_notes: tuple = (None,) * 4
     flick_travel_time: np.ndarray | None = None
     early_slide_y: np.ndarray | None = None
+    slide_x: float = 0.
+    slide_rate: float = 0.
+    slide_target: float = 0.
 
 
 class FingerPolicy:
@@ -319,14 +324,21 @@ class FingerPolicy:
 
 
 class Game:
-    def __init__(self):
-        self.model = make_model()
+    def __init__(self, lane_count=4):
+        self.lane_count = lane_count
+        self.mobile = lane_count == MOBILE_LANE_COUNT
+        self.model = make_model(lane_count)
         self.data = mujoco.MjData(self.model)
         wrist = self.model.joint(WRIST_JOINT)
         self.wrist_qpos = int(wrist.qposadr[0])
         self.wrist_dof = int(wrist.dofadr[0])
         self.finger_qpos = slice(self.wrist_qpos + 1, None)
         self.finger_qvel = slice(self.wrist_dof + 1, None)
+        if self.mobile:
+            slide = self.model.joint(SLIDE_JOINT)
+            self.slide_qpos = int(slide.qposadr[0])
+            self.slide_dof = int(slide.dofadr[0])
+            self.slide_actuator = self.model.actuator(SLIDE_ACTUATOR).id
         self.panel = self.model.geom("touchscreen").id
         self.tips = {self.model.geom(f"{finger}_tip").id: i for i, finger in enumerate(FINGERS)}
         self.pads = [self.model.site(f"{finger}_pad").id for finger in FINGERS]
@@ -334,10 +346,15 @@ class Game:
         self.control_steps = round(CONTROL_INTERVAL / DT)
 
     def reset(self, chart, *, contact=True):
+        if chart.lane_count != self.lane_count:
+            raise ValueError("Chart and touchscreen must have the same number of lanes.")
         self.model.geom_conaffinity[self.panel] = PANEL_BIT if contact else 0
         mujoco.mj_resetData(self.model, self.data)
         self.data.qpos[self.finger_qpos] = np.tile((0., REST[1], REST[2]/2, REST[2]/2), 4)
-        self.data.ctrl[:] = np.tile(REST, 4)
+        self.data.ctrl[:12] = np.tile(REST, 4)
+        if self.mobile:
+            self.data.qpos[self.slide_qpos] = self.data.ctrl[self.slide_actuator] = SLIDE_POSITIONS[0]
+            self.slide_min = self.slide_max = SLIDE_POSITIONS[0]
         mujoco.mj_forward(self.model, self.data)
         self.chart = chart
         self.judge = Judge(chart)
@@ -349,8 +366,8 @@ class Game:
         self.contact_y_bounds = np.zeros((4, 2))
         self.flick_travel_time = np.full((4, 2), np.inf)
         self.early_slide_y = np.full(4, np.nan)
-        self.notes = tuple(tuple(note for note in chart.notes if note.lane == lane) for lane in range(4))
-        self.cursors = [0] * 4
+        self.notes = tuple(tuple(note for note in chart.notes if note.lane == lane) for lane in range(self.lane_count))
+        self.cursors = [0] * self.lane_count
         self.wrist_min = self.wrist_max = self.wrist_pitch
 
     @property
@@ -369,6 +386,7 @@ class Game:
         preview = []
         prior = []
         time = self.data.time
+        lookahead = MOBILE_LOOKAHEAD if self.mobile else LOOKAHEAD
         for lane, notes in enumerate(self.notes):
             index = self.cursors[lane]
             while index < len(notes) and notes[index].end + .16 < time:
@@ -377,7 +395,7 @@ class Game:
             prior.append(notes[index - 1] if index else None)
             visible = []
             for note in notes[index:index+3]:
-                if note.time > time + LOOKAHEAD:
+                if note.time > time + lookahead:
                     break
                 visible.append(note)
             preview.append(tuple(visible))
@@ -385,7 +403,10 @@ class Game:
                            self.data.qvel[self.finger_qvel].reshape(4, 4), self.lanes,
                            tuple(preview), self.wrist_pitch, float(self.data.qvel[self.wrist_dof]),
                            self.contact_start, self.contact_lane, self.contact_start_y, self.contact_y_bounds,
-                           tuple(prior), self.flick_travel_time, self.early_slide_y)
+                           tuple(prior), self.flick_travel_time, self.early_slide_y,
+                           float(self.data.qpos[self.slide_qpos]) if self.mobile else 0.,
+                           float(self.data.qvel[self.slide_dof]) if self.mobile else 0.,
+                           float(self.data.ctrl[self.slide_actuator]) if self.mobile else 0.)
 
     def contacts(self):
         lanes = [-1] * 4
@@ -405,8 +426,8 @@ class Game:
             continuing = self.lanes[finger] >= 0 and contact.dist <= 0
             if (loaded or continuing) and (lanes[finger] < 0 or force > best[finger]):
                 # Lanes run left to right on the paddle from the index tip.
-                lane = int((2 * LANE_WIDTH - contact.pos[0]) / LANE_WIDTH)
-                lanes[finger] = max(0, min(lane, 3))
+                lane = int((self.lane_count / 2 * LANE_WIDTH - contact.pos[0]) / LANE_WIDTH)
+                lanes[finger] = max(0, min(lane, self.lane_count - 1))
                 best[finger] = force
         return tuple(lanes)
 
@@ -421,6 +442,10 @@ class Game:
         pitch = self.wrist_pitch
         self.wrist_min = min(self.wrist_min, pitch)
         self.wrist_max = max(self.wrist_max, pitch)
+        if self.mobile:
+            position = float(self.data.qpos[self.slide_qpos])
+            self.slide_min = min(self.slide_min, position)
+            self.slide_max = max(self.slide_max, position)
         previous, self.lanes = self.lanes, self.contacts()
         # Contact geometry and sites are from the state used to integrate this step.
         pad_y = self.data.site_xpos[self.pads, 1]

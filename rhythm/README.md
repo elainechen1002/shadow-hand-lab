@@ -1,6 +1,6 @@
 # Touch Circuit
 
-The Shadow Hand plays four lanes on a fixed touchscreen. The hand reuses the repository's Menagerie meshes, distal collision shapes, finger joints, and coupled tendons. The forearm stays mounted and the wrist pitches passively within ±5° joint limits with a return spring and damping. The thumb and little-finger metacarpal stay parked. The policy drives 12 finger actuator targets and compensates for wrist pitch through proximal finger flexion.
+The Shadow Hand plays five tiles on a fixed touchscreen by sliding its forearm sideways. Each of the two hand positions covers four adjacent tiles. The hand reuses the repository's Menagerie meshes, distal collision shapes, finger joints, and coupled tendons. The wrist pitches passively within ±5° joint limits with a return spring and damping. The policy drives the lateral slide and 12 finger actuators. Four-lane charts use the original fixed mount.
 
 ## Run locally
 
@@ -8,6 +8,25 @@ Use the project's Python 3.12 virtual environment and install the root `requirem
 
 ```sh
 .venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m rhythm.demo
+.venv/bin/python -m rhythm.demo --chart five-lane --bpm 185 --seed 77
+.venv/bin/python -m rhythm.demo --chart relay --bpm 185 --seed 81
+```
+
+### Five-lane training and verification
+
+The default **Crossfade** chart uses all five tiles, with chords, a hold, repeated taps, and flicks. The packaged [moving-hand checkpoint](checkpoint_mobile.json) hit 15/15. With the slide parked it hit 12/15 and could no longer reach Tile 1. With panel contact disabled it continued moving and scored 0/15.
+
+On 48 new five-lane charts at 100, 145, and 185 BPM, the released checkpoint hit 931/932 notes with four extras, zero broken holds, and 2.020 ms mean timing error. It hit 928/932 with seven extras and zero broken holds under a higher-friction, softer-wrist setting. The warm-start finger weights with the initial slide settings hit 928 and 929 on the same two tests. [Saved metrics](experiments/mobile_results.json)
+
+```sh
+.venv/bin/python -m rhythm.mobile_evaluate --checkpoint rhythm/checkpoint_mobile.json --per-tempo 8 --perturb
+.venv/bin/python -m rhythm.train --suite mobile --seed 24509 --iterations 8 --population 12 --cases 10 --tempos 106 126 156 174 196 --profile rhythm/experiments/mobile_profile.json --motion-bounds rhythm/experiments/mobile_motion_bounds.json --domain rhythm/experiments/training_domain_randomized.json --warm-start rhythm/checkpoint_precision.json --state rhythm/experiments/runs/mobile-retrain/search_state.json --output rhythm/experiments/runs/mobile-retrain/checkpoint.json
+```
+
+### Four-lane replays
+
+```sh
 .venv/bin/python -m rhythm.demo --chart signature --speed 0.5
 .venv/bin/python -m rhythm.demo --chart signature --checkpoint rhythm/checkpoint_trained.json
 .venv/bin/python -m rhythm.demo --chart generated --bpm 185 --checkpoint rhythm/checkpoint_trained.json

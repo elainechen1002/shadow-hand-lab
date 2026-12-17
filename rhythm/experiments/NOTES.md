@@ -867,3 +867,33 @@ The optional `rhythm/checkpoint_precision.json` uses the validated 1.10 rad glob
 On the last independent bank, the earlier controller scored 5,181/5,697, the globally shorter pose scored 5,409, the hold-specific pose scored 5,301 and its feedback variant scored 5,317. The global pose reduced extras 47 → 46 and broken holds 12 → 11. At 0.25 ms with grippy/soft mechanics it scored 1,748/1,899 versus 1,638, with five versus six broken holds. Its nominal timing MAE rose from 3.947 to 4.140 ms on that bank. The delay feedback helped its own narrow control but did not beat the global pose. Keep the global pose in the precision replay and preserve the earlier trained checkpoint and all tested variants.
 
 The precision replay scored 20/20 at 185 BPM and 0.25 ms on chart 16938500, with zero extra touches and broken holds. The earlier trained checkpoint scored 15/20. The signature and physical controls passed at all three resolutions, and the original judge and scene XML assembly are unchanged.
+
+## Five-lane moving-hand training
+
+Crossfade uses five physical tiles. The four fingertips share a translating forearm carriage. Its two targets are ±11 mm from center, so each stance covers four adjacent tiles. The visible chart and finger state choose when to shift. Fingertips lift before the slide command and the controller waits for measured position and speed before pressing again. The wrist pitch is passive.
+
+The warm-start controller scored 15/15 on Crossfade. Train three independent searches from the earlier finger weights. Cross-entropy policy search learns ten finger timing and feedback weights along with four movement settings. Each candidate runs actual contact-scored episodes. The chart generator varies lane transitions, chords, taps, holds, and both flick directions. Physics sampling varies friction and passive wrist stiffness on some training trials.
+
+```sh
+for seed in 24041 24137 24509; do
+  run="rhythm/experiments/runs/mobile-train-$seed"
+  mkdir -p "$run"
+  .venv/bin/python -u -m rhythm.train --suite mobile --seed "$seed" --iterations 8 --population 12 --cases 10 --tempos 106 126 156 174 196 --profile rhythm/experiments/mobile_profile.json --motion-bounds rhythm/experiments/mobile_motion_bounds.json --domain rhythm/experiments/training_domain_randomized.json --warm-start rhythm/checkpoint_precision.json --state "$run/search_state.json" --output "$run/checkpoint.json" | tee -a "$run/train.log"
+done
+```
+
+### Five-lane held-out evaluation started
+
+Training completed 1,148, 1,190, and 1,127 rollouts for seeds 24041, 24137, and 24509. Crossfade was an eligibility gate during checkpoint selection. Evaluate on new seeds for the familiar mix and an independent Outer Relay chart generator. Compare both against the calibrated script and the original finger-policy warm start, and check whether a parked slide or disabled contact prevents outer-tile scoring. The high-friction soft-wrist condition is held out.
+
+```sh
+.venv/bin/python -u -m rhythm.mobile_evaluate --checkpoint rhythm/experiments/runs/mobile-train-24041/checkpoint.json --checkpoint rhythm/experiments/runs/mobile-train-24137/checkpoint.json --checkpoint rhythm/experiments/runs/mobile-train-24509/checkpoint.json --per-tempo 8 --perturb --output rhythm/experiments/runs/mobile-first-confirm/results.json
+```
+
+### Five-lane confirmation completed
+
+The validation-selected seed 24509 scored 931/932 on nominal charts and 928/932 under higher friction and softer wrist mechanics. Timing MAE was 2.020 and 2.201 ms, with four and seven extra touches and zero broken holds. The warm start scored 928 and 929 with 2.853 and 3.033 ms timing error. The selected controller completed 220 measured carriage crossings per condition, and no shift command began with a loaded fingertip. The other two training seeds scored 929 and 931 under nominal conditions, and 921 and 927 under the perturbation. All three reached every tile on Crossfade, hit 15/15, scored 12/15 with the slide parked, and scored 0/15 with contact disabled. The original four-lane control checks passed.
+
+### Rapid shift baseline
+
+The first packaged policy hit 18/18 on consecutive opposite-edge taps spaced at 140 ms. At 130 ms it hit 17/18, and at 120 ms it hit 10/18. At 110 ms it recovered 16/18 with 23.4 ms mean timing error, which shows the failure depends on control phase as well as the average movement time. Use this sweep to guide a closer look at how long the controller waits after a successful tap.

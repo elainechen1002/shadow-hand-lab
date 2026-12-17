@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import mujoco
 import numpy as np
 
-from .model import WRIST_JOINT
+from .model import ACTUATORS, WRIST_JOINT
 
 
 SOLVERS = {name: mujoco.mjtSolver.__members__[f"mjSOL_{name.upper()}"] for name in ("newton", "cg", "pgs")}
@@ -52,8 +52,9 @@ class Dynamics:
         self.geoms = [game.panel, *sorted(game.tips)]
         # Both surfaces determine the effective friction at equal priority.
         self.friction = self.model.geom_friction[self.geoms, 0].copy()
-        self.finger_gain = self.model.actuator_gainprm[:, 0].copy()
-        self.finger_bias = self.model.actuator_biasprm[:, 1:3].copy()
+        self.fingers = [self.model.actuator(name).id for name in ACTUATORS]
+        self.finger_gain = self.model.actuator_gainprm[self.fingers, 0].copy()
+        self.finger_bias = self.model.actuator_biasprm[self.fingers, 1:3].copy()
         self.control_steps = game.control_steps
         self.timestep = self.model.opt.timestep
         self.mount = self.model.body("rh_forearm")
@@ -67,9 +68,9 @@ class Dynamics:
         self.wrist.stiffness[0] = self.stiffness * scale
         self.model.dof_damping[self.dof] = self.damping * np.sqrt(scale)
         self.model.qpos_spring[self.qpos] = self.rest / scale
-        self.model.actuator_gainprm[:, 0] = self.finger_gain * factors.finger_gain
-        self.model.actuator_biasprm[:, 1] = self.finger_bias[:, 0] * factors.finger_gain
-        self.model.actuator_biasprm[:, 2] = self.finger_bias[:, 1] * np.sqrt(factors.finger_gain)
+        self.model.actuator_gainprm[self.fingers, 0] = self.finger_gain * factors.finger_gain
+        self.model.actuator_biasprm[self.fingers, 1] = self.finger_bias[:, 0] * factors.finger_gain
+        self.model.actuator_biasprm[self.fingers, 2] = self.finger_bias[:, 1] * np.sqrt(factors.finger_gain)
         self.mount.pos[2] = self.mount_height + factors.hand_height_m
         timestep = factors.timestep_s or self.timestep
         self.model.opt.timestep = timestep

@@ -66,7 +66,7 @@ class Judge:
         self.pending = set(range(len(chart.notes)))
         self.tracking = {}
         self.by_lane = tuple(tuple(i for i, note in enumerate(chart.notes) if note.lane == lane)
-                             for lane in range(4))
+                             for lane in range(chart.lane_count))
         self.touches = []
         self.results = []
 

@@ -20,6 +20,12 @@ MOBILE_STAGES = {
         Note(1.68, 1), Note(1.68, 4),
         Note(1.90, 0), Note(1.90, 4), Note(2.15, 2),
     ), lane_count=MOBILE_LANE_COUNT),
+    "span": Chart("Held Reach", (
+        Note(.60, 0, "hold", .46), Note(.67, 2), Note(.72, 3), Note(.72, 4), Note(.90, 4),
+        Note(1.38, 4, "hold", .44), Note(1.38, 0), Note(1.49, 1), Note(1.53, 0), Note(1.69, 1),
+        Note(2.13, 0, "hold", .30), Note(2.19, 4, "hold", .39), Note(2.35, 2),
+        Note(2.82, 3), Note(2.82, 4),
+    ), lane_count=MOBILE_LANE_COUNT),
 }
 
 QUARTET_LANES = tuple(tuple(lane for lane in range(MOBILE_LANE_COUNT) if lane != missing)

@@ -14,6 +14,7 @@ from .model import (DT, FINGERS, LANE_WIDTH, MOBILE_LANE_COUNT, PANEL_BIT, SLIDE
 CONTROL_INTERVAL = .004
 LOOKAHEAD = .20
 MOBILE_LOOKAHEAD = .28
+MOBILE_ROUTING_LOOKAHEAD = .65
 CONTACT_FORCE = .010
 EARLY_SLIDE_SAMPLE = .020
 REST = np.array((0., .22, .28))
@@ -50,6 +51,7 @@ class Observation:
     slide_x: float = 0.
     slide_rate: float = 0.
     slide_target: float = 0.
+    routing_preview: tuple | None = None
 
 
 class FingerPolicy:
@@ -135,7 +137,8 @@ class FingerPolicy:
         switches = {"hold_preload_away_only": "hold_preload_away_only",
                     "flick_retract_during_two_holds": "flick_retract_during_two_holds",
                     "parallel_away_requires_hold": "parallel_away_requires_hold"}
-        allowed = ({"toward_min_s", "toward_range_s", "flick_release_m", "flick_retract_rad", "slow_away_threshold_m"}
+        allowed = ({"toward_min_s", "toward_range_s", "flick_release_m", "flick_retract_rad",
+                    "slow_away_threshold_m", "away_prep_flexion_rad"}
                    | switches.keys() | tendons.keys() | timings.keys() | adjustments.keys())
         if motion.keys() - allowed:
             raise ValueError(f"Unknown motion settings: {motion}")
@@ -157,6 +160,12 @@ class FingerPolicy:
                 pose = default.copy()
                 pose[2] = value
                 setattr(self, attribute, pose)
+        if "away_prep_flexion_rad" in motion:
+            value = motion["away_prep_flexion_rad"]
+            if not -.25 <= value <= REST[1]:
+                raise ValueError("Away preparation flexion must be within the extension range.")
+            self.away_prep = self.away_prep.copy()
+            self.away_prep[1] = value
         for key, attribute in timings.items():
             if key in motion:
                 value = motion[key]
@@ -389,6 +398,7 @@ class Game:
 
     def observe(self):
         preview = []
+        routing = [] if self.mobile else None
         prior = []
         time = self.data.time
         lookahead = MOBILE_LOOKAHEAD if self.mobile else LOOKAHEAD
@@ -404,6 +414,9 @@ class Game:
                     break
                 visible.append(note)
             preview.append(tuple(visible))
+            if routing is not None:
+                routing.append(tuple(note for note in notes[index:index+8]
+                                     if note.time <= time + MOBILE_ROUTING_LOOKAHEAD))
         return Observation(time, self.data.qpos[self.finger_qpos].reshape(4, 4),
                            self.data.qvel[self.finger_qvel].reshape(4, 4), self.lanes,
                            tuple(preview), self.wrist_pitch, float(self.data.qvel[self.wrist_dof]),
@@ -411,7 +424,8 @@ class Game:
                            tuple(prior), self.flick_travel_time, self.early_slide_y,
                            float(self.data.qpos[self.slide_qpos]) if self.mobile else 0.,
                            float(self.data.qvel[self.slide_dof]) if self.mobile else 0.,
-                           float(self.data.ctrl[self.slide_actuator]) if self.mobile else 0.)
+                           float(self.data.ctrl[self.slide_actuator]) if self.mobile else 0.,
+                           tuple(routing) if routing is not None else None)
 
     def contacts(self):
         lanes = [-1] * 4

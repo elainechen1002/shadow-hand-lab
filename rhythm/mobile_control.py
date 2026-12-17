@@ -14,10 +14,12 @@ MOBILE_MOTION = {
     "settle_tolerance_m": .0032,
     "settle_speed_mps": .115,
     "shift_lift_rad": .040,
+    "hold_transfer_s": 0.,
 }
 MOBILE_SWITCHES = {
     "shift_after_tap": False, "recover_late_tap": False,
     "spread_outer_chords": False, "spread_center_chords": False,
+    "spread_outer_holds": False,
 }
 SPREAD_LANES = (0, 1, 3, 4)
 SPREAD_POSES = {
@@ -101,14 +103,27 @@ class MobilePolicy:
 
     def next_target(self, observation, edge):
         opposite = observation.preview[-1 if edge.lane == 0 else 0]
-        if self.switches["spread_outer_chords"] and edge.kind == "tap" and any(
+        outer_chord = self.switches["spread_outer_chords"] and edge.kind == "tap" and any(
             note.kind == "tap" and note.time == edge.time for note in opposite
-        ):
+        )
+        overlap = None
+        preview = observation.preview
+        if self.switches["spread_outer_holds"]:
+            transfer = self.motion["hold_transfer_s"]
+            if transfer and observation.routing_preview is not None:
+                preview = observation.routing_preview
+            across = preview[-1 if edge.lane == 0 else 0]
+            overlap = next((note for note in across if (edge.kind == "hold" or note.kind == "hold")
+                            and max(note.time, edge.time) - min(note.end, edge.end) <= transfer), None)
+        if outer_chord or overlap is not None:
             if self.switches["spread_center_chords"]:
-                chord = {lane for lane, pending in enumerate(observation.preview)
-                         if any(note.kind == "tap" and note.time == edge.time for note in pending)}
+                start, end = edge.time, edge.end
+                if overlap is not None:
+                    start, end = min(start, overlap.time), max(end, overlap.end)
+                required = {lane for lane, pending in enumerate(preview)
+                            if any(start <= note.time <= end for note in pending)}
                 for candidate in (self.spread_lanes, *SPREAD_POSES):
-                    if chord.issubset(candidate):
+                    if required.issubset(candidate):
                         return 0., candidate
             return 0., SPREAD_LANES
         return SLIDE_POSITIONS[int(edge.lane != 0)], self.spread_lanes
@@ -136,7 +151,7 @@ class MobilePolicy:
         if (abs(observation.slide_x - target) > self.motion["settle_tolerance_m"]
                 or abs(observation.slide_rate) > self.motion["settle_speed_mps"]):
             return self.lifting(target)
-        if (target == 0. and self.spread_lanes != SPREAD_LANES
+        if (target == 0. and self.spread_lanes != SPREAD_LANES and observation.time < self.last_shift + .065
                 and np.max(np.abs(observation.position[:, 0] - SPREAD_POSES[self.spread_lanes])) > .055):
             return self.lifting(target)
         if self.move:

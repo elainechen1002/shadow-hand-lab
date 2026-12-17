@@ -75,3 +75,49 @@ def quartet_chart(rng, bpm, phrases=3):
             time += max(.150, float(rng.uniform(.50, .73)) * beat)
         time += .075
     return Chart("Four Across Variations", tuple(notes), bpm, MOBILE_LANE_COUNT)
+
+
+def span_chart(rng, bpm, phrases=5):
+    beat = 60. / bpm
+    time = .60
+    bank = int(rng.integers(2))
+    notes = []
+    for _ in range(phrases):
+        edge = 4 if bank else 0
+        opposite = 4 - edge
+        tap = time + float(rng.choice((0., .075, .115, .155)))
+        kind = str(rng.choice(("tap", "hold")))
+        hold = max(.28, beat * float(rng.uniform(.75, 1.0)))
+        overlap = max(.16, .59 * beat) if kind == "hold" else 0.
+        inner = int(rng.integers(1, 4))
+        notes.extend((Note(time, edge, "hold", hold), Note(tap, opposite, kind, overlap)))
+        notes.append(Note(tap + .070, inner))
+        if kind == "tap":
+            notes.append(Note(tap + .120, opposite))
+        tail = max(time + hold, tap + max(overlap, .120))
+        after = tail + max(.155, .36 * beat)
+        notes.extend((Note(after, opposite), Note(after, 2)))
+        time = after + max(.155, .36 * beat)
+        bank = 1 - bank
+    return Chart("Held Reach Variations", tuple(notes), bpm, MOBILE_LANE_COUNT)
+
+
+def transfer_chart(rng, bpm, phrases=6):
+    beat = 60. / bpm
+    time = .60
+    notes = []
+    for _ in range(phrases):
+        edge = 4 * int(rng.integers(2))
+        inner = int(rng.integers(1, 4))
+        duration = float(rng.uniform(.68, .95)) * beat
+        gap = float(rng.uniform(.030, .155))
+        if rng.random() < .5:
+            start = time + gap
+            notes.extend((Note(time, edge), Note(start, 4 - edge, "hold", duration), Note(start + .085, inner)))
+            tail = start + duration
+        else:
+            tap = time + duration + gap
+            notes.extend((Note(time, edge, "hold", duration), Note(tap, 4 - edge), Note(tap, inner)))
+            tail = tap + .040
+        time = tail + max(.178, .45 * beat)
+    return Chart("Quick Release", tuple(notes), bpm, MOBILE_LANE_COUNT)

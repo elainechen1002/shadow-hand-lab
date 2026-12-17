@@ -15,7 +15,7 @@ from .charts import STAGES, TRAIN_TEMPOS, generated_chart
 from .dynamics import Dynamics, Factors
 from .mobile_charts import MOBILE_STAGES, mobile_chart
 from .mobile_control import MobilePolicy
-from .mobile_holdout import sprint_chart
+from .mobile_holdout import relay_chart, sprint_chart
 from .model import MOBILE_LANE_COUNT
 from .motion_search import MotionSearch
 from .play import FingerPolicy, Game, PARAMETERS
@@ -42,15 +42,18 @@ def save(path, record):
     temporary.replace(path)
 
 
-def batch(rng, cases, stage, suite="standard", tempos=TRAIN_TEMPOS, mobile_sprints=None):
+def batch(rng, cases, stage, suite="standard", tempos=TRAIN_TEMPOS, mobile_sprints=None, mobile_relays=False):
     if suite == "mobile":
-        if mobile_sprints is not None:
+        if mobile_sprints is not None or mobile_relays:
             charts = []
             for case in range(cases):
                 bpm = int(rng.choice(tempos))
                 chart_rng = np.random.default_rng(int(rng.integers(2**32)))
-                if mobile_sprints and stage == 3 and case % 2:
+                family = case % (3 if mobile_relays else 2)
+                if mobile_sprints and stage == 3 and family == 1:
                     charts.append(sprint_chart(chart_rng, bpm, phrases=2))
+                elif mobile_relays and stage == 3 and family == 2:
+                    charts.append(relay_chart(chart_rng, bpm, phrases=4))
                 else:
                     charts.append(mobile_chart(chart_rng, bpm, stage, phrases=4))
             return tuple(charts)
@@ -82,12 +85,12 @@ def batch(rng, cases, stage, suite="standard", tempos=TRAIN_TEMPOS, mobile_sprin
 
 def train(seed, iterations, population, cases, *, motion=None, state_path=None,
           suite="standard", start_weights=None, tempos=TRAIN_TEMPOS, domain=None, motion_bounds=None,
-          mobile_sprints=False, mobile_validation_sprints=False):
+          mobile_sprints=False, mobile_validation_sprints=False, mobile_relays=False):
     motion = {} if motion is None else motion
     rng = np.random.default_rng(seed)
     combined_validation = mobile_sprints or mobile_validation_sprints
     validation = batch(np.random.default_rng(seed + 1_000_000), max(8, 2*cases), 3, suite, tempos,
-                       mobile_sprints=True if combined_validation else None)
+                       mobile_sprints=True if combined_validation else None, mobile_relays=mobile_relays)
     mobile = suite == "mobile"
     game = Game(MOBILE_LANE_COUNT if mobile else 4)
     policy_type = MobilePolicy if mobile else FingerPolicy
@@ -121,9 +124,9 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
         extra_sources.append(source_dir / "experiments" / "challenge_charts.py")
     if mobile:
         extra_sources.extend(source_dir / name for name in ("mobile_charts.py", "mobile_control.py"))
-        if combined_validation:
+        if combined_validation or mobile_relays:
             extra_sources.append(source_dir / "mobile_holdout.py")
-        config.update(mobile_sprints=mobile_sprints, mobile_validation_sprints=combined_validation)
+        config.update(mobile_sprints=mobile_sprints, mobile_validation_sprints=combined_validation, mobile_relays=mobile_relays)
     if search:
         config["motion_bounds"] = {name: list(bounds) for name, bounds in motion_bounds.items()}
         extra_sources.append(source_dir / "motion_search.py")
@@ -174,7 +177,8 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
 
     for iteration in range(len(log), iterations):
         stage = 2 if iteration < max(1, iterations // 3) else 3
-        charts = batch(rng, cases, stage, suite, tempos, mobile_sprints=mobile_sprints if combined_validation else None)
+        charts = batch(rng, cases, stage, suite, tempos,
+                       mobile_sprints=mobile_sprints if combined_validation else None, mobile_relays=mobile_relays)
         factors = domain.sample(len(charts), seed, iteration) if domain else None
         sample = np.clip(rng.normal(center, spread, size=(population-3, len(center))), -1, 1)
         candidates = np.vstack((center, champions[-1], initial, sample))
@@ -237,7 +241,7 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
     if search:
         record["motion_bounds"] = config["motion_bounds"]
     if mobile:
-        record.update(mobile_sprints=mobile_sprints, mobile_validation_sprints=combined_validation)
+        record.update(mobile_sprints=mobile_sprints, mobile_validation_sprints=combined_validation, mobile_relays=mobile_relays)
     return record
 
 
@@ -258,6 +262,7 @@ def main():
     parser.add_argument("--mobile-sprints", action="store_true", help="Train on fast alternating five-lane patterns")
     parser.add_argument("--mobile-validation-sprints", action="store_true",
                         help="Use the same sprint validation bank for a control without sprint training")
+    parser.add_argument("--mobile-relays", action="store_true", help="Include Outer Relay charts in training and validation")
     parser.add_argument("--warm-start", type=Path, help="Seed the search with the learned weights from this checkpoint")
     args = parser.parse_args()
     if args.output is None:
@@ -266,8 +271,8 @@ def main():
         parser.error("Use a seed in [0, 900000), at least two iterations, five candidates, and one chart.")
     if any(bpm <= 0 for bpm in args.tempos):
         parser.error("Training tempos must be positive.")
-    if (args.mobile_sprints or args.mobile_validation_sprints) and args.suite != "mobile":
-        parser.error("Sprint training and validation require --suite mobile.")
+    if (args.mobile_sprints or args.mobile_validation_sprints or args.mobile_relays) and args.suite != "mobile":
+        parser.error("Five-lane chart families require --suite mobile.")
     motion = json.loads(args.profile.read_text()) if args.profile else {}
     domain = Domain(**json.loads(args.domain.read_text())) if args.domain else None
     bounds = json.loads(args.motion_bounds.read_text()) if args.motion_bounds else None
@@ -277,7 +282,8 @@ def main():
         start_weights = [checkpoint["parameters"][name] for name in PARAMETERS]
     record = train(args.seed, args.iterations, args.population, args.cases, motion=motion, state_path=args.state,
                    suite=args.suite, start_weights=start_weights, tempos=args.tempos, domain=domain, motion_bounds=bounds,
-                   mobile_sprints=args.mobile_sprints, mobile_validation_sprints=args.mobile_validation_sprints)
+                   mobile_sprints=args.mobile_sprints, mobile_validation_sprints=args.mobile_validation_sprints,
+                   mobile_relays=args.mobile_relays)
     record["command"] = shlex.join([sys.executable, "-m", "rhythm.train", *sys.argv[1:]])
     save(args.output, record)
     print(f"Saved {args.output} after {record['episodes']} rollouts")

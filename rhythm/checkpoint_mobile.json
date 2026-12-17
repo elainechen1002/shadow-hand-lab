@@ -900,12 +900,15 @@
     "parallel_away_stagger_s": 0.024,
     "parallel_away_requires_hold": true,
     "shift_lead_s": 0.16210525303353868,
-    "settle_tolerance_m": 0.0035879788350413008,
-    "settle_speed_mps": 0.12762259899574013,
+    "settle_tolerance_m": 0.004,
+    "settle_speed_mps": 0.19,
     "shift_lift_rad": 0.058738455567979936,
     "shift_after_tap": true,
     "spread_outer_chords": true,
-    "spread_center_chords": true
+    "spread_center_chords": true,
+    "toward_contact_pressure_rad": 0.038,
+    "spread_outer_holds": true,
+    "hold_transfer_s": 0.075
   },
   "suite": "mobile",
   "tempos": [

@@ -21,14 +21,16 @@ from .evaluate import flick_failure, require
 from .experiments.mechanics_bank import load_journal
 from .mobile_charts import MOBILE_STAGES, mobile_chart
 from .mobile_control import MobilePolicy
-from .mobile_holdout import quartet_chart, relay_chart, sprint_chart, wide_chart
+from .mobile_holdout import quartet_chart, relay_chart, span_chart, sprint_chart, transfer_chart, wide_chart
 from .model import FINGERS, MOBILE_LANE_COUNT, SLIDE_LIMIT
 from .play import Game, PARAMETERS, SCRIPT_WEIGHTS
 from .train import MOBILE_CHECKPOINT, load_policy, save
 
 
 TEST_SEED = 3_104_600
-GENERATORS = {chart.__name__: chart for chart in (mobile_chart, relay_chart, sprint_chart, wide_chart, quartet_chart)}
+GENERATORS = {chart.__name__: chart for chart in (
+    mobile_chart, relay_chart, sprint_chart, wide_chart, quartet_chart, span_chart, transfer_chart,
+)}
 
 
 def measure(game, chart, policy, *, contact=True):
@@ -104,7 +106,7 @@ def summarize(rows):
 
 
 class Bench:
-    def __init__(self, paths, names, conditions):
+    def __init__(self, paths, names, conditions, motion_matched_script):
         self.game = Game(MOBILE_LANE_COUNT)
         self.dynamics = Dynamics(self.game)
         self.conditions = conditions
@@ -113,6 +115,9 @@ class Bench:
         self.policies = {"scripted": MobilePolicy(SCRIPT_WEIGHTS),
                          "warm": MobilePolicy(warm_weights).configure_flicks(source["motion"])}
         self.policies.update({name: load_policy(path) for name, path in zip(names, paths, strict=True)})
+        if motion_matched_script:
+            motion = json.loads(paths[0].read_text())["motion"]
+            self.policies["script_matched"] = MobilePolicy(SCRIPT_WEIGHTS).configure_flicks(motion)
 
     def trial(self, case):
         condition, family, bpm, seed = case
@@ -127,9 +132,9 @@ class Bench:
 worker_bench = None
 
 
-def init_worker(paths, names, conditions):
+def init_worker(paths, names, conditions, motion_matched_script):
     global worker_bench
-    worker_bench = Bench(paths, names, conditions)
+    worker_bench = Bench(paths, names, conditions, motion_matched_script)
 
 
 def trial_worker(case):
@@ -148,6 +153,7 @@ def run_bank(bench, paths, names, generators, args):
     sources.extend(Path(__file__).with_name("experiments") / f"{name}.py"
                    for name in ("parallel_feedback", "mechanics_bank"))
     config = {"cases": [list(case) for case in cases], "conditions": {k: asdict(v) for k, v in conditions.items()},
+              "motion_matched_script": args.motion_matched_script,
               "checkpoint_sha256": [sha256(path.read_bytes()).hexdigest() for path in paths],
               "warm_sha256": sha256(Path(__file__).with_name("checkpoint_precision.json").read_bytes()).hexdigest(),
               "sources": {path.name: sha256(path.read_bytes()).hexdigest() for path in sources},
@@ -175,7 +181,7 @@ def run_bank(bench, paths, names, generators, args):
         print(f"Saved {len(completed)}/{len(cases)} matched charts", flush=True)
         if args.workers > 1 and pending:
             workers = stack.enter_context(ProcessPoolExecutor(max_workers=args.workers, initializer=init_worker,
-                                                              initargs=(paths, names, conditions)))
+                                                              initargs=(paths, names, conditions, args.motion_matched_script)))
             results = workers.map(trial_worker, pending)
         else:
             results = map(bench.trial, pending)
@@ -199,12 +205,18 @@ def main():
     parser.add_argument("--sprint", action="store_true", help="Include fast alternating outer-tile charts")
     parser.add_argument("--wide", action="store_true", help="Include simultaneous outer-tile tap charts")
     parser.add_argument("--quartets", action="store_true", help="Include four-note chords")
+    parser.add_argument("--span", action="store_true", help="Include holds with notes across the panel")
+    parser.add_argument("--transfer", action="store_true", help="Include fast transfers before and after holds")
+    parser.add_argument("--motion-matched-script", action="store_true",
+                        help="Run the scripted finger weights with the checkpoint's motion settings")
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.per_tempo < 1 or args.seed < 0 or args.workers < 1:
         parser.error("Use at least one chart per tempo, a nonnegative seed, and at least one worker.")
     paths = args.checkpoint or [MOBILE_CHECKPOINT]
+    if len(paths) != 1 and args.motion_matched_script:
+        parser.error("Compare scripted weights with one checkpoint at a time.")
     names = ["trained" if len(paths) == 1 else f"trained_{index + 1}" for index in range(len(paths))]
     conditions = {"nominal": Factors()}
     if args.perturb:
@@ -217,7 +229,7 @@ def main():
             conditions.update({name: Factors(**values) for name, values in custom.items()})
         except (OSError, ValueError, TypeError) as error:
             parser.error(str(error))
-    bench = Bench(paths, names, conditions)
+    bench = Bench(paths, names, conditions, args.motion_matched_script)
     policies = bench.policies
     controls = {}
     for name, path in zip(names, paths, strict=True):
@@ -247,6 +259,10 @@ def main():
             quartets = MOBILE_STAGES["quartets"]
             controls[name]["quartets"] = measure(bench.game, quartets, policy)
             controls[name]["quartets_contact_disabled"] = measure(bench.game, quartets, policy, contact=False)
+        if args.span:
+            span = MOBILE_STAGES["span"]
+            controls[name]["held_reach"] = measure(bench.game, span, policy)
+            controls[name]["held_reach_contact_disabled"] = measure(bench.game, span, policy, contact=False)
         print(f"{name} Crossfade {nominal['hits']}/{nominal['notes']}, parked {stationary['hits']}/{stationary['notes']}, "
               f"contact disabled {disabled['hits']}/{disabled['notes']}, range {nominal['slide_range_mm']} mm", flush=True)
 
@@ -257,6 +273,10 @@ def main():
         generators.append("wide_chart")
     if args.quartets:
         generators.append("quartet_chart")
+    if args.span:
+        generators.append("span_chart")
+    if args.transfer:
+        generators.append("transfer_chart")
     rows = run_bank(bench, paths, names, generators, args)
     report = {"seed_base": args.seed, "per_tempo": args.per_tempo, "controls": controls, "rows": rows}
     report["summary"] = {key: {policy: summarize([row for row in rows if row["condition"] == key and row["policy"] == policy])

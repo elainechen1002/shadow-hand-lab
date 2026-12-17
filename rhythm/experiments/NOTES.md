@@ -1016,3 +1016,93 @@ run=rhythm/experiments/runs/mobile-contact-confirm
   --mechanics rhythm/experiments/mobile_contact_mechanics.json --workers 6 --output "$run/results.json"
 .venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
 ```
+
+### Independent contact improvement and mechanics training started
+
+With the same chart seeds, the previous layout and controller hit 2,356/2,359 nominal, 2,341/2,359 grippy/soft, and 2,347/2,359 in grippy/soft quarter-step physics. Applying both gradual toward contact pressure and the wider carriage-settling window raised these to 2,358, 2,349, and 2,350. In aggregate it gained 13 hits, reduced extras from 19 to 16, and broke zero holds in both arms. Each individual change improved some conditions. The combined arm was strongest across all three. The grouping of quarters and the fingertip-only judge were held fixed.
+
+Start paired searches from the combined controller. Both sample the same mixture of five-lane, sprint, and relay charts, with the same friction and stiffness randomness and identical validation at three resolutions. Only one arm varies the training physics step. The search learns finger weights and carriage timing plus toward pressure and the away-flick initial tendon pose. It selects on validation and must still pass the full contact-scored Crossfade.
+
+```sh
+for mode in fixed varied; do
+  for seed in 41621 41717 41989; do
+    run="rhythm/experiments/runs/mobile-robust-$mode-$seed"
+    mkdir -p "$run"
+    .venv/bin/python -u -m rhythm.train --suite mobile --mobile-sprints --mobile-relays \
+      --seed "$seed" --iterations 7 --population 12 --cases 12 --tempos 104 126 154 174 198 216 \
+      --profile rhythm/experiments/mobile_robust_profile.json --motion-bounds rhythm/experiments/mobile_robust_bounds.json \
+      --domain "rhythm/experiments/mobile_robust_domain_$mode.json" \
+      --warm-start rhythm/experiments/runs/mobile-contact-candidates/pressure_and_settle.json \
+      --state "$run/search_state.json" --output "$run/checkpoint.json" | tee -a "$run/train.log"
+  done
+done
+```
+
+To resume a specific interrupted search after changing code, use `.venv/bin/python -m rhythm.experiments.resume "$run/source" rhythm.train` with that run's training arguments. Seed order, champion candidates and optimizer statistics are loaded from `search_state.json`.
+
+### Across-panel hold confirmation started
+
+A hold on one outer tile and notes on its opposite can use the same midline stance. The controller chooses the spread pose from the visible overlap before making the hold contact. The first attempt broke holds when sustained contact pushed the abduction angle away from its no-load target. The angle is now checked only during the initial transition, before a finger needs to hold. Held Reach then scored 15/15 from nominal through grippy/soft quarter-step physics, with no extras or broken holds. On three development seeds per tempo it improved from 177/249 to 249/249 in both nominal and grippy/soft physics. Compare on independent hold-span charts with staggered and simultaneous contacts as well as the earlier chart families.
+
+```sh
+run=rhythm/experiments/runs/mobile-span-probe
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-contact-candidates/pressure_and_settle.json \
+  --checkpoint "$run/hold.json" --seed 11649300 --per-tempo 8 \
+  --perturb --sprint --wide --quartets --span --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Paired mechanics-training confirmation started
+
+All six runs reached their seven iterations with 1,182–1,207 simulations each. At identical validation settings the fixed-step search improved reward per note by 0.016, 0.003 and 0.007. The varied-step search improved by 0.016, 0.003 and 0.004. Compare all six on fresh charts with the combined pressure and settling reference. The target test includes nominal, grippy/soft, and grippy/soft quarter-step conditions.
+
+```sh
+run=rhythm/experiments/runs/mobile-robust-confirm
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-contact-candidates/pressure_and_settle.json \
+  --checkpoint rhythm/experiments/runs/mobile-robust-fixed-41621/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-robust-fixed-41717/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-robust-fixed-41989/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-robust-varied-41621/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-robust-varied-41717/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-robust-varied-41989/checkpoint.json \
+  --seed 12760700 --per-tempo 8 --perturb --sprint \
+  --mechanics rhythm/experiments/mobile_contact_mechanics.json --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Across-panel hold result and quick-transfer confirmation started
+
+Held Reach scored 15/15 with physical contacts and 0/15 with contact disabled. The new layout hit 655/655 in each setting on the randomized hold family, against 469/655 in each with the earlier policy. The rest of the bank produced 4,459/4,460 nominal and 4,455/4,460 grippy/soft for the held-reach controller, with no broken holds.
+
+Outer tiles can also exchange notes too quickly for the hand to slide just after a hold ends. Test using a 650 ms lookahead for stance selection while keeping the 280 ms lookahead for the finger controller. In twelve development charts the no-buffer control scored 189/216 with nine extras in each physics condition. Treating a transfer with up to a 75 ms gap as an overlap scored 216/216 with zero extras in both. Buffers at 115 and 155 ms performed worse. Freeze 75 ms for the independent check.
+
+```sh
+run=rhythm/experiments/runs/mobile-transfer-confirm
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-span-probe/hold.json \
+  --checkpoint rhythm/experiments/runs/mobile-transfer-probe/transfer_75.json \
+  --seed 13873300 --per-tempo 8 --perturb --sprint --wide --quartets --span --transfer \
+  --workers 5 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Independent transfer and mechanics-training results
+
+On Quick Release, the 75 ms transfer buffer raised nominal hits from 368/432 to 423/432 and grippy/soft hits from 365/432 to 420/432. In both settings extra touches on these charts dropped from 23 to zero and no holds broke. The earlier chart families kept their hit counts. Across all seven families the buffered controller reached 4,875/4,884 nominal and 4,869/4,884 grippy/soft.
+
+The grippy/soft mechanics-training results averaged across three seeds were 1,564.0/1,573 for fixed training and 1,566.3/1,573 for varied training. Quarter-step grippy/soft results averaged 1,565.7 and 1,566.7, respectively. The best varied seed, 41989, hit 1,573, 1,567 and 1,568 across the three conditions. The pressure-and-settling reference scored 1,573, 1,564 and 1,566. All six training runs preserved Crossfade. Replaying a completed search from the recorded state and the consolidated source snapshot reproduced the checkpoint parameters and validation records exactly.
+
+### Policy integration confirmation started
+
+Compose the two strongest varied-step checkpoints with the identical hold and transfer routing. The control is the successful transfer controller with the original trained weights. All three passed Crossfade (15/15), Wide Step (15/15), Held Reach (15/15), and Four Across (24/24) before starting fresh evaluation at 100, 145 and 185 BPM.
+
+```sh
+run=rhythm/experiments/runs/mobile-policy-confirm
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$run/held_transfer.json" --checkpoint "$run/varied_41717.json" --checkpoint "$run/varied_41989.json" \
+  --seed 14980500 --per-tempo 6 --perturb --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --sprint --wide --quartets --span --transfer --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```

@@ -14,18 +14,20 @@ Use the project's Python 3.12 virtual environment and install the root `requirem
 .venv/bin/python -m rhythm.demo --chart sprint --bpm 185 --seed 7628504
 .venv/bin/python -m rhythm.demo --chart spread --speed 0.5
 .venv/bin/python -m rhythm.demo --chart quartets --speed 0.5
+.venv/bin/python -m rhythm.demo --chart span --speed 0.5
+.venv/bin/python -m rhythm.demo --chart transfer --bpm 185 --seed 14058300
 ```
 
 ### Five-lane training and verification
 
 The default **Crossfade** chart uses all five tiles, with chords, a hold, repeated taps, and flicks. The packaged [moving-hand checkpoint](checkpoint_mobile.json) hit 15/15. With the slide parked it hit 12/15 and could no longer reach Tile 1. With panel contact disabled it continued moving and scored 0/15.
 
-On 120 fresh charts at 100, 145, and 185 BPM, the checkpoint hit 3,780/3,784 notes with four extra touches and 1.661 ms mean timing error. It hit 3,776/3,784 with 12 extras and 1.844 ms mean timing error under higher friction and a softer wrist. Neither condition broke a hold. All 360 four-note chords landed in each condition, with at most 5 ms between the first and last fingertip contact. [Saved metrics](experiments/mobile_results.json)
+On 168 fresh charts at 100, 145, and 185 BPM, the checkpoint hit 4,875/4,884 notes with zero extra touches and 1.972 ms mean timing error. It hit 4,869/4,884 with three extras and 2.083 ms mean timing error under higher friction and a softer wrist. Neither condition broke a hold. The four-note chords landed under both conditions in their dedicated benchmark. The Held Reach chart verifies continuous outer-tile holds while fingers tap and repeat elsewhere on the panel. [Saved metrics](experiments/mobile_results.json)
 
-Cross-entropy reinforcement learning tuned the finger and slide timing. Two subsequent controller changes use fresh contact to release the fingers sooner on fast charts and select the spread pose for outer chords. Three paired training seeds tested a fast-chart curriculum. The selected default uses the first trained seed 24509 with contact-triggered release and spreading. [Experiment notes](experiments/NOTES.md)
+Cross-entropy reinforcement learning tuned the finger and slide timing. The controller uses fresh contact to prepare the next move and short chart lookahead to select a side or midline stance. A separate set of training runs compared sprint training and varying the physics step across three matched seeds each. [Experiment notes](experiments/NOTES.md)
 
 ```sh
-.venv/bin/python -m rhythm.mobile_evaluate --checkpoint rhythm/checkpoint_mobile.json --seed 9213400 --per-tempo 8 --perturb --sprint --wide --quartets
+.venv/bin/python -m rhythm.mobile_evaluate --checkpoint rhythm/checkpoint_mobile.json --seed 13873300 --per-tempo 8 --perturb --sprint --wide --quartets --span --transfer
 .venv/bin/python -m rhythm.train --suite mobile --seed 24509 --iterations 8 --population 12 --cases 10 --tempos 106 126 156 174 196 --profile rhythm/experiments/mobile_profile.json --motion-bounds rhythm/experiments/mobile_motion_bounds.json --domain rhythm/experiments/training_domain_randomized.json --warm-start rhythm/checkpoint_precision.json --state rhythm/experiments/runs/mobile-retrain/search_state.json --output rhythm/experiments/runs/mobile-retrain/checkpoint.json
 ```
 

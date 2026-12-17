@@ -21,7 +21,7 @@ from .evaluate import flick_failure, require
 from .experiments.mechanics_bank import load_journal
 from .mobile_charts import MOBILE_STAGES, mobile_chart
 from .mobile_control import MobilePolicy
-from .mobile_holdout import quartet_chart, relay_chart, span_chart, sprint_chart, transfer_chart, wide_chart
+from .mobile_holdout import bridge_chart, quartet_chart, relay_chart, span_chart, sprint_chart, transfer_chart, wide_chart
 from .model import FINGERS, MOBILE_LANE_COUNT, SLIDE_LIMIT
 from .play import Game, PARAMETERS, SCRIPT_WEIGHTS
 from .train import MOBILE_CHECKPOINT, load_policy, save
@@ -29,7 +29,7 @@ from .train import MOBILE_CHECKPOINT, load_policy, save
 
 TEST_SEED = 3_104_600
 GENERATORS = {chart.__name__: chart for chart in (
-    mobile_chart, relay_chart, sprint_chart, wide_chart, quartet_chart, span_chart, transfer_chart,
+    mobile_chart, relay_chart, sprint_chart, wide_chart, quartet_chart, span_chart, transfer_chart, bridge_chart,
 )}
 
 
@@ -57,6 +57,7 @@ def measure(game, chart, policy, *, contact=True):
     failures = Counter()
     outer_taps = {}
     tap_groups = {}
+    outer_flicks = [[], []]
     for result in judge.results:
         note = chart.notes[result.index]
         tile = chart.lane_count - 1 - note.lane
@@ -71,10 +72,14 @@ def measure(game, chart, policy, *, contact=True):
             outer_taps.setdefault(note.time, []).append(result.timing_ms if result.outcome == "hit" else None)
         if note.kind == "tap":
             tap_groups.setdefault(note.time, []).append(result.timing_ms if result.outcome == "hit" else None)
+        if note.kind == "flick" and tile in (0, chart.lane_count - 1):
+            outer_flicks[int(tile != 0)].append((note.time, result.outcome == "hit"))
     pairs = [errors for errors in outer_taps.values() if len(errors) == 2]
     onset_gaps = [abs(first - second) for first, second in pairs if first is not None and second is not None]
     quartets = [errors for errors in tap_groups.values() if len(errors) == 4]
     quartet_gaps = [max(errors) - min(errors) for errors in quartets if None not in errors]
+    flick_pairs = [(first[1], second[1]) for first in outer_flicks[0] for second in outer_flicks[1]
+                   if abs(first[0] - second[0]) <= .060]
     return {**judge.score.record(), "notes": len(chart.notes), "tile_hits": hits, "tile_notes": notes,
             "tile_fingers": [sorted(names) for names in fingers], "failures": dict(failures),
             "touches": len(judge.touches), "crossings": crossings, "slide_path_mm": round(1000 * path, 3),
@@ -83,13 +88,14 @@ def measure(game, chart, policy, *, contact=True):
             "outer_chords": len(pairs), "outer_chords_hit": len(onset_gaps),
             "outer_chord_max_gap_ms": round(max(onset_gaps), 3) if onset_gaps else None,
             "quartets": len(quartets), "quartets_hit": len(quartet_gaps),
-            "quartet_max_gap_ms": round(max(quartet_gaps), 3) if quartet_gaps else None}
+            "quartet_max_gap_ms": round(max(quartet_gaps), 3) if quartet_gaps else None,
+            "outer_flick_pairs": len(flick_pairs), "outer_flick_pairs_hit": sum(first and second for first, second in flick_pairs)}
 
 
 def summarize(rows):
     totals = {field: sum(row[field] for row in rows) for field in (
         "hits", "notes", "extra_touches", "broken_holds", "failed_flicks", "crossings", "loaded_shifts",
-        "outer_chords", "outer_chords_hit", "quartets", "quartets_hit",
+        "outer_chords", "outer_chords_hit", "quartets", "quartets_hit", "outer_flick_pairs", "outer_flick_pairs_hit",
     )}
     totals["timing_mae_ms"] = round(sum(row["abs_timing_error_sum_ms"] for row in rows) / max(totals["hits"], 1), 3)
     totals["tile_hits"] = [sum(values) for values in zip(*(row["tile_hits"] for row in rows), strict=True)]
@@ -141,11 +147,31 @@ def trial_worker(case):
     return worker_bench.trial(case)
 
 
-def run_bank(bench, paths, names, generators, args):
+def evaluation_cases(path, conditions, generators, tempos, seed, per_tempo):
+    if path is None:
+        return [(condition, name, bpm, seed + family * 1_000_000 + 1000 * bpm + trial)
+                for condition in conditions for family, name in enumerate(generators)
+                for bpm in tempos for trial in range(per_tempo)]
+    records = json.loads(path.read_text())
+    if not isinstance(records, list) or not records:
+        raise ValueError("Provide a nonempty list of evaluation cases.")
+    cases = []
+    for record in records:
+        if not isinstance(record, list) or len(record) != 4:
+            raise ValueError("Each case must list a condition, chart family, tempo, and seed.")
+        condition, family, bpm, chart_seed = record
+        if (not isinstance(condition, str) or condition not in conditions
+                or not isinstance(family, str) or family not in GENERATORS or type(bpm) is not int
+                or not 60 <= bpm <= 220 or type(chart_seed) is not int or chart_seed < 0):
+            raise ValueError(f"Invalid evaluation case: {record}")
+        cases.append(tuple(record))
+    if len(set(cases)) != len(cases):
+        raise ValueError("Report each evaluation case only once.")
+    return cases
+
+
+def run_bank(bench, paths, names, cases, args):
     conditions = bench.conditions
-    cases = [(condition, name, bpm, args.seed + family * 1_000_000 + 1000 * bpm + trial)
-             for condition in conditions for family, name in enumerate(generators)
-             for bpm in args.tempos for trial in range(args.per_tempo)]
     sources = [Path(__file__).with_name(f"{name}.py") for name in (
         "mobile_evaluate", "mobile_charts", "mobile_control", "mobile_holdout", "charts", "play", "model",
         "judge", "evaluate", "dynamics", "train", "motion_search", "training_domain",
@@ -200,6 +226,7 @@ def main():
     parser.add_argument("--checkpoint", type=Path, action="append")
     parser.add_argument("--per-tempo", type=int, default=6)
     parser.add_argument("--seed", type=int, default=TEST_SEED)
+    parser.add_argument("--cases", type=Path, help="Replay an exact JSON list of condition, chart family, tempo, and seed")
     parser.add_argument("--tempos", type=int, nargs="+", default=TEST_TEMPOS, metavar="BPM",
                         help="Evaluation tempos, 100 145 185 by default")
     parser.add_argument("--perturb", action="store_true", help="Include a high-friction soft-wrist condition")
@@ -209,6 +236,7 @@ def main():
     parser.add_argument("--quartets", action="store_true", help="Include four-note chords")
     parser.add_argument("--span", action="store_true", help="Include holds with notes across the panel")
     parser.add_argument("--transfer", action="store_true", help="Include fast transfers before and after holds")
+    parser.add_argument("--bridge", action="store_true", help="Include two outer flicks with short spacing and optional holds")
     parser.add_argument("--motion-matched-script", action="store_true",
                         help="Run the scripted finger weights with the checkpoint's motion settings")
     parser.add_argument("--workers", type=int, default=1)
@@ -267,6 +295,10 @@ def main():
             span = MOBILE_STAGES["span"]
             controls[name]["held_reach"] = measure(bench.game, span, policy)
             controls[name]["held_reach_contact_disabled"] = measure(bench.game, span, policy, contact=False)
+        if args.bridge:
+            bridge = MOBILE_STAGES["bridge"]
+            controls[name]["pulse_bridge"] = measure(bench.game, bridge, policy)
+            controls[name]["pulse_bridge_contact_disabled"] = measure(bench.game, bridge, policy, contact=False)
         print(f"{name} Crossfade {nominal['hits']}/{nominal['notes']}, parked {stationary['hits']}/{stationary['notes']}, "
               f"contact disabled {disabled['hits']}/{disabled['notes']}, range {nominal['slide_range_mm']} mm", flush=True)
 
@@ -281,13 +313,22 @@ def main():
         generators.append("span_chart")
     if args.transfer:
         generators.append("transfer_chart")
-    rows = run_bank(bench, paths, names, generators, args)
+    if args.bridge:
+        generators.append("bridge_chart")
+    try:
+        cases = evaluation_cases(args.cases, conditions, generators, args.tempos, args.seed, args.per_tempo)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    tested_conditions = dict.fromkeys(case[0] for case in cases)
+    tested_families = dict.fromkeys(case[1] for case in cases)
+    tested_tempos = dict.fromkeys(case[2] for case in cases)
+    rows = run_bank(bench, paths, names, cases, args)
     report = {"seed_base": args.seed, "per_tempo": args.per_tempo, "controls": controls, "rows": rows}
     report["summary"] = {key: {policy: summarize([row for row in rows if row["condition"] == key and row["policy"] == policy])
-                               for policy in policies} for key in conditions}
+                               for policy in policies} for key in tested_conditions}
     report["by_tempo"] = {key: {str(bpm): {policy: summarize([row for row in rows if row["condition"] == key
                                                               and row["policy"] == policy and row["bpm"] == bpm])
-                                          for policy in policies} for bpm in args.tempos} for key in conditions}
+                                          for policy in policies} for bpm in tested_tempos} for key in tested_conditions}
     report["by_family"] = {
         condition: {
             family: {
@@ -295,9 +336,9 @@ def main():
                                    and row["family"] == family and row["policy"] == policy])
                 for policy in policies
             }
-            for family in generators
+            for family in tested_families
         }
-        for condition in conditions
+        for condition in tested_conditions
     }
     for condition, scores in report["summary"].items():
         for policy, entry in scores.items():

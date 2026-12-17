@@ -121,3 +121,30 @@ def transfer_chart(rng, bpm, phrases=6):
             tail = tap + .040
         time = tail + max(.178, .45 * beat)
     return Chart("Quick Release", tuple(notes), bpm, MOBILE_LANE_COUNT)
+
+
+def bridge_chart(rng, bpm, phrases=6):
+    """Two outer flicks close together, approached from alternating sides."""
+    beat = 60. / bpm
+    time = .59
+    bank = int(rng.integers(2))
+    notes = []
+    for _ in range(phrases):
+        edge = 4 * bank
+        notes.append(Note(time, edge))
+        pair = time + max(.194, .49 * beat)
+        first, second = (edge, 4 - edge) if rng.random() < .5 else (4 - edge, edge)
+        direction = tuple(int(rng.choice((-1, 1))) for _ in range(2))
+        gap = float(rng.choice((0., .018, .038, .054)))
+        notes.extend((Note(pair, first, "flick", direction=direction[0]),
+                      Note(pair + gap, second, "flick", direction=direction[1])))
+        tail = pair + gap + .145
+        if rng.random() < .60:
+            support = int(rng.integers(1, 4))
+            start = pair - float(rng.choice((.0, .027, .046)))
+            duration = max(.22, .5 * beat)
+            notes.append(Note(start, support, "hold", duration))
+            tail = max(tail, start + duration)
+        time = tail + max(.166, .44 * beat)
+        bank = 1 - bank
+    return Chart("Pulse Bridge Variations", tuple(notes), bpm, MOBILE_LANE_COUNT)

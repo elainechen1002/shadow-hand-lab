@@ -15,7 +15,7 @@ from .charts import STAGES, TRAIN_TEMPOS, generated_chart
 from .dynamics import Dynamics, Factors
 from .mobile_charts import MOBILE_STAGES, mobile_chart
 from .mobile_control import MobilePolicy
-from .mobile_holdout import relay_chart, sprint_chart
+from .mobile_holdout import bridge_chart, quartet_chart, relay_chart, span_chart, sprint_chart, transfer_chart, wide_chart
 from .model import MOBILE_LANE_COUNT
 from .motion_search import MotionSearch
 from .play import FingerPolicy, Game, PARAMETERS
@@ -25,6 +25,15 @@ from .training_domain import Domain
 CHECKPOINT = Path(__file__).with_name("checkpoint.json")
 MOBILE_CHECKPOINT = Path(__file__).with_name("checkpoint_mobile.json")
 VERSION = 2
+MOBILE_PATTERNS = {
+    "bridge": (bridge_chart, 4),
+    "quartets": (quartet_chart, 2),
+    "relay": (relay_chart, 4),
+    "span": (span_chart, 4),
+    "sprint": (sprint_chart, 2),
+    "transfer": (transfer_chart, 4),
+    "wide": (wide_chart, 4),
+}
 
 
 def load_policy(path):
@@ -42,22 +51,26 @@ def save(path, record):
     temporary.replace(path)
 
 
-def batch(rng, cases, stage, suite="standard", tempos=TRAIN_TEMPOS, mobile_sprints=None, mobile_relays=False):
+def batch(rng, cases, stage, suite="standard", tempos=TRAIN_TEMPOS, mobile_sprints=None, mobile_relays=False,
+          mobile_families=None):
     if suite == "mobile":
-        if mobile_sprints is not None or mobile_relays:
-            charts = []
-            for case in range(cases):
-                bpm = int(rng.choice(tempos))
-                chart_rng = np.random.default_rng(int(rng.integers(2**32)))
-                family = case % (3 if mobile_relays else 2)
-                if mobile_sprints and stage == 3 and family == 1:
-                    charts.append(sprint_chart(chart_rng, bpm, phrases=2))
-                elif mobile_relays and stage == 3 and family == 2:
-                    charts.append(relay_chart(chart_rng, bpm, phrases=4))
-                else:
-                    charts.append(mobile_chart(chart_rng, bpm, stage, phrases=4))
-            return tuple(charts)
-        return tuple(mobile_chart(rng, int(rng.choice(tempos)), stage, phrases=4) for _ in range(cases))
+        if mobile_families is None:
+            if mobile_sprints is None and not mobile_relays:
+                return tuple(mobile_chart(rng, int(rng.choice(tempos)), stage, phrases=4) for _ in range(cases))
+            mobile_families = ["mix", "sprint" if mobile_sprints else "mix"]
+            if mobile_relays:
+                mobile_families.append("relay")
+        charts = []
+        for case in range(cases):
+            bpm = int(rng.choice(tempos))
+            chart_rng = np.random.default_rng(int(rng.integers(2**32)))
+            name = mobile_families[case % len(mobile_families)]
+            if stage == 3 and name != "mix":
+                generator, phrases = MOBILE_PATTERNS[name]
+                charts.append(generator(chart_rng, bpm, phrases=phrases))
+            else:
+                charts.append(mobile_chart(chart_rng, bpm, stage, phrases=4))
+        return tuple(charts)
     if suite == "standard" or stage == 2:
         return tuple(generated_chart(rng, int(rng.choice(tempos)), stage, phrases=4)
                      for _ in range(cases))
@@ -85,12 +98,13 @@ def batch(rng, cases, stage, suite="standard", tempos=TRAIN_TEMPOS, mobile_sprin
 
 def train(seed, iterations, population, cases, *, motion=None, state_path=None,
           suite="standard", start_weights=None, tempos=TRAIN_TEMPOS, domain=None, motion_bounds=None,
-          mobile_sprints=False, mobile_validation_sprints=False, mobile_relays=False):
+          mobile_sprints=False, mobile_validation_sprints=False, mobile_relays=False, mobile_mix=None):
     motion = {} if motion is None else motion
     rng = np.random.default_rng(seed)
     combined_validation = mobile_sprints or mobile_validation_sprints
     validation = batch(np.random.default_rng(seed + 1_000_000), max(8, 2*cases), 3, suite, tempos,
-                       mobile_sprints=True if combined_validation else None, mobile_relays=mobile_relays)
+                       mobile_sprints=True if combined_validation else None, mobile_relays=mobile_relays,
+                       mobile_families=mobile_mix["validation"] if mobile_mix else None)
     mobile = suite == "mobile"
     game = Game(MOBILE_LANE_COUNT if mobile else 4)
     policy_type = MobilePolicy if mobile else FingerPolicy
@@ -124,9 +138,11 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
         extra_sources.append(source_dir / "experiments" / "challenge_charts.py")
     if mobile:
         extra_sources.extend(source_dir / name for name in ("mobile_charts.py", "mobile_control.py"))
-        if combined_validation or mobile_relays:
+        if combined_validation or mobile_relays or mobile_mix:
             extra_sources.append(source_dir / "mobile_holdout.py")
         config.update(mobile_sprints=mobile_sprints, mobile_validation_sprints=combined_validation, mobile_relays=mobile_relays)
+        if mobile_mix:
+            config["mobile_mix"] = mobile_mix
     if search:
         config["motion_bounds"] = {name: list(bounds) for name, bounds in motion_bounds.items()}
         extra_sources.append(source_dir / "motion_search.py")
@@ -178,7 +194,8 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
     for iteration in range(len(log), iterations):
         stage = 2 if iteration < max(1, iterations // 3) else 3
         charts = batch(rng, cases, stage, suite, tempos,
-                       mobile_sprints=mobile_sprints if combined_validation else None, mobile_relays=mobile_relays)
+                       mobile_sprints=mobile_sprints if combined_validation else None, mobile_relays=mobile_relays,
+                       mobile_families=mobile_mix["training"] if mobile_mix else None)
         factors = domain.sample(len(charts), seed, iteration) if domain else None
         sample = np.clip(rng.normal(center, spread, size=(population-3, len(center))), -1, 1)
         candidates = np.vstack((center, champions[-1], initial, sample))
@@ -242,6 +259,8 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
         record["motion_bounds"] = config["motion_bounds"]
     if mobile:
         record.update(mobile_sprints=mobile_sprints, mobile_validation_sprints=combined_validation, mobile_relays=mobile_relays)
+        if mobile_mix:
+            record["mobile_mix"] = mobile_mix
     return record
 
 
@@ -263,6 +282,7 @@ def main():
     parser.add_argument("--mobile-validation-sprints", action="store_true",
                         help="Use the same sprint validation bank for a control without sprint training")
     parser.add_argument("--mobile-relays", action="store_true", help="Include Outer Relay charts in training and validation")
+    parser.add_argument("--mobile-mix", type=Path, help="JSON lists of five-lane training and validation chart families")
     parser.add_argument("--warm-start", type=Path, help="Seed the search with the learned weights from this checkpoint")
     args = parser.parse_args()
     if args.output is None:
@@ -271,8 +291,23 @@ def main():
         parser.error("Use a seed in [0, 900000), at least two iterations, five candidates, and one chart.")
     if any(bpm <= 0 for bpm in args.tempos):
         parser.error("Training tempos must be positive.")
-    if (args.mobile_sprints or args.mobile_validation_sprints or args.mobile_relays) and args.suite != "mobile":
+    legacy_mix = args.mobile_sprints or args.mobile_validation_sprints or args.mobile_relays
+    if (legacy_mix or args.mobile_mix) and args.suite != "mobile":
         parser.error("Five-lane chart families require --suite mobile.")
+    if legacy_mix and args.mobile_mix:
+        parser.error("Choose a JSON chart mix or the individual mobile chart flags.")
+    mobile_mix = None
+    if args.mobile_mix:
+        try:
+            mobile_mix = json.loads(args.mobile_mix.read_text())
+            available = {"mix", *MOBILE_PATTERNS}
+            if (not isinstance(mobile_mix, dict) or set(mobile_mix) != {"training", "validation"}
+                    or any(not isinstance(families, list) or not families or
+                           any(not isinstance(family, str) or family not in available for family in families)
+                           for families in mobile_mix.values())):
+                raise ValueError(f"List training and validation families from {', '.join(sorted(available))}.")
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
     motion = json.loads(args.profile.read_text()) if args.profile else {}
     domain = Domain(**json.loads(args.domain.read_text())) if args.domain else None
     bounds = json.loads(args.motion_bounds.read_text()) if args.motion_bounds else None
@@ -283,7 +318,7 @@ def main():
     record = train(args.seed, args.iterations, args.population, args.cases, motion=motion, state_path=args.state,
                    suite=args.suite, start_weights=start_weights, tempos=args.tempos, domain=domain, motion_bounds=bounds,
                    mobile_sprints=args.mobile_sprints, mobile_validation_sprints=args.mobile_validation_sprints,
-                   mobile_relays=args.mobile_relays)
+                   mobile_relays=args.mobile_relays, mobile_mix=mobile_mix)
     record["command"] = shlex.join([sys.executable, "-m", "rhythm.train", *sys.argv[1:]])
     save(args.output, record)
     print(f"Saved {args.output} after {record['episodes']} rollouts")

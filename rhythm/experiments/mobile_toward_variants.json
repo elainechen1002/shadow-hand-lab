@@ -1,0 +1,38 @@
+{
+  "same": [
+    {},
+    {}
+  ],
+  "half": [
+    {
+      "toward_loaded_feedback_scale": 0.5
+    },
+    {}
+  ],
+  "omit": [
+    {
+      "toward_loaded_feedback_scale": 0.0
+    },
+    {}
+  ],
+  "firmer": [
+    {
+      "toward_contact_pressure_rad": 0.054
+    },
+    {}
+  ],
+  "later": [
+    {},
+    {
+      "toward_lead": -0.5
+    }
+  ],
+  "omit_later": [
+    {
+      "toward_loaded_feedback_scale": 0.0
+    },
+    {
+      "toward_lead": -0.5
+    }
+  ]
+}

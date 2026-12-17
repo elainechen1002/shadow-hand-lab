@@ -22,12 +22,12 @@ Use the project's Python 3.12 virtual environment and install the root `requirem
 
 The default **Crossfade** chart uses all five tiles, with chords, a hold, repeated taps, and flicks. The packaged [moving-hand checkpoint](checkpoint_mobile.json) hit 15/15. With the slide parked it hit 12/15 and could no longer reach Tile 1. With panel contact disabled it continued moving and scored 0/15.
 
-On 168 fresh charts at 100, 145, and 185 BPM, the release checkpoint hit 4,876/4,881 notes with seven extra touches and 2.083 ms mean timing error. It hit 4,870/4,881 with 13 extras under higher friction and a softer wrist, and 4,878/4,881 with five extras when that condition was replayed at a 0.25 ms physics step. No holds broke. The same motion controller with scripted finger weights hit 4,880/4,881 nominal, with 3.915 ms mean timing error. [Saved metrics](experiments/mobile_results.json)
+On 168 fresh charts at 100, 145, and 185 BPM, the updated checkpoint scored 4,877/4,878 nominal, 4,876/4,878 with higher friction and a softer wrist, and 4,878/4,878 when that condition ran at a 0.25 ms physics step. The hand hit all 432 fast transfer notes in each setting, with zero broken holds across the full bank. The audit of the earlier release found that training reduced mean timing error from 3.915 ms to 2.083 ms using the same motion rules, with four fewer nominal hits than scripted finger weights. [Follow-up results](experiments/mobile_followup_results.json) · [Earlier audit](experiments/mobile_results.json)
 
 Cross-entropy reinforcement learning tuned the finger and slide timing. The controller uses fresh contact to prepare the next move and short chart lookahead to select a side or midline stance. The release uses seed 41989 from the varied-physics-step runs. Held Reach verifies continuous outer-tile holds while other fingers tap and repeat. Four Across verifies all five four-tile combinations. [Experiment notes](experiments/NOTES.md)
 
 ```sh
-.venv/bin/python -m rhythm.mobile_evaluate --checkpoint rhythm/checkpoint_mobile.json --seed 15791800 --per-tempo 8 --perturb --mechanics rhythm/experiments/mobile_contact_mechanics.json --sprint --wide --quartets --span --transfer --motion-matched-script
+.venv/bin/python -m rhythm.mobile_evaluate --checkpoint rhythm/checkpoint_mobile.json --seed 19012700 --per-tempo 8 --perturb --mechanics rhythm/experiments/mobile_contact_mechanics.json --sprint --wide --quartets --span --transfer
 .venv/bin/python -m rhythm.train --suite mobile --seed 24509 --iterations 8 --population 12 --cases 10 --tempos 106 126 156 174 196 --profile rhythm/experiments/mobile_profile.json --motion-bounds rhythm/experiments/mobile_motion_bounds.json --domain rhythm/experiments/training_domain_randomized.json --warm-start rhythm/checkpoint_precision.json --state rhythm/experiments/runs/mobile-retrain/search_state.json --output rhythm/experiments/runs/mobile-retrain/checkpoint.json
 ```
 

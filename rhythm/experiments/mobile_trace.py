@@ -98,6 +98,7 @@ def main():
     save(args.out / "events.json", {
         "family": args.family, "bpm": args.bpm, "seed": args.seed, "factors": asdict(factors),
         "checkpoint": str(args.checkpoint), "score": game.judge.score.record(), "events": rows,
+        "touches": [asdict(touch) for touch in game.judge.touches],
         "command": shlex.join([sys.executable, "-m", __spec__.name, *sys.argv[1:]]),
     })
     for row in rows:

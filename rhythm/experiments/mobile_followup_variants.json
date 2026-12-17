@@ -1,0 +1,21 @@
+{
+  "baseline": {},
+  "preview": {
+    "hold_route_lookahead_s": 0.9
+  },
+  "buffer": {
+    "hold_transfer_s": 0.105
+  },
+  "both": {
+    "hold_route_lookahead_s": 0.9,
+    "hold_transfer_s": 0.105
+  },
+  "protected": {
+    "hold_route_lookahead_s": 0.9,
+    "hold_transfer_s": 0.105,
+    "protect_hold_approach_s": 0.073
+  },
+  "away": {
+    "away_prep_recovery_rad": 0.05
+  }
+}

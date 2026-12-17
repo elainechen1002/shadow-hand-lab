@@ -1,0 +1,19 @@
+{
+  "reference": {},
+  "retract": {
+    "retract_after_flick_contact": true
+  },
+  "abduction_06": {
+    "outer_flick_abduction_gain": 0.6
+  },
+  "abduction_12": {
+    "outer_flick_abduction_gain": 1.2
+  },
+  "abduction_20": {
+    "outer_flick_abduction_gain": 2.0
+  },
+  "combined": {
+    "retract_after_flick_contact": true,
+    "outer_flick_abduction_gain": 1.2
+  }
+}

@@ -26,6 +26,14 @@ MOBILE_STAGES = {
         Note(2.13, 0, "hold", .30), Note(2.19, 4, "hold", .39), Note(2.35, 2),
         Note(2.82, 3), Note(2.82, 4),
     ), lane_count=MOBILE_LANE_COUNT),
+    "bridge": Chart("Pulse Bridge", (
+        Note(.47, 0), Note(.86, 0, "flick", direction=-1), Note(.86, 4, "flick", direction=1),
+        Note(1.21, 4), Note(1.53, 2, "hold", .27),
+        Note(1.56, 0, "flick", direction=-1), Note(1.59, 4, "flick", direction=-1),
+        Note(1.76, 1), Note(2.03, 4),
+        Note(2.42, 0, "flick", direction=-1), Note(2.45, 4, "flick", direction=1),
+        Note(2.78, 0), Note(2.78, 2),
+    ), lane_count=MOBILE_LANE_COUNT),
 }
 
 QUARTET_LANES = tuple(tuple(lane for lane in range(MOBILE_LANE_COUNT) if lane != missing)

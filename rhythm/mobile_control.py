@@ -6,7 +6,7 @@ import numpy as np
 
 from .judge import FLICK_DISTANCE, HIT_WINDOW
 from .model import FINGERS, SLIDE_POSITIONS
-from .play import REST, FingerPolicy
+from .play import MAX_ROUTING_LOOKAHEAD, MOBILE_ROUTING_LOOKAHEAD, REST, FingerPolicy
 
 
 MOBILE_MOTION = {
@@ -15,6 +15,11 @@ MOBILE_MOTION = {
     "settle_speed_mps": .115,
     "shift_lift_rad": .040,
     "hold_transfer_s": 0.,
+    "hold_route_lookahead_s": MOBILE_ROUTING_LOOKAHEAD,
+    "protect_hold_approach_s": 0.,
+    "flick_transfer_s": 0.,
+    "outer_flick_abduction_gain": 0.,
+    "outer_toward_inset_rad": 0.,
 }
 MOBILE_SWITCHES = {
     "shift_after_tap": False, "recover_late_tap": False,
@@ -51,6 +56,8 @@ class MobilePolicy:
             value = motion[name]
             if not np.isfinite(value) or value < 0.:
                 raise ValueError(f"{name} must be finite and nonnegative.")
+            if name == "hold_route_lookahead_s" and value > MAX_ROUTING_LOOKAHEAD:
+                raise ValueError("Hold routing lookahead exceeds the chart preview.")
             self.motion[name] = value
         for name in MOBILE_SWITCHES.keys() & motion.keys():
             if type(motion[name]) is not bool:
@@ -108,20 +115,31 @@ class MobilePolicy:
         )
         overlap = None
         preview = observation.preview
+        cutoff = observation.time + MOBILE_ROUTING_LOOKAHEAD
         if self.switches["spread_outer_holds"]:
             transfer = self.motion["hold_transfer_s"]
             if transfer and observation.routing_preview is not None:
                 preview = observation.routing_preview
+                cutoff = observation.time + self.motion["hold_route_lookahead_s"]
             across = preview[-1 if edge.lane == 0 else 0]
             overlap = next((note for note in across if (edge.kind == "hold" or note.kind == "hold")
+                            and note.time <= cutoff
                             and max(note.time, edge.time) - min(note.end, edge.end) <= transfer), None)
-        if outer_chord or overlap is not None:
+        flick_pair = None
+        if self.motion["flick_transfer_s"]:
+            flick_pair = next((note for note in opposite if (note.kind == "flick" or edge.kind == "flick")
+                              and abs(note.time - edge.time) <= self.motion["flick_transfer_s"]), None)
+        if outer_chord or overlap is not None or flick_pair is not None:
             if self.switches["spread_center_chords"]:
                 start, end = edge.time, edge.end
-                if overlap is not None:
-                    start, end = min(start, overlap.time), max(end, overlap.end)
+                for partner in (overlap, flick_pair):
+                    if partner is not None:
+                        start, end = min(start, partner.time), max(end, partner.end)
+                end = min(end, cutoff)
                 required = {lane for lane, pending in enumerate(preview)
-                            if any(start <= note.time <= end for note in pending)}
+                            if any(start <= note.time <= end or
+                                   (flick_pair is not None and note.kind == "hold" and note.time <= end and note.end >= start)
+                                   for note in pending)}
                 for candidate in (self.spread_lanes, *SPREAD_POSES):
                     if required.issubset(candidate):
                         return 0., candidate
@@ -158,7 +176,9 @@ class MobilePolicy:
             note, requested, spread = self.next_move(observation, target, lanes)
             if (note is not None and (requested != target or spread != self.spread_lanes)
                     and note.time - observation.time <= self.motion["shift_lead_s"]
-                    and not self.busy(observation, lanes, note)):
+                    and not self.busy(observation, lanes, note)
+                    and not (self.motion["protect_hold_approach_s"] and note.kind == "hold" and note.lane in lanes
+                             and note.time - observation.time < self.motion["protect_hold_approach_s"])):
                 if max(observation.contacts) < 0:
                     self.last_shift = observation.time
                     target = requested
@@ -180,10 +200,31 @@ class MobilePolicy:
                           for finger, note in enumerate(prior))
         contacts = tuple(-1 if lane < 0 else lanes.index(lane) if lane in lanes else len(FINGERS)
                          for lane in observation.contacts)
+        released_lane = observation.released_lane
+        if released_lane is not None and self.fingers.retract_after_flick_contact:
+            released_lane = np.asarray([lanes.index(lane) if lane in lanes else -1 for lane in released_lane])
         fingers = replace(observation, preview=notes, prior_notes=preceding, contacts=contacts,
                           contact_lane=np.asarray([lanes.index(lane) if lane in lanes else -1
-                                                   for lane in observation.contact_lane]))
+                                                   for lane in observation.contact_lane]),
+                          released_lane=released_lane)
         commands = self.fingers.action(fingers)
         if target == 0.:
             commands[::3] = SPREAD_POSES[self.spread_lanes]
+        gain = self.motion["outer_flick_abduction_gain"]
+        inset = self.motion["outer_toward_inset_rad"]
+        if gain or inset:
+            for finger in (0, len(FINGERS) - 1):
+                lane = lanes[finger]
+                if lane not in (0, len(observation.preview) - 1):
+                    continue
+                flick = next((note for note in observation.preview[lane] if note.kind == "flick" and note.direction == 1
+                              and -.080 <= observation.time - note.time <= .148), None)
+                if flick is None:
+                    continue
+                abduction = 3 * finger
+                commands[abduction] += inset
+                if gain and observation.contacts[finger] == lane and abs(observation.contact_start[finger] - flick.time) <= HIT_WINDOW:
+                    target_angle = commands[abduction]
+                    outward_deflection = target_angle - observation.position[finger, 0]
+                    commands[abduction] += np.clip(gain * outward_deflection, 0., .18)
         return np.append(commands, target)

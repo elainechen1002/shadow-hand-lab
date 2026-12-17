@@ -16,7 +16,7 @@ from .experiments.stress_charts import STRESS_FAMILIES, stress_chart
 from .judge import OPEN, TRACKING
 from .mobile_charts import MOBILE_STAGES, mobile_chart
 from .mobile_control import MobilePolicy
-from .mobile_holdout import quartet_chart, relay_chart, span_chart, sprint_chart, transfer_chart, wide_chart
+from .mobile_holdout import bridge_chart, quartet_chart, relay_chart, span_chart, sprint_chart, transfer_chart, wide_chart
 from .model import FINGERS, MOBILE_LANE_COUNT, lane_colors
 from .play import Game, FingerPolicy, SCRIPT_WEIGHTS
 from .train import MOBILE_CHECKPOINT, load_policy
@@ -221,7 +221,8 @@ def run_window(game, controller, label, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--chart", choices=(*MOBILE_STAGES, "five-lane", "relay", "sprint", "wide", "quartet-mix", "span-mix", "transfer",
+    parser.add_argument("--chart", choices=(*MOBILE_STAGES, "five-lane", "relay", "sprint", "wide", "quartet-mix", "span-mix",
+                                            "transfer", "bridge-mix",
                                             *STAGES, "generated",
                                             *STRESS_FAMILIES, *CHALLENGE_FAMILIES, *HOLDOUT_FAMILIES))
     parser.add_argument("--checkpoint", type=Path)
@@ -269,6 +270,8 @@ def main():
         chart = span_chart(rng, args.bpm, phrases=args.phrases or 5)
     elif args.chart == "transfer":
         chart = transfer_chart(rng, args.bpm, phrases=args.phrases or 6)
+    elif args.chart == "bridge-mix":
+        chart = bridge_chart(rng, args.bpm, phrases=args.phrases or 6)
     elif args.chart in STAGES:
         chart = STAGES[args.chart]
     elif args.chart == "generated":

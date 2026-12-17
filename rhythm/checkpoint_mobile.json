@@ -941,7 +941,9 @@
     "spread_center_chords": true,
     "toward_contact_pressure_rad": 0.03689090464032211,
     "spread_outer_holds": true,
-    "hold_transfer_s": 0.075
+    "hold_transfer_s": 0.105,
+    "hold_route_lookahead_s": 0.9,
+    "away_prep_recovery_rad": 0.05
   },
   "suite": "mobile",
   "tempos": [

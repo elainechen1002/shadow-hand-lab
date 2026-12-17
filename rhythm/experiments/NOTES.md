@@ -1164,3 +1164,97 @@ Seed 41989 with the hold and transfer routing hit 4,876/4,881 nominal, 4,870/4,8
 The alternate away pose removed both premature-contact misses and one extra touch overall, but introduced two nominal misses from contact loss. Both poses hit 14,624/14,643 in aggregate. The default keeps the pose with the better nominal score. The alternative, its development sweep, and the measured fine-step improvement are saved for future work. The earlier four-lane benchmark independently reproduced 264/272 and its contact-gated signature.
 
 The reference demo replay, measured results, and training configurations are checked in. The benchmark can recreate the case and seed list directly from the documented command. The original and resumed reports, substep force traces, and journals are stored in the local experiment run directories.
+
+## Follow-up on the released five-tile policy
+
+### Baseline reproduction and contact traces started
+
+Freeze `dc1e0ad` and the packaged 41989 checkpoint as the comparative baseline. Its matched release audit had 19 misses in 14,643 note opportunities with 25 extra touches and zero broken holds. The remaining misses cluster around short hold-to-tap transfers, toward flick contact loss, and away flick preparation that starts contact too early. Trace the failing releases at the original physics settings before trying a change. Subsequent comparisons use the same chart seeds and a fresh holdout of each affected family.
+
+```sh
+run=rhythm/experiments/runs/mobile-followup-traces
+.venv/bin/python -m rhythm.experiments.mobile_trace --family transfer_chart --bpm 100 --seed 21891805 --out "$run/hold-nominal"
+.venv/bin/python -m rhythm.experiments.mobile_trace --family transfer_chart --bpm 185 --seed 21976801 --friction 1.25 --wrist-stiffness .8 --out "$run/transfer-grippy"
+.venv/bin/python -m rhythm.experiments.mobile_trace --family relay_chart --bpm 145 --seed 16936800 --friction 1.25 --wrist-stiffness .8 --out "$run/toward-grippy"
+.venv/bin/python -m rhythm.experiments.mobile_trace --family mobile_chart --bpm 185 --seed 15976802 --friction 1.25 --wrist-stiffness .8 --out "$run/away-grippy"
+```
+
+### Hold routing and early away preparation probes started
+
+A 559 ms hold at 100 BPM received its midline command just 16 ms before the note. Its opposite tap was beyond the 650 ms routing preview early in the approach. At 185 BPM, 79–86 ms transfers exceeded the 75 ms buffer. The side changes started roughly 70 ms before the next tap, and several fingers started pressing near or after the note. Compare additional routing preview, wider preparation for those transfers, and preserving an already reachable hold when the desired layout appears late. Also test a measured away-preparation recovery by lifting only after a real early contact, leaving successful approaches alone. The full contact judge stays fixed.
+
+```sh
+run=rhythm/experiments/runs/mobile-followup-routing
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$run/baseline.json" --checkpoint "$run/preview.json" --checkpoint "$run/buffer.json" \
+  --checkpoint "$run/both.json" --checkpoint "$run/protected.json" --checkpoint "$run/away.json" \
+  --cases rhythm/experiments/mobile_followup_cases.json --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --perturb --wide --quartets --span --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Routing result and toward contact ablation started
+
+The baseline reproduced all matching release-audit measurements. Across the 54 paired development cases, combining 900 ms routing preview and a 105 ms transfer buffer recovered 11 notes, reduced extra touches by three, and held every transfer note under all three settings. Either change alone left misses. A separate safeguard against starting an already reachable hold from a new pose late was redundant on these cases. The away preparation contact feedback recovered both reproducible premature misses without changing nominal score.
+
+Several toward flicks touched on time but detached before reaching 7 mm. On seed 16936800 the little finger made contact 2.04 ms early and lost it at 6.45 mm. The learned contact feedback subtracts flexion from the loaded finger, while the matching scripted weights retain their before-contact angle. Compare partial and complete attenuation of that feedback only after a toward contact. Compare the earlier higher-pressure ramp and changing only the toward lead to the script's value. The matched cases include fast transfers, holds, and four-note chords to check preservation.
+
+```sh
+run=rhythm/experiments/runs/mobile-followup-toward
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$run/same.json" --checkpoint "$run/half.json" --checkpoint "$run/omit.json" \
+  --checkpoint "$run/firmer.json" --checkpoint "$run/later.json" --checkpoint "$run/omit_later.json" \
+  --cases rhythm/experiments/mobile_followup_cases.json --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --perturb --wide --quartets --span --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Independent route confirmation started
+
+Freeze the selected routing settings before comparing on fresh charts against the release and the identical routing with measured away preparation recovery. The bank includes all seven chart families at 100, 145 and 185 BPM and both benchmark timestep resolutions.
+
+```sh
+run=rhythm/experiments/runs/mobile-followup-route-confirm
+profiles=rhythm/experiments/runs/mobile-followup-routing
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$profiles/baseline.json" --checkpoint "$profiles/both.json" --checkpoint "$profiles/both_and_away.json" \
+  --seed 19012700 --per-tempo 8 --perturb --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --sprint --wide --quartets --span --transfer --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Pulse Bridge development started
+
+The prior chart set used a wider reach for tap chords and overlapping outer holds. Pulse Bridge introduces simultaneous and slightly staggered outer flicks, sometimes while an inner finger holds. A new optional midline rule sees both close outer notes before starting either contact and respects an inner hold when selecting the layout. The prototype showed that the pads can make both actual flick movements. Several toward combinations still lost contact, so this bank tests the original timing, a later toward lead, relaxed learned force reduction after contact, more pressure, and a shorter toward sweep. Chart spacing, score windows and wrist limits remain fixed.
+
+```sh
+run=rhythm/experiments/runs/mobile-bridge-development
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$run/side.json" --checkpoint "$run/midline.json" --checkpoint "$run/later.json" \
+  --checkpoint "$run/loaded.json" --checkpoint "$run/firmer.json" --checkpoint "$run/shorter.json" \
+  --cases rhythm/experiments/mobile_bridge_development_cases.json --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --bridge --span --quartets --perturb --workers 4 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Pulse Bridge contact feedback probes started
+
+The midline rule alone raised nominal Bridge hits from 149/258 to 216/258 but produced 83 extra touches. Tracking real contact transitions on seed 21178001 showed that the judge had already finished a toward flick after loss, while the controller kept pushing the pad back onto the panel. These repeated invalid contacts accounted for all 17 extras in the selected replay. The loss traces also showed that the loaded pad drifted laterally outward. The little finger moved from roughly 42 to 56 mm from midline before contact loss. A lateral deviation of that size reaches the touchscreen edge.
+
+Test retracting after a real release whose onset belonged to the current flick, even if contact briefly returned between two control updates. Separately test proprioceptive feedback that resists outward abduction during a loaded outer toward flick. Both decisions use joint and contact observations. This bank checks the two effects independently and together.
+
+```sh
+run=rhythm/experiments/runs/mobile-bridge-feedback
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$run/reference.json" --checkpoint "$run/retract.json" --checkpoint "$run/abduction_06.json" \
+  --checkpoint "$run/abduction_12.json" --checkpoint "$run/abduction_20.json" --checkpoint "$run/combined.json" \
+  --cases rhythm/experiments/mobile_bridge_development_cases.json --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --bridge --span --quartets --perturb --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Routing release and Pulse Bridge feedback result
+
+The independent run hit all 432 fast transfer notes in each setting, against 424, 416 and 428 from the previous release. The full seven-family results were 4,877/4,878 at nominal physics, 4,876/4,878 with higher friction and softer wrist, and 4,878/4,878 when that condition ran at a 0.25 ms step. The last hit came from measured away preparation feedback. The new profile keeps trained seed 41989 and adds the confirmed routing and preparation settings. The starting release checkpoint is preserved with the routing profiles.
+
+In the toward single-flick development bank, changing only the toward approach lead to the scripted value recovered five hits and removed 15 extra touches in aggregate. The Bridge family showed a different pattern. Shorter and/or firmer toward commands had mixed results, and increasing active abduction resistance recovered at most a few notes. After-contact retraction improved nominal Bridge hits from 220 to 224 and reduced extras from 70 to 41. Extras fell from 91 to 46 under grippy/soft physics and from 44 to 32 at a 0.25 ms step. Tests of offsetting the initial outer toward landing slightly toward the tile center are in progress. Pulse Bridge remains an experimental chart at this point.

@@ -1,0 +1,9 @@
+{
+  "raised_mount": {"hand_height_m": 0.00125},
+  "lowered_mount": {"hand_height_m": -0.00125},
+  "soft_finger_control": {"finger_gain": 0.78},
+  "strong_finger_control": {"finger_gain": 1.22},
+  "raised_grippy_soft": {"hand_height_m": 0.00075, "friction": 1.25, "wrist_stiffness": 0.8},
+  "fast_control": {"control_steps": 2},
+  "slow_control": {"control_steps": 6}
+}

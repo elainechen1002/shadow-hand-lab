@@ -1,0 +1,23 @@
+{
+  "reference": {},
+  "support_window": {
+    "opposed_support_window_s": 0.064
+  },
+  "soft_support": {
+    "opposed_support_window_s": 0.064,
+    "opposed_toward_wrist_gain": 2.2
+  },
+  "toward_first": {
+    "opposed_stagger_s": 0.012
+  },
+  "away_first": {
+    "opposed_stagger_s": -0.012
+  },
+  "parallel": {
+    "parallel_toward_stagger_s": 0.012
+  },
+  "early_and_parallel": {
+    "opposed_stagger_s": 0.012,
+    "parallel_toward_stagger_s": 0.012
+  }
+}

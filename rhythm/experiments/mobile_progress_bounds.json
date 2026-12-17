@@ -1,0 +1,38 @@
+{
+  "outer_toward_inset_rad": [
+    0.027,
+    0.095
+  ],
+  "toward_wait_s": [
+    0.033,
+    0.057
+  ],
+  "toward_min_s": [
+    0.063,
+    0.087
+  ],
+  "toward_force_gain_rad_per_n": [
+    0.004,
+    0.022
+  ],
+  "toward_end_flexion_rad": [
+    0.48,
+    0.61
+  ],
+  "toward_end_tendon_rad": [
+    1.18,
+    1.37
+  ],
+  "away_start_tendon_rad": [
+    1.045,
+    1.144
+  ],
+  "away_wait_s": [
+    0.03,
+    0.058
+  ],
+  "hold_flexion_rad": [
+    0.067,
+    0.114
+  ]
+}

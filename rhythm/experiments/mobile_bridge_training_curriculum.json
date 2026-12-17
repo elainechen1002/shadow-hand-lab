@@ -1,0 +1,18 @@
+{
+  "training": [
+    "mix",
+    "relay",
+    "sprint",
+    "transfer",
+    "bridge",
+    "bridge"
+  ],
+  "validation": [
+    "mix",
+    "relay",
+    "sprint",
+    "transfer",
+    "bridge",
+    "bridge"
+  ]
+}

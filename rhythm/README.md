@@ -16,6 +16,7 @@ Use the project's Python 3.12 virtual environment and install the root `requirem
 .venv/bin/python -m rhythm.demo --chart quartets --speed 0.5
 .venv/bin/python -m rhythm.demo --chart span --speed 0.5
 .venv/bin/python -m rhythm.demo --chart transfer --bpm 185 --seed 14058300
+.venv/bin/python -m rhythm.demo --chart bridge --speed 0.5
 ```
 
 ### Five-lane training and verification
@@ -25,6 +26,10 @@ The default **Crossfade** chart uses all five tiles, with chords, a hold, repeat
 On 168 fresh charts at 100, 145, and 185 BPM, the updated checkpoint scored 4,877/4,878 nominal, 4,876/4,878 with higher friction and a softer wrist, and 4,878/4,878 when that condition ran at a 0.25 ms physics step. The hand hit all 432 fast transfer notes in each setting, with zero broken holds across the full bank. The audit of the earlier release found that training reduced mean timing error from 3.915 ms to 2.083 ms using the same motion rules, with four fewer nominal hits than scripted finger weights. [Follow-up results](experiments/mobile_followup_results.json) · [Earlier audit](experiments/mobile_results.json)
 
 Cross-entropy reinforcement learning tuned the finger and slide timing. The controller uses fresh contact to prepare the next move and short chart lookahead to select a side or midline stance. The release uses seed 41989 from the varied-physics-step runs. Held Reach verifies continuous outer-tile holds while other fingers tap and repeat. Four Across verifies all five four-tile combinations. [Experiment notes](experiments/NOTES.md)
+
+### Paired outer flicks
+
+**Pulse Bridge** moves the hand to midline to swipe on both outer tiles in the same phrase, sometimes while another finger holds. The demo scores 12/13 with no extra touches and zero hits with contact disabled. Across 30 fresh Bridge charts, the moving-hand and contact feedback hit 598/642 nominal, 579/642 under grippy/soft physics, and 532/642 at a 0.25 ms timestep in that condition. The earlier release hit 378, 377, and 367. Most remaining fine-step misses are away flicks that time out. Use `--chart bridge-mix` for a generated chart using the same checkpoint. [Bridge replay](bridge-preview.mp4) · [Bridge results](experiments/mobile_bridge_results.json)
 
 ```sh
 .venv/bin/python -m rhythm.mobile_evaluate --checkpoint rhythm/checkpoint_mobile.json --seed 19012700 --per-tempo 8 --perturb --mechanics rhythm/experiments/mobile_contact_mechanics.json --sprint --wide --quartets --span --transfer

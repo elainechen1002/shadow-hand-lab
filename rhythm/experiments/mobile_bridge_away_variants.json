@@ -1,0 +1,20 @@
+{
+  "reference": {},
+  "static": {
+    "away_end_tendon_rad": 0.24
+  },
+  "extend": {
+    "away_late_extension_rad": 0.13
+  },
+  "unload": {
+    "away_late_unload_rad": 0.048
+  },
+  "combined": {
+    "away_late_extension_rad": 0.11,
+    "away_late_unload_rad": 0.04
+  },
+  "larger": {
+    "away_late_extension_rad": 0.175,
+    "away_late_unload_rad": 0.065
+  }
+}

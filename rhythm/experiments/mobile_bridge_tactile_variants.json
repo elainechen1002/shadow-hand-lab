@@ -1,0 +1,22 @@
+{
+  "reference": {},
+  "force_10": {
+    "toward_force_target_n": 10.0,
+    "toward_force_gain_rad_per_n": 0.012
+  },
+  "force_15": {
+    "toward_force_target_n": 15.0,
+    "toward_force_gain_rad_per_n": 0.012
+  },
+  "rise_12": {
+    "toward_rise_gain_rad_per_m": 12.0
+  },
+  "rise_24": {
+    "toward_rise_gain_rad_per_m": 24.0
+  },
+  "both": {
+    "toward_force_target_n": 12.0,
+    "toward_force_gain_rad_per_n": 0.009,
+    "toward_rise_gain_rad_per_m": 17.0
+  }
+}

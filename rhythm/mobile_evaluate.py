@@ -21,7 +21,8 @@ from .evaluate import flick_failure, require
 from .experiments.mechanics_bank import load_journal
 from .mobile_charts import MOBILE_STAGES, mobile_chart
 from .mobile_control import MobilePolicy
-from .mobile_holdout import bridge_chart, quartet_chart, relay_chart, span_chart, sprint_chart, transfer_chart, wide_chart
+from .mobile_holdout import (bridge_chart, counterstep_chart, quartet_chart, relay_chart,
+                             span_chart, sprint_chart, transfer_chart, wide_chart)
 from .model import FINGERS, MOBILE_LANE_COUNT, SLIDE_LIMIT
 from .play import Game, PARAMETERS, SCRIPT_WEIGHTS
 from .train import MOBILE_CHECKPOINT, load_policy, save
@@ -29,7 +30,8 @@ from .train import MOBILE_CHECKPOINT, load_policy, save
 
 TEST_SEED = 3_104_600
 GENERATORS = {chart.__name__: chart for chart in (
-    mobile_chart, relay_chart, sprint_chart, wide_chart, quartet_chart, span_chart, transfer_chart, bridge_chart,
+    mobile_chart, relay_chart, sprint_chart, wide_chart, quartet_chart, span_chart, transfer_chart,
+    bridge_chart, counterstep_chart,
 )}
 
 
@@ -128,10 +130,11 @@ class Bench:
     def trial(self, case):
         condition, family, bpm, seed = case
         chart = GENERATORS[family](np.random.default_rng(seed), bpm)
+        chart_hash = sha256(json.dumps([asdict(note) for note in chart.notes], separators=(",", ":")).encode()).hexdigest()
         self.dynamics.apply(self.conditions[condition])
         return {"case": list(case), "rows": [
             {"condition": condition, "family": family, "bpm": bpm, "seed": seed, "policy": name,
-             **measure(self.game, chart, policy)} for name, policy in self.policies.items()
+             "chart_sha256": chart_hash, **measure(self.game, chart, policy)} for name, policy in self.policies.items()
         ]}
 
 
@@ -237,6 +240,7 @@ def main():
     parser.add_argument("--span", action="store_true", help="Include holds with notes across the panel")
     parser.add_argument("--transfer", action="store_true", help="Include fast transfers before and after holds")
     parser.add_argument("--bridge", action="store_true", help="Include two outer flicks with short spacing and optional holds")
+    parser.add_argument("--counterstep", action="store_true", help="Include repeated flick reversals with alternating hand positions")
     parser.add_argument("--motion-matched-script", action="store_true",
                         help="Run the scripted finger weights with the checkpoint's motion settings")
     parser.add_argument("--workers", type=int, default=1)
@@ -315,6 +319,8 @@ def main():
         generators.append("transfer_chart")
     if args.bridge:
         generators.append("bridge_chart")
+    if args.counterstep:
+        generators.append("counterstep_chart")
     try:
         cases = evaluation_cases(args.cases, conditions, generators, args.tempos, args.seed, args.per_tempo)
     except (OSError, ValueError) as error:
@@ -323,7 +329,8 @@ def main():
     tested_families = dict.fromkeys(case[1] for case in cases)
     tested_tempos = dict.fromkeys(case[2] for case in cases)
     rows = run_bank(bench, paths, names, cases, args)
-    report = {"seed_base": args.seed, "per_tempo": args.per_tempo, "controls": controls, "rows": rows}
+    report = {"seed_base": args.seed, "per_tempo": args.per_tempo, "controls": controls, "rows": rows,
+              "conditions": {name: asdict(conditions[name]) for name in tested_conditions}}
     report["summary"] = {key: {policy: summarize([row for row in rows if row["condition"] == key and row["policy"] == policy])
                                for policy in policies} for key in tested_conditions}
     report["by_tempo"] = {key: {str(bpm): {policy: summarize([row for row in rows if row["condition"] == key

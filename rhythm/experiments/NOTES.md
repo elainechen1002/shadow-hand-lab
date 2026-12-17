@@ -1258,3 +1258,158 @@ run=rhythm/experiments/runs/mobile-bridge-feedback
 The independent run hit all 432 fast transfer notes in each setting, against 424, 416 and 428 from the previous release. The full seven-family results were 4,877/4,878 at nominal physics, 4,876/4,878 with higher friction and softer wrist, and 4,878/4,878 when that condition ran at a 0.25 ms step. The last hit came from measured away preparation feedback. The new profile keeps trained seed 41989 and adds the confirmed routing and preparation settings. The starting release checkpoint is preserved with the routing profiles.
 
 In the toward single-flick development bank, changing only the toward approach lead to the scripted value recovered five hits and removed 15 extra touches in aggregate. The Bridge family showed a different pattern. Shorter and/or firmer toward commands had mixed results, and increasing active abduction resistance recovered at most a few notes. After-contact retraction improved nominal Bridge hits from 220 to 224 and reduced extras from 70 to 41. Extras fell from 91 to 46 under grippy/soft physics and from 44 to 32 at a 0.25 ms step. Tests of offsetting the initial outer toward landing slightly toward the tile center are in progress. Pulse Bridge remains an experimental chart at this point.
+
+### Paired Pulse Bridge training started
+
+Moving the initial toward landing inward by 0.062 rad gave the swipe room before the panel edge. On the small Bridge pose development bank, the inward start gained six hits nominal and two grippy/soft, with zero broken holds. Starting the toward sweep at 25 ms made this bank worse. Freeze the 45 ms starting sweep and the retraction after a physical release, then allow bounded policy search to tune them and the contact support.
+
+Three seed pairs start from the same 41989 weights with the inward start. Each pair gets the same number of rollouts and validates on the same mixes, including the paired flick charts. The control arm trains on the existing mixed families. The curriculum adds Bridge episodes in two of six case positions in stage 3. Both vary friction, wrist stiffness, and physics resolution. The 0.25 ms condition remains independently held out.
+
+```sh
+for arm in control curriculum; do
+  for seed in 52201 52337 52589; do
+    run="rhythm/experiments/runs/mobile-bridge-train-$arm-$seed"
+    mkdir -p "$run"
+    .venv/bin/python -u -m rhythm.train --suite mobile --seed "$seed" --iterations 9 --population 11 --cases 12 \
+      --tempos 106 130 155 172 195 214 --mobile-mix "rhythm/experiments/mobile_bridge_training_$arm.json" \
+      --profile rhythm/experiments/mobile_bridge_training_profile.json \
+      --motion-bounds rhythm/experiments/mobile_bridge_training_bounds.json \
+      --domain rhythm/experiments/mobile_bridge_training_domain.json \
+      --warm-start rhythm/experiments/runs/mobile-bridge-pose/inset_62_wait_45.json \
+      --output "$run/checkpoint.json" --state "$run/search_state.json" | tee -a "$run/train.log"
+  done
+done
+```
+
+The current main checkpoint remains the independently verified routing release. If source changes before this search finishes, resume from `$run/source` with the same module and training command.
+
+### Loaded-pad feedback experiment started
+
+The Bridge traces showed the pad rising 3–5 mm from its lowest position during the rolling sweep, before some contacts dropped. A separate experiment compares raising proximal flexion only when the loaded sensor's normal force falls below a target, based on the observed upward pad motion, and using both signals. The change begins at least 16 ms after actual contact, with a bounded additive command. Nearness to a scoring threshold or a judge outcome supplies no controller input. The six training searches continue from their earlier source snapshot without this experimental change.
+
+```sh
+run=rhythm/experiments/runs/mobile-bridge-tactile
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$run/reference.json" --checkpoint "$run/force_10.json" --checkpoint "$run/force_15.json" \
+  --checkpoint "$run/rise_12.json" --checkpoint "$run/rise_24.json" --checkpoint "$run/both.json" \
+  --cases rhythm/experiments/mobile_bridge_development_cases.json --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --bridge --perturb --workers 4 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Toward force feedback result and paired timing probe started
+
+The 10 N force reference recovered 3, 11, and 2 Bridge notes in the three development settings and reduced extras from 24 to 21 nominal and from 54 to 45 at high friction. The pad-height-only feedback changed fewer outcomes. Lock the simpler force feedback for the next probe. The paired routing comparison across 168 distinct chart seeds was +29 hits with the settings in the pushed release. A bootstrap that keeps repeat physics trials together estimates the hit-rate difference at +0.198 percentage points, with a central 95% interval of +0.076 to +0.359.
+
+The original four-lane controller already supports small timing offsets between flick fingers. Test those offsets with the moving-hand layout. Check advancing either member of simultaneous opposite-direction pairs, staggering simultaneous toward pairs, and widening wrist support for short nonzero gaps. The simulation judge still judges original chart times.
+
+```sh
+run=rhythm/experiments/runs/mobile-bridge-phase
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$run/reference.json" --checkpoint "$run/support_window.json" --checkpoint "$run/soft_support.json" \
+  --checkpoint "$run/toward_first.json" --checkpoint "$run/away_first.json" --checkpoint "$run/parallel.json" \
+  --checkpoint "$run/early_and_parallel.json" --cases rhythm/experiments/mobile_bridge_development_cases.json \
+  --mechanics rhythm/experiments/mobile_contact_mechanics.json --bridge --perturb --workers 5 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Hardware-envelope diagnostic started
+
+Friction and wrist stiffness cover only part of the simulator's variation. Test separately raising or lowering the mount, scaling finger actuator gains, and changing how often the controller reads the physics. Chart seeds and the simulator step are matched across conditions. These are fresh diagnostics for choosing the next training experiment. The game and scoring rules remain the same.
+
+```sh
+run=rhythm/experiments/runs/mobile-followup-mechanics
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-followup-routing/both_and_away.json \
+  --checkpoint rhythm/experiments/runs/mobile-bridge-pose/inset_62_wait_45.json \
+  --checkpoint rhythm/experiments/runs/mobile-bridge-tactile/force_10.json \
+  --cases rhythm/experiments/mobile_followup_mechanics_cases.json --mechanics rhythm/experiments/mobile_followup_mechanics.json \
+  --bridge --workers 5 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Pulse Bridge curriculum confirmation started
+
+All six searches finished. Validation reward per note improved by 0.000, 0.013, and 0.020 in the control arm and by 0.000, 0.016, and 0.027 in the Bridge curriculum arm. Compare all six and their shared starting weights on fresh matched charts. Pulse Bridge has greater representation so its per-direction failure differences can be measured, with the other seven families included as preservation controls.
+
+```sh
+run=rhythm/experiments/runs/mobile-bridge-train-confirm
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-bridge-pose/inset_62_wait_45.json \
+  --checkpoint rhythm/experiments/runs/mobile-bridge-train-control-52201/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-bridge-train-control-52337/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-bridge-train-control-52589/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-bridge-train-curriculum-52201/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-bridge-train-curriculum-52337/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-bridge-train-curriculum-52589/checkpoint.json \
+  --cases rhythm/experiments/mobile_bridge_training_holdout_cases.json \
+  --mechanics rhythm/experiments/mobile_contact_mechanics.json --bridge --span --wide --quartets \
+  --perturb --workers 7 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Hardware diagnostics and measured clearance compensation started
+
+The prior Bridge force controller hit 117/128 on nominal Bridge patterns. Raising the mount 1.25 mm dropped that to 111/128, while lowering it raised the score to 121/128. A 0.75 mm height increase combined with high friction and a soft wrist gave 109/128 with one broken hold. Changing finger actuator strength or update rate had much smaller hit-count effects. Check whether the hand can compensate using its measured starting fingertip height. The controller compares that measurement with the nominal rest pose and adjusts the flexion of active fingers. The randomization input itself is unavailable to the policy.
+
+```sh
+run=rhythm/experiments/runs/mobile-clearance-development
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$run/reference.json" --checkpoint "$run/gain_8.json" --checkpoint "$run/gain_13.json" --checkpoint "$run/gain_19.json" \
+  --cases rhythm/experiments/mobile_clearance_development_cases.json --mechanics rhythm/experiments/mobile_followup_mechanics.json \
+  --bridge --workers 5 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Flick roll result and late-away motion experiment started
+
+Advancing the toward end flexion to 0.54 rad and reducing terminal tendon curl to 1.28 rad raised scores from 130, 125 and 120 out of 144 to 137, 132 and 124. Extras fell from 49 to 21 in total. The tests changing only the opposing timing window were smaller and inconsistent. At quarter step most remaining away timeouts stayed loaded until the scoring deadline and traveled about 6.18–6.90 mm. Compare fixed extension with progress-based extra extension, pressure relief, and the combined response. The adaptive arms only correct lag behind measured outward displacement late in a physical swipe.
+
+```sh
+run=rhythm/experiments/runs/mobile-bridge-away-progress
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$run/reference.json" --checkpoint "$run/static.json" --checkpoint "$run/extend.json" \
+  --checkpoint "$run/unload.json" --checkpoint "$run/combined.json" --checkpoint "$run/larger.json" \
+  --cases rhythm/experiments/mobile_bridge_development_cases.json --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --bridge --perturb --workers 5 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Held-out curriculum result and Bridge integration confirmation started
+
+The best trained seed, 52589, gained 14 hits over the same starting weights in the 96-chart held-out bank. Its Bridge scores were 448, 444, and 413 out of 518, against 445, 443, and 403. Two paired seeds were tied with the warm start or gave up some hits. The comparison does not establish that the curriculum improves every seed. The main gain was at 0.25 ms. Select 52589 for a new comparison of the role of training, force feedback, and the new roll pose on independent chart seeds. Keep the ordinary release as the control for changes outside Bridge.
+
+```sh
+run=rhythm/experiments/runs/mobile-bridge-integrated
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-followup-routing/both_and_away.json \
+  --checkpoint "$run/trained.json" --checkpoint "$run/force.json" --checkpoint "$run/roll.json" \
+  --checkpoint rhythm/experiments/runs/mobile-bridge-roll/flex_54_curl_128.json \
+  --cases rhythm/experiments/mobile_bridge_integrated_cases.json \
+  --mechanics rhythm/experiments/mobile_contact_mechanics.json --bridge --span --quartets --wide \
+  --perturb --workers 7 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Bridge integration and flick-progress training started
+
+The integrated 52589 controller with force and the new toward roll hit 595, 578 and 542 out of 642 Bridge notes. The previous published checkpoint scored 378, 377 and 367. With the same force and roll changes, the earlier 41989 weights hit 598, 579 and 532, with a total of 165 extras against 216 for seed 52589. For now the 41989 combination scores better on the game reward. Both cleared existing signature charts. On the new paired-flick fixture, the previous release scored 8/13 and both combinations scored 12/13 with no extras. All hits disappeared with physical contact turned off. The next run will use the cleaner 41989 combination as the common warm start.
+
+Shortfalls below 7 mm provide a physical signal about why a flick failed. Compare a positive training term proportional to measured signed swipe progress with the existing game reward, using three paired seeds. Genuine successful flicks still score only when contact lasts until 7 mm of travel, and both arms select checkpoints on the original unshaped reward. Both see identical mixes and mechanics distributions, including 0.25 ms physics.
+
+```sh
+for arm in reward progress; do
+  for seed in 61137 61367 61813; do
+    run="rhythm/experiments/runs/mobile-progress-$arm-$seed"
+    mkdir -p "$run"
+    weight=0
+    if [ "$arm" = progress ]; then weight=.65; fi
+    .venv/bin/python -u -m rhythm.train --suite mobile --seed "$seed" --iterations 8 --population 12 --cases 12 \
+      --tempos 106 130 155 172 195 214 --mobile-mix rhythm/experiments/mobile_progress_mix.json \
+      --flick-training-progress "$weight" --profile rhythm/experiments/mobile_progress_profile.json \
+      --motion-bounds rhythm/experiments/mobile_progress_bounds.json --domain rhythm/experiments/mobile_progress_domain.json \
+      --warm-start rhythm/experiments/runs/mobile-bridge-roll/flex_54_curl_128.json \
+      --output "$run/checkpoint.json" --state "$run/search_state.json" | tee -a "$run/train.log"
+  done
+done
+```

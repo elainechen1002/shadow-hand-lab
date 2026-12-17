@@ -13,6 +13,7 @@ import numpy as np
 
 from .charts import STAGES, TRAIN_TEMPOS, generated_chart
 from .dynamics import Dynamics, Factors
+from .judge import FLICK_DISTANCE
 from .mobile_charts import MOBILE_STAGES, mobile_chart
 from .mobile_control import MobilePolicy
 from .mobile_holdout import bridge_chart, quartet_chart, relay_chart, span_chart, sprint_chart, transfer_chart, wide_chart
@@ -98,7 +99,8 @@ def batch(rng, cases, stage, suite="standard", tempos=TRAIN_TEMPOS, mobile_sprin
 
 def train(seed, iterations, population, cases, *, motion=None, state_path=None,
           suite="standard", start_weights=None, tempos=TRAIN_TEMPOS, domain=None, motion_bounds=None,
-          mobile_sprints=False, mobile_validation_sprints=False, mobile_relays=False, mobile_mix=None):
+          mobile_sprints=False, mobile_validation_sprints=False, mobile_relays=False, mobile_mix=None,
+          flick_training_progress=0.):
     motion = {} if motion is None else motion
     rng = np.random.default_rng(seed)
     combined_validation = mobile_sprints or mobile_validation_sprints
@@ -146,6 +148,8 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
     if search:
         config["motion_bounds"] = {name: list(bounds) for name, bounds in motion_bounds.items()}
         extra_sources.append(source_dir / "motion_search.py")
+    if flick_training_progress:
+        config["flick_training_progress"] = flick_training_progress
     if domain:
         extra_sources.extend(source_dir / name for name in ("dynamics.py", "training_domain.py"))
         config["domain"] = {**asdict(domain), "friction": list(domain.friction),
@@ -181,15 +185,22 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
         policy = policy_for(weights)
         evaluations += len(charts)
         if factors is None:
-            return [game.run(chart, policy).score for chart in charts]
-        scores = []
+            return [game.run(chart, policy) for chart in charts]
+        trials = []
         for chart, trial in zip(charts, factors, strict=True):
             dynamics.apply(trial)
-            scores.append(game.run(chart, policy).score)
-        return scores
+            trials.append(game.run(chart, policy))
+        return trials
 
-    def fitness(scores, charts):
-        return float(np.mean([score.reward / len(chart.notes) for score, chart in zip(scores, charts, strict=True)]))
+    def fitness(trials, progress=0.):
+        values = []
+        for trial in trials:
+            value = trial.score.reward
+            if progress:
+                value += progress * sum(min(1., max(0., result.travel_mm / (1000 * FLICK_DISTANCE)))
+                                        for result in trial.results if result.travel_mm is not None)
+            values.append(value / len(trial.chart.notes))
+        return float(np.mean(values))
 
     for iteration in range(len(log), iterations):
         stage = 2 if iteration < max(1, iterations // 3) else 3
@@ -199,14 +210,17 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
         factors = domain.sample(len(charts), seed, iteration) if domain else None
         sample = np.clip(rng.normal(center, spread, size=(population-3, len(center))), -1, 1)
         candidates = np.vstack((center, champions[-1], initial, sample))
-        returns = np.array([fitness(rollout(weights, charts, factors), charts) for weights in candidates])
+        evaluated = [rollout(weights, charts, factors) for weights in candidates]
+        returns = np.array([fitness(trials, flick_training_progress) for trials in evaluated])
         top = np.argsort(returns)[-max(2, population//4):]
         elites = candidates[top]
         center = .25 * center + .75 * elites.mean(axis=0)
         spread = np.maximum(.07, .3 * spread + .7 * elites.std(axis=0))
         champions.append(elites[-1].copy())
-        best = float(returns[top[-1]])
+        best = fitness(evaluated[top[-1]])
         log.append({"iteration": iteration+1, "stage": stage, "best_reward_per_note": round(best, 5)})
+        if flick_training_progress:
+            log[-1]["best_training_fitness"] = round(float(returns[top[-1]]), 5)
         if factors is not None:
             log[-1]["factors"] = [asdict(trial) for trial in factors]
         if state_path is not None:
@@ -219,7 +233,7 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
 
     finalists = np.unique(np.vstack((champions, center)), axis=0)
     finalist_trials = [rollout(weights, validation, validation_factors) for weights in finalists]
-    validation_scores = [fitness(trials, validation) for trials in finalist_trials]
+    validation_scores = [fitness(trials) for trials in finalist_trials]
     if dynamics:
         dynamics.apply(Factors())
     eligible = range(len(finalists))
@@ -236,7 +250,7 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
     best = max(eligible, key=lambda index: validation_scores[index])
     untrained = initial.copy()
     untrained[:len(PARAMETERS)] = 0.
-    baseline = fitness(rollout(untrained, validation, validation_factors), validation)
+    baseline = fitness(rollout(untrained, validation, validation_factors))
     warm = next(index for index, weights in enumerate(finalists) if np.array_equal(weights, initial))
     record = {
         "version": VERSION, "method": "episodic cross-entropy policy search with reward from physical contacts",
@@ -253,10 +267,12 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
     if domain:
         record["domain"] = config["domain"]
         record["validation_factors"] = config["validation_factors"]
-        record["validation"] = {name: [score.record() for score in finalist_trials[index]]
+        record["validation"] = {name: [trial.score.record() for trial in finalist_trials[index]]
                                 for name, index in (("warm_start", warm), ("selected", best))}
     if search:
         record["motion_bounds"] = config["motion_bounds"]
+    if flick_training_progress:
+        record["flick_training_progress"] = flick_training_progress
     if mobile:
         record.update(mobile_sprints=mobile_sprints, mobile_validation_sprints=combined_validation, mobile_relays=mobile_relays)
         if mobile_mix:
@@ -283,6 +299,8 @@ def main():
                         help="Use the same sprint validation bank for a control without sprint training")
     parser.add_argument("--mobile-relays", action="store_true", help="Include Outer Relay charts in training and validation")
     parser.add_argument("--mobile-mix", type=Path, help="JSON lists of five-lane training and validation chart families")
+    parser.add_argument("--flick-training-progress", type=float, default=0.,
+                        help="Training reward for measured travel toward a flick, independent of validation and game scoring")
     parser.add_argument("--warm-start", type=Path, help="Seed the search with the learned weights from this checkpoint")
     args = parser.parse_args()
     if args.output is None:
@@ -291,6 +309,8 @@ def main():
         parser.error("Use a seed in [0, 900000), at least two iterations, five candidates, and one chart.")
     if any(bpm <= 0 for bpm in args.tempos):
         parser.error("Training tempos must be positive.")
+    if not np.isfinite(args.flick_training_progress) or args.flick_training_progress < 0.:
+        parser.error("Flick training progress weight must be finite and nonnegative.")
     legacy_mix = args.mobile_sprints or args.mobile_validation_sprints or args.mobile_relays
     if (legacy_mix or args.mobile_mix) and args.suite != "mobile":
         parser.error("Five-lane chart families require --suite mobile.")
@@ -318,7 +338,8 @@ def main():
     record = train(args.seed, args.iterations, args.population, args.cases, motion=motion, state_path=args.state,
                    suite=args.suite, start_weights=start_weights, tempos=args.tempos, domain=domain, motion_bounds=bounds,
                    mobile_sprints=args.mobile_sprints, mobile_validation_sprints=args.mobile_validation_sprints,
-                   mobile_relays=args.mobile_relays, mobile_mix=mobile_mix)
+                   mobile_relays=args.mobile_relays, mobile_mix=mobile_mix,
+                   flick_training_progress=args.flick_training_progress)
     record["command"] = shlex.join([sys.executable, "-m", "rhythm.train", *sys.argv[1:]])
     save(args.output, record)
     print(f"Saved {args.output} after {record['episodes']} rollouts")

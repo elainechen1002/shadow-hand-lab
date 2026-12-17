@@ -148,3 +148,30 @@ def bridge_chart(rng, bpm, phrases=6):
         time = tail + max(.166, .44 * beat)
         bank = 1 - bank
     return Chart("Pulse Bridge Variations", tuple(notes), bpm, MOBILE_LANE_COUNT)
+
+
+def counterstep_chart(rng, bpm, phrases=5):
+    """Repeat reversals on one finger before moving to the opposite side."""
+    beat = 60. / bpm
+    time = .59
+    bank = int(rng.integers(2))
+    notes = []
+    for _ in range(phrases):
+        edge = 4 * bank
+        swipe = int(rng.choice((1, 2, 3))) if rng.random() < .4 else edge
+        support, accent = map(int, rng.choice([lane for lane in range(bank, bank + 4) if lane != swipe],
+                                             size=2, replace=False))
+        first = time + max(.120, .32 * beat)
+        interval = max(.117, float(rng.uniform(.33, .48)) * beat)
+        direction = int(rng.choice((-1, 1)))
+        notes.append(Note(time, edge))
+        tail = first + 2. * interval
+        for index in range(3):
+            notes.append(Note(first + index * interval, swipe, "flick", direction=direction * (-1)**index))
+        if rng.random() < .55:
+            hold = first + .042
+            notes.append(Note(hold, support, "hold", tail + .085 - hold))
+        notes.append(Note(first + .66 * interval, accent))
+        time = tail + max(.267, .62 * beat)
+        bank = 1 - bank
+    return Chart("Counterstep", tuple(notes), bpm, MOBILE_LANE_COUNT)

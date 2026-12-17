@@ -1,0 +1,23 @@
+{
+  "randomize_training": true,
+  "friction": [
+    0.76,
+    1.31
+  ],
+  "wrist_stiffness": [
+    0.75,
+    1.21
+  ],
+  "nominal_fraction": 0.25,
+  "physics_timesteps_s": [
+    0.00025,
+    0.0005,
+    0.001
+  ],
+  "randomize_timestep": true,
+  "mount_height_m": [
+    -0.001,
+    0.001
+  ],
+  "randomize_mount_height": false
+}

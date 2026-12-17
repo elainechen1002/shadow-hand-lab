@@ -15,9 +15,12 @@ class Domain:
     nominal_fraction: float = .5
     physics_timesteps_s: tuple[float, ...] = ()
     randomize_timestep: bool = False
+    mount_height_m: tuple[float, float] = (0., 0.)
+    randomize_mount_height: bool = False
 
     def __post_init__(self):
-        if (type(self.randomize_training) is not bool or type(self.randomize_timestep) is not bool
+        if (any(type(enabled) is not bool for enabled in (self.randomize_training, self.randomize_timestep,
+                                                         self.randomize_mount_height))
                 or not 0 <= self.nominal_fraction <= 1):
             raise ValueError("Specify whether to randomize and a nominal fraction in [0, 1].")
         for bounds in (self.friction, self.wrist_stiffness):
@@ -28,6 +31,11 @@ class Domain:
             raise ValueError("Physics timesteps must be finite and positive.")
         if self.randomize_timestep and not self.physics_timesteps_s:
             raise ValueError("List candidate physics timesteps before randomizing them.")
+        low, high = self.mount_height_m
+        if not (low <= 0. <= high and np.isfinite((low, high)).all()):
+            raise ValueError("Mount height bounds must be finite and include nominal.")
+        if self.randomize_mount_height and low == high:
+            raise ValueError("Set a nonzero mount height range before randomizing it.")
 
     def sample(self, count, seed, epoch, *, validation=False):
         if not self.randomize_training and not validation:
@@ -41,5 +49,9 @@ class Domain:
         chosen = (rng.choice(self.physics_timesteps_s, size=perturbed) if self.physics_timesteps_s
                   else (None,) * perturbed)
         timesteps = chosen if self.randomize_timestep or validation else (None,) * perturbed
-        cases = [Factors()] * nominal + [Factors(f, w, timestep_s=dt) for f, w, dt in zip(friction, stiffness, timesteps)]
+        height_rng = np.random.default_rng([seed, epoch, 87623 if validation else 94631])
+        heights = (height_rng.uniform(*self.mount_height_m, size=perturbed)
+                   if self.randomize_mount_height or validation else (0.,) * perturbed)
+        cases = [Factors()] * nominal + [Factors(f, w, timestep_s=dt, hand_height_m=h)
+                                         for f, w, dt, h in zip(friction, stiffness, timesteps, heights, strict=True)]
         return tuple(cases[index] for index in rng.permutation(count))

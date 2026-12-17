@@ -19,9 +19,10 @@ from .charts import TEST_TEMPOS
 from .dynamics import Dynamics, Factors
 from .evaluate import flick_failure, require
 from .experiments.mechanics_bank import load_journal
+from .experiments.tangent_feedback import TangentFeedback
 from .mobile_charts import MOBILE_STAGES, mobile_chart
 from .mobile_control import MobilePolicy
-from .mobile_holdout import (bridge_chart, counterstep_chart, quartet_chart, relay_chart,
+from .mobile_holdout import (bridge_chart, counterstep_chart, medley_chart, quartet_chart, relay_chart,
                              span_chart, sprint_chart, transfer_chart, wide_chart)
 from .model import FINGERS, MOBILE_LANE_COUNT, SLIDE_LIMIT
 from .play import Game, PARAMETERS, SCRIPT_WEIGHTS
@@ -31,7 +32,7 @@ from .train import MOBILE_CHECKPOINT, load_policy, save
 TEST_SEED = 3_104_600
 GENERATORS = {chart.__name__: chart for chart in (
     mobile_chart, relay_chart, sprint_chart, wide_chart, quartet_chart, span_chart, transfer_chart,
-    bridge_chart, counterstep_chart,
+    bridge_chart, counterstep_chart, medley_chart,
 )}
 
 
@@ -91,7 +92,9 @@ def measure(game, chart, policy, *, contact=True):
             "outer_chord_max_gap_ms": round(max(onset_gaps), 3) if onset_gaps else None,
             "quartets": len(quartets), "quartets_hit": len(quartet_gaps),
             "quartet_max_gap_ms": round(max(quartet_gaps), 3) if quartet_gaps else None,
-            "outer_flick_pairs": len(flick_pairs), "outer_flick_pairs_hit": sum(first and second for first, second in flick_pairs)}
+            "outer_flick_pairs": len(flick_pairs), "outer_flick_pairs_hit": sum(first and second for first, second in flick_pairs),
+            "mujoco_warnings": {mujoco.mjtWarning(index).name: int(count)
+                                for index, count in enumerate(game.data.warning.number) if count}}
 
 
 def summarize(rows):
@@ -107,14 +110,17 @@ def summarize(rows):
     totals["quartet_max_gap_ms"] = max((row["quartet_max_gap_ms"] for row in rows
                                         if row["quartet_max_gap_ms"] is not None), default=None)
     failures = Counter()
+    warnings = Counter()
     for row in rows:
         failures.update(row["failures"])
+        warnings.update(row.get("mujoco_warnings", {}))
     totals["failures"] = dict(failures)
+    totals["mujoco_warnings"] = dict(warnings)
     return totals
 
 
 class Bench:
-    def __init__(self, paths, names, conditions, motion_matched_script):
+    def __init__(self, paths, names, conditions, motion_matched_script, tangent_gains):
         self.game = Game(MOBILE_LANE_COUNT)
         self.dynamics = Dynamics(self.game)
         self.conditions = conditions
@@ -126,6 +132,8 @@ class Bench:
         if motion_matched_script:
             motion = json.loads(paths[0].read_text())["motion"]
             self.policies["script_matched"] = MobilePolicy(SCRIPT_WEIGHTS).configure_flicks(motion)
+        for index, gain in enumerate(tangent_gains, 1):
+            self.policies[f"tangent_{index}"] = TangentFeedback(load_policy(paths[0]), self.game, gain)
 
     def trial(self, case):
         condition, family, bpm, seed = case
@@ -141,9 +149,9 @@ class Bench:
 worker_bench = None
 
 
-def init_worker(paths, names, conditions, motion_matched_script):
+def init_worker(paths, names, conditions, motion_matched_script, tangent_gains):
     global worker_bench
-    worker_bench = Bench(paths, names, conditions, motion_matched_script)
+    worker_bench = Bench(paths, names, conditions, motion_matched_script, tangent_gains)
 
 
 def trial_worker(case):
@@ -180,9 +188,10 @@ def run_bank(bench, paths, names, cases, args):
         "judge", "evaluate", "dynamics", "train", "motion_search", "training_domain",
     )]
     sources.extend(Path(__file__).with_name("experiments") / f"{name}.py"
-                   for name in ("parallel_feedback", "mechanics_bank"))
+                   for name in ("parallel_feedback", "mechanics_bank", "tangent_feedback"))
     config = {"cases": [list(case) for case in cases], "conditions": {k: asdict(v) for k, v in conditions.items()},
               "motion_matched_script": args.motion_matched_script,
+              "away_tangent_gains": args.away_tangent_gain,
               "checkpoint_sha256": [sha256(path.read_bytes()).hexdigest() for path in paths],
               "warm_sha256": sha256(Path(__file__).with_name("checkpoint_precision.json").read_bytes()).hexdigest(),
               "sources": {path.name: sha256(path.read_bytes()).hexdigest() for path in sources},
@@ -210,7 +219,8 @@ def run_bank(bench, paths, names, cases, args):
         print(f"Saved {len(completed)}/{len(cases)} matched charts", flush=True)
         if args.workers > 1 and pending:
             workers = stack.enter_context(ProcessPoolExecutor(max_workers=args.workers, initializer=init_worker,
-                                                              initargs=(paths, names, conditions, args.motion_matched_script)))
+                                                              initargs=(paths, names, conditions, args.motion_matched_script,
+                                                                        args.away_tangent_gain)))
             results = workers.map(trial_worker, pending)
         else:
             results = map(bench.trial, pending)
@@ -243,6 +253,8 @@ def main():
     parser.add_argument("--counterstep", action="store_true", help="Include repeated flick reversals with alternating hand positions")
     parser.add_argument("--motion-matched-script", action="store_true",
                         help="Run the scripted finger weights with the checkpoint's motion settings")
+    parser.add_argument("--away-tangent-gain", type=float, action="append", default=[],
+                        help="Test measured away travel feedback on the first checkpoint")
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -250,6 +262,8 @@ def main():
         parser.error("Use at least one chart per tempo, a nonnegative seed, and at least one worker.")
     if len(set(args.tempos)) != len(args.tempos) or any(not 60 <= bpm <= 220 for bpm in args.tempos):
         parser.error("Choose distinct evaluation tempos from 60 to 220 BPM.")
+    if any(not np.isfinite(gain) or gain <= 0. for gain in args.away_tangent_gain):
+        parser.error("Away tangential feedback gains must be positive and finite.")
     paths = args.checkpoint or [MOBILE_CHECKPOINT]
     if len(paths) != 1 and args.motion_matched_script:
         parser.error("Compare scripted weights with one checkpoint at a time.")
@@ -265,7 +279,7 @@ def main():
             conditions.update({name: Factors(**values) for name, values in custom.items()})
         except (OSError, ValueError, TypeError) as error:
             parser.error(str(error))
-    bench = Bench(paths, names, conditions, args.motion_matched_script)
+    bench = Bench(paths, names, conditions, args.motion_matched_script, args.away_tangent_gain)
     policies = bench.policies
     controls = {}
     for name, path in zip(names, paths, strict=True):

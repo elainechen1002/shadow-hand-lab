@@ -6,7 +6,7 @@ import mujoco
 import numpy as np
 
 from .experiments.parallel_feedback import ParallelFlickControl
-from .judge import FLICK_DISTANCE, HIT_WINDOW, Judge
+from .judge import FLICK_DISTANCE, FLICK_WINDOW, HIT_WINDOW, Judge
 from .model import (DT, FINGERS, LANE_WIDTH, MOBILE_LANE_COUNT, PANEL_BIT, SLIDE_ACTUATOR,
                     SLIDE_JOINT, SLIDE_POSITIONS, WRIST_JOINT, make_model)
 
@@ -95,6 +95,13 @@ class FingerPolicy:
         self.toward_force_gain = 0.
         self.toward_rise_gain = 0.
         self.clearance_gain = 0.
+        self.lower_clearance_scale = 1.
+        self.repeat_lift_lead = 0.
+        self.repeat_switch_time = .043
+        self.tap_late_flexion = 0.
+        self.yielded_flick = np.full(4, -np.inf)
+        self.repeat_lifting = np.zeros(4, dtype=bool)
+        self.last_action_time = -np.inf
         self.away_release = .143
         self.away_delay = 0.
         self.toward_delay = 0.
@@ -145,7 +152,10 @@ class FingerPolicy:
                    "away_late_unload_rad": "away_late_unload",
                    "away_force_limit_n": "away_force_limit",
                    "away_force_gain_rad_per_n": "away_force_gain",
-                   "clearance_gain_rad_per_m": "clearance_gain"}
+                   "clearance_gain_rad_per_m": "clearance_gain",
+                   "repeat_lift_lead_s": "repeat_lift_lead",
+                   "repeat_switch_time_s": "repeat_switch_time",
+                   "tap_late_flexion_rad": "tap_late_flexion"}
         adjustments = {
             "hold_flexion_rad": "hold_flexion",
             "hold_wrist_gain": "hold_wrist_gain",
@@ -170,7 +180,7 @@ class FingerPolicy:
         allowed = ({"toward_min_s", "toward_range_s", "toward_end_flexion_rad",
                     "flick_release_m", "flick_retract_rad",
                     "slow_away_threshold_m", "away_prep_flexion_rad", "away_prep_recovery_rad",
-                    "toward_loaded_feedback_scale"}
+                    "toward_loaded_feedback_scale", "lower_clearance_scale"}
                    | switches.keys() | tendons.keys() | nonnegative.keys() | adjustments.keys())
         if motion.keys() - allowed:
             raise ValueError(f"Unknown motion settings: {motion}")
@@ -214,6 +224,11 @@ class FingerPolicy:
             if not 0. <= value <= 1.:
                 raise ValueError("Loaded toward feedback scale must be between zero and one.")
             self.toward_loaded_feedback_scale = value
+        if "lower_clearance_scale" in motion:
+            value = motion["lower_clearance_scale"]
+            if not 0. <= value <= 1.:
+                raise ValueError("Lower clearance scale must be between zero and one.")
+            self.lower_clearance_scale = value
         for key, attribute in nonnegative.items():
             if key in motion:
                 value = motion[key]
@@ -271,24 +286,65 @@ class FingerPolicy:
                    for other, notes in enumerate(observation.preview) if other != lane)
 
     def action(self, observation):
+        if self.repeat_lift_lead:
+            if observation.time <= self.last_action_time:
+                self.yielded_flick.fill(-np.inf)
+                self.repeat_lifting.fill(False)
+            self.last_action_time = observation.time
         if self.parallel_control is not None:
             return self.parallel_control.action(observation)
         return self.finger_action(observation)
 
+    def give_repeat_time(self, observation, lane, note, following):
+        if following is None or following.kind != "flick" or following.time - observation.time > self.repeat_lift_lead:
+            return False
+        onset = observation.contact_start[lane]
+        if observation.contacts[lane] != lane or abs(onset - note.time) > HIT_WINDOW:
+            return True
+        # Use the smaller of the remaining flick window and the time available
+        # before lifting or re-pressing would leave the next note too late.
+        deadline = min(onset + FLICK_WINDOW, following.time + HIT_WINDOW - self.repeat_switch_time)
+        if deadline <= observation.time:
+            return True
+        start = observation.contact_start_y[lane]
+        bound = observation.contact_y_bounds[lane, int(note.direction == 1)]
+        travel = note.direction * (bound - start)
+        early = (note.direction * (observation.early_slide_y[lane] - start)
+                 if observation.early_slide_y is not None else np.nan)
+        velocity = ((travel - early) / max(.004, observation.time - onset - EARLY_SLIDE_SAMPLE)
+                    if np.isfinite(early) else travel / max(.004, observation.time - onset))
+        return travel + max(0., velocity) * (deadline - observation.time) < FLICK_DISTANCE
+
     def finger_action(self, observation):
         commands = np.tile(REST, (4, 1))
-        clearance_flexion = max(-.045, min(.045, self.clearance_gain * observation.clearance_error_m))
+        clearance = observation.clearance_error_m
+        if clearance < 0.:
+            clearance *= self.lower_clearance_scale
+        clearance_flexion = max(-.045, min(.045, self.clearance_gain * clearance))
         opposed_control = any((self.opposed_stagger, self.opposed_toward_pressure,
                                self.opposed_toward_wrist_gain, self.opposed_toward_velocity_gain,
                                self.away_delay, self.toward_delay, self.early_toward_delay, self.two_hold_toward_delay))
         for lane, notes in enumerate(observation.preview):
             prep = None
-            for previous, note in zip((observation.prior_notes[lane], *notes), notes):
+            if self.repeat_lifting[lane]:
+                if observation.contacts[lane] >= 0:
+                    commands[lane, 1] = REST[1] if self.flick_retract is None else self.flick_retract
+                    continue
+                self.repeat_lifting[lane] = False
+            for index, (previous, note) in enumerate(zip((observation.prior_notes[lane], *notes), notes)):
+                if note.kind == "flick" and note.time <= self.yielded_flick[lane]:
+                    continue
                 age = observation.time - note.time
                 lead = self.tap_lead
                 end = self.tap_dwell
                 opposed = False
                 separation = np.inf
+                backup_tap = (self.tap_late_flexion and note.kind == "tap" and observation.wrist_pitch < -.025
+                              and observation.contacts[lane] < 0
+                              and (observation.contact_lane[lane] != lane
+                                   or abs(observation.contact_start[lane] - note.time) > HIT_WINDOW))
+                if backup_tap:
+                    end = max(end, .038)
                 if note.kind == "hold":
                     lead, end = self.hold_lead, note.duration + .014
                 elif note.kind == "flick":
@@ -332,6 +388,13 @@ class FingerPolicy:
                                     commands[lane, 1] = self.flick_retract
                                     break
                             continue
+                        if self.repeat_lift_lead and index + 1 < len(notes) and self.give_repeat_time(
+                            observation, lane, note, notes[index + 1]
+                        ):
+                            self.yielded_flick[lane] = note.time
+                            self.repeat_lifting[lane] = observation.contacts[lane] >= 0
+                            commands[lane, 1] = REST[1] if self.flick_retract is None else self.flick_retract
+                            break
                         first, last = (FLAT, self.toward_end) if note.direction == 1 else (self.away_start, self.away_end)
                         held_away = (note.direction == -1 and self.away_hold_start is not None
                                      and self.other_holds(observation, lane, note.time))
@@ -407,6 +470,8 @@ class FingerPolicy:
                         feedback *= self.toward_loaded_feedback_scale
                     commands[lane, 1] += .028 * feedback * (1 if contact else -1)
                     commands[lane, 1] += clearance_flexion
+                    if backup_tap:
+                        commands[lane, 1] += self.tap_late_flexion * max(0., min(1., (age - .006) / .014))
                     break
                 if note.kind == "flick" and note.direction == -1 and -.155 <= age < -lead:
                     prep = note

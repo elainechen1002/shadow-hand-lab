@@ -1,0 +1,28 @@
+{
+  "checkpoints": [
+    "rhythm/experiments/runs/mobile-bridge-roll/flex_54_curl_128.json",
+    "rhythm/experiments/runs/mobile-progress-reward-61137/checkpoint.json",
+    "rhythm/experiments/runs/mobile-progress-reward-61367/checkpoint.json",
+    "rhythm/experiments/runs/mobile-progress-reward-61813/checkpoint.json",
+    "rhythm/experiments/runs/mobile-progress-progress-61367/checkpoint.json"
+  ],
+  "aliases": [
+    [
+      "rhythm/experiments/runs/mobile-bridge-roll/flex_54_curl_128.json"
+    ],
+    [
+      "rhythm/experiments/runs/mobile-progress-reward-61137/checkpoint.json",
+      "rhythm/experiments/runs/mobile-progress-progress-61137/checkpoint.json"
+    ],
+    [
+      "rhythm/experiments/runs/mobile-progress-reward-61367/checkpoint.json"
+    ],
+    [
+      "rhythm/experiments/runs/mobile-progress-reward-61813/checkpoint.json",
+      "rhythm/experiments/runs/mobile-progress-progress-61813/checkpoint.json"
+    ],
+    [
+      "rhythm/experiments/runs/mobile-progress-progress-61367/checkpoint.json"
+    ]
+  ]
+}

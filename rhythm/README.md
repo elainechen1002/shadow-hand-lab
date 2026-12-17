@@ -17,6 +17,8 @@ Use the project's Python 3.12 virtual environment and install the root `requirem
 .venv/bin/python -m rhythm.demo --chart span --speed 0.5
 .venv/bin/python -m rhythm.demo --chart transfer --bpm 185 --seed 14058300
 .venv/bin/python -m rhythm.demo --chart bridge --speed 0.5
+.venv/bin/python -m rhythm.demo --chart counterstep --bpm 145 --seed 31974500
+.venv/bin/python -m rhythm.demo --chart medley --bpm 145 --seed 34014541
 ```
 
 ### Five-lane training and verification
@@ -30,6 +32,12 @@ Cross-entropy reinforcement learning tuned the finger and slide timing. The cont
 ### Paired outer flicks
 
 **Pulse Bridge** moves the hand to midline to swipe on both outer tiles in the same phrase, sometimes while another finger holds. The demo scores 12/13 with no extra touches and zero hits with contact disabled. Across 30 fresh Bridge charts, the moving-hand and contact feedback hit 598/642 nominal, 579/642 under grippy/soft physics, and 532/642 at a 0.25 ms timestep in that condition. The earlier release hit 378, 377, and 367. Most remaining fine-step misses are away flicks that time out. Use `--chart bridge-mix` for a generated chart using the same checkpoint. [Bridge replay](bridge-preview.mp4) · [Bridge results](experiments/mobile_bridge_results.json)
+
+### Repeated reversals and continuous play
+
+**Counterstep** asks one finger to reverse flick direction twice before the hand moves across the panel again. The controller estimates whether the current swipe can finish before the next press and retracts when it needs time for a fresh touch. Across 32 new Counterstep charts per physics setting, the repeat recovery scored 810/892 nominal, 756/892 grippy/soft, and 716/892 at a 0.25 ms step under grippy/soft physics. The earlier Bridge checkpoint scored 812, 720, and 642. The recorded 145 BPM replay hit 28/29 with no extra touches. [Counterstep replay](counterstep-preview.mp4) · [Counterstep results](experiments/mobile_counterstep_results.json)
+
+**Circuit Set** plays nine chart families back to back with changing tempos and a single hand and scoring session. Use `--chart medley` to play it.
 
 ```sh
 .venv/bin/python -m rhythm.mobile_evaluate --checkpoint rhythm/checkpoint_mobile.json --seed 19012700 --per-tempo 8 --perturb --mechanics rhythm/experiments/mobile_contact_mechanics.json --sprint --wide --quartets --span --transfer

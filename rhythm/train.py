@@ -16,7 +16,8 @@ from .dynamics import Dynamics, Factors
 from .judge import FLICK_DISTANCE
 from .mobile_charts import MOBILE_STAGES, mobile_chart
 from .mobile_control import MobilePolicy
-from .mobile_holdout import bridge_chart, quartet_chart, relay_chart, span_chart, sprint_chart, transfer_chart, wide_chart
+from .mobile_holdout import (bridge_chart, counterstep_chart, quartet_chart, relay_chart,
+                             span_chart, sprint_chart, transfer_chart, wide_chart)
 from .model import MOBILE_LANE_COUNT
 from .motion_search import MotionSearch
 from .play import FingerPolicy, Game, PARAMETERS
@@ -28,6 +29,7 @@ MOBILE_CHECKPOINT = Path(__file__).with_name("checkpoint_mobile.json")
 VERSION = 2
 MOBILE_PATTERNS = {
     "bridge": (bridge_chart, 4),
+    "counterstep": (counterstep_chart, 4),
     "quartets": (quartet_chart, 2),
     "relay": (relay_chart, 4),
     "span": (span_chart, 4),
@@ -153,7 +155,7 @@ def train(seed, iterations, population, cases, *, motion=None, state_path=None,
     if domain:
         extra_sources.extend(source_dir / name for name in ("dynamics.py", "training_domain.py"))
         config["domain"] = {**asdict(domain), "friction": list(domain.friction),
-                            "wrist_stiffness": list(domain.wrist_stiffness),
+                            "wrist_stiffness": list(domain.wrist_stiffness), "mount_height_m": list(domain.mount_height_m),
                             "physics_timesteps_s": list(domain.physics_timesteps_s)}
         config["validation_factors"] = [asdict(factors) for factors in validation_factors]
     config["source_sha256"].update({path.name: sha256(path.read_bytes()).hexdigest() for path in extra_sources})

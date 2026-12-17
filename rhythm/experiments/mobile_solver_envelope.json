@@ -1,0 +1,6 @@
+{
+  "cg": {"solver": "cg"},
+  "pgs": {"solver": "pgs"},
+  "newton_four_iterations": {"solver_iterations": 4},
+  "cg_half_step": {"solver": "cg", "timestep_s": 0.0005}
+}

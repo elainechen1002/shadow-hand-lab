@@ -1413,3 +1413,164 @@ for arm in reward progress; do
   done
 done
 ```
+
+### Independent rapid repeat stress bank started
+
+Counterstep asks one finger to flick three times in alternating directions, sometimes during a hold, before a different side of the panel is needed. These patterns are absent from the latest training mixes. Both the normal release and the Pulse Bridge policies see the same fresh chart seeds up to 214 BPM. This isolates fresh-contact repeat performance from the multi-finger patterns used for training.
+
+```sh
+run=rhythm/experiments/runs/mobile-counterstep-first
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/checkpoint_mobile.json --checkpoint rhythm/experiments/runs/mobile-bridge-roll/flex_54_curl_128.json \
+  --checkpoint rhythm/experiments/runs/mobile-bridge-integrated/roll.json \
+  --cases rhythm/experiments/mobile_counterstep_cases.json --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --perturb --workers 5 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Independent measured clearance comparison started
+
+Unconditional clearance compensation recovered at most two raised-mount hits in the small development test and lost three to four hits where the mount was lowered. It removed one broken hold on the grippy raised-mount condition. Test the same modest gain and a stronger gain only when the observed starting hand is farther above the panel. The calibrated Bridge controller is the reference, and the fresh bank includes repeated reversals as well as Bridge and ordinary moving patterns.
+
+```sh
+run=rhythm/experiments/runs/mobile-clearance-confirm
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$run/reference.json" --checkpoint "$run/linear_8.json" --checkpoint "$run/raised_8.json" \
+  --checkpoint "$run/raised_19.json" --cases rhythm/experiments/mobile_clearance_holdout_cases.json \
+  --mechanics rhythm/experiments/mobile_followup_mechanics.json --bridge --workers 4 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Counterstep contact planning development started
+
+On the first 24-chart Counterstep bank, the Bridge checkpoint scored 603/665 nominal, 544/665 grippy/soft, and 484/665 grippy/soft at quarter step. The routine checkpoint scored 540, 491, and 476 respectively. The largest remaining groups were away timeouts and toward notes without a fresh onset. On seed 27951401 the 117 ms reversal followed an away swipe that traveled 6.48 mm then remained continuously loaded through the next note's hit window. Several neighboring taps failed while wrist pitch was around minus four degrees even though the control commanded the expected tap.
+
+Probe giving a repeat time to lift when the ongoing contact's travel suggests it cannot finish before the next press. The next press waits for observed clearance. Separately probe a bounded extra press on a clearly unloaded tap that is late under strong wrist deflection. Both only change actuators. The same physical scorer still requires a new contact and uninterrupted travel.
+
+```sh
+run=rhythm/experiments/runs/mobile-counterstep-developed
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$run/reference.json" --checkpoint "$run/lift_16.json" --checkpoint "$run/lift_28.json" \
+  --checkpoint "$run/lift_43.json" --checkpoint "$run/tap_press.json" --checkpoint "$run/combined.json" \
+  --cases rhythm/experiments/mobile_counterstep_cases.json --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --perturb --bridge --span --quartets --workers 5 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Independent flick-progress audit started
+
+The game-reward arm's validation reward per note reached 1.868, 1.835 and 1.907. The progress arm reached 1.868, 1.825 and 1.907. Exact duplicates in weights and motion are evaluated once, with the seed-to-policy mapping in `mobile_progress_checkpoints.json`. The next audit uses new Bridge and Counterstep charts at 100, 145 and 185 BPM and preserves ordinary mix, relay, span and transfer patterns.
+
+```sh
+run=rhythm/experiments/runs/mobile-progress-confirm
+.venv/bin/python - <<'PY'
+import json
+import subprocess
+import sys
+from pathlib import Path
+paths = json.loads(Path("rhythm/experiments/mobile_progress_checkpoints.json").read_text())["checkpoints"]
+args = [sys.executable, "-u", "-m", "rhythm.mobile_evaluate"]
+for path in paths:
+    args.extend(("--checkpoint", path))
+args.extend(("--cases", "rhythm/experiments/mobile_progress_holdout_cases.json",
+             "--mechanics", "rhythm/experiments/mobile_contact_mechanics.json", "--perturb",
+             "--bridge", "--span", "--quartets", "--wide", "--workers", "7", "--output",
+             "rhythm/experiments/runs/mobile-progress-confirm/results.json"))
+subprocess.run(args, check=True)
+PY
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Counterstep training and mount randomization comparison started
+
+The progress-reward follow-up selected identical policies in two seed pairs. The third shaped policy matched the warm start across the held-out bank while the game-reward policy gained four hits. Neither treatment established a reliable improvement. Keep the game reward for the final training round.
+
+The shorter 16 ms lift lead and 25 ms transition estimate with tap assistance kept the same 197/220 nominal hits on the reserve development subset and increased scores from 179 to 189 and from 156 to 177 in the two perturbed settings. Use those settings as the common warm start for three paired searches on Counterstep, Bridge, and ordinary charts. Only the training mount-height distribution changes between arms. Validation applies the same mount-height distribution in both arms, and chart seeds and all other physics draws are paired.
+
+```sh
+for arm in fixed height; do
+  for seed in 72139 72541 72973; do
+    run="rhythm/experiments/runs/mobile-counterstep-train-$arm-$seed"
+    mkdir -p "$run"
+    .venv/bin/python -u -m rhythm.train --suite mobile --seed "$seed" --iterations 7 --population 10 --cases 12 \
+      --tempos 106 130 155 172 195 214 --mobile-mix rhythm/experiments/mobile_counterstep_training_mix.json \
+      --profile rhythm/experiments/mobile_counterstep_training_profile.json \
+      --motion-bounds rhythm/experiments/mobile_counterstep_training_bounds.json \
+      --domain "rhythm/experiments/mobile_counterstep_domain_$arm.json" \
+      --warm-start rhythm/experiments/runs/mobile-counterstep-reserve/lift_16_switch_25.json \
+      --output "$run/checkpoint.json" --state "$run/search_state.json" | tee -a "$run/train.log"
+  done
+done
+```
+
+### Fresh fast-repeat confirmation started
+
+Compare the shorter re-press reserve on fresh charts with the existing Bridge release, a longer reserve, and the late tap assistance alone. This bank holds its mechanics settings and explicit seed list fixed. Both Bridge and Counterstep are included alongside the ordinary moving formats. The largest unresolved group in the development cases is now away contact loss during a short reversal.
+
+```sh
+run=rhythm/experiments/runs/mobile-counterstep-confirm
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-bridge-roll/flex_54_curl_128.json \
+  --checkpoint rhythm/experiments/runs/mobile-counterstep-reserve/lift_16_switch_25.json \
+  --checkpoint rhythm/experiments/runs/mobile-counterstep-developed/combined.json \
+  --checkpoint rhythm/experiments/runs/mobile-counterstep-developed/tap_press.json \
+  --cases rhythm/experiments/mobile_counterstep_holdout_cases.json --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --bridge --span --quartets --perturb --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Solver and tangent feedback checks started
+
+Probe the selected repeat controller under Newton, CG, and PGS and with a smaller CG physics step. Match seeds and control rate, and record any simulator warnings. A secondary comparison reuses the existing tangent feedback for measured slow away swipes. The helper now maps each loaded physical fingertip to the contacted tile in five-lane play and passes through the carriage command. Its correction uses the simulated fingertip Jacobian to move along the panel while minimizing changes in normal penetration.
+
+```sh
+run=rhythm/experiments/runs/mobile-solver-envelope
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-counterstep-reserve/lift_16_switch_25.json \
+  --away-tangent-gain .7 --away-tangent-gain 1.25 --cases rhythm/experiments/mobile_solver_cases.json \
+  --mechanics rhythm/experiments/mobile_solver_envelope.json --workers 4 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Sustained play and resume checks started
+
+Circuit Set combines all nine chart families at changing tempos in one run. The hand, contact history, and controller continue across section boundaries. Evaluate three fixed seeds under nominal, grippy/soft, and quarter-step physics. Compare the published transfer and Bridge policies with the repeat recovery on the same full charts.
+
+An interrupted replay was stopped after three of 12 matched charts. Resuming from its manifest produced the same report byte for byte as a separate uninterrupted replay. This checks an actual partial journal in addition to the earlier completed-report replay.
+
+```sh
+run=rhythm/experiments/runs/mobile-medley-confirm
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-followup-routing/both_and_away.json \
+  --checkpoint rhythm/experiments/runs/mobile-bridge-roll/flex_54_curl_128.json \
+  --checkpoint rhythm/experiments/runs/mobile-counterstep-reserve/lift_16_switch_25.json \
+  --cases rhythm/experiments/mobile_medley_cases.json --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --perturb --workers 4 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Mount training held-out comparison started
+
+The seven-iteration searches all finished. The fixed-height validation gains were +0.027, +0.011, and +0.015 reward per note. The varied-height gains were +0.038, +0.005, and +0.014. Compare all six against the repeat-recovery warm start on unseen combinations of chart seeds, nominal mechanics, changed contact properties, finer timesteps, and mount shifts outside the training height range. This is the last planned training comparison in this session.
+
+```sh
+run=rhythm/experiments/runs/mobile-counterstep-train-confirm
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-counterstep-reserve/lift_16_switch_25.json \
+  --checkpoint rhythm/experiments/runs/mobile-counterstep-train-fixed-72139/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-counterstep-train-fixed-72541/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-counterstep-train-fixed-72973/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-counterstep-train-height-72139/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-counterstep-train-height-72541/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-counterstep-train-height-72973/checkpoint.json \
+  --cases rhythm/experiments/mobile_counterstep_training_holdout_cases.json \
+  --mechanics rhythm/experiments/mobile_counterstep_training_mechanics.json --perturb --bridge --span --quartets --wide \
+  --workers 7 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Counterstep released
+
+Fresh Counterstep charts scored 810, 756, and 716 out of 892 with the selected repeat controller. The preceding Bridge model scored 812, 720, and 642. Across the 96-chart matched bank including the other families, the repeat controller gained 108 hits. The paired chart bootstrap places the hit-rate improvement between +0.764 and +2.073 percentage points. Neither policy broke a hold in this bank.
+
+The 145 BPM replay uses seed 31974500 and scores 28/29 without extra touches or broken holds. The selected checkpoint and clip are in the project. The transfer and Bridge checkpoints remain available. Progress-reward training has a common saved source snapshot at `rhythm/experiments/runs/mobile-progress-shared-source`.

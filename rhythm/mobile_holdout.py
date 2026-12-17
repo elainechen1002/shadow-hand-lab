@@ -1,7 +1,7 @@
 """Alternate outer tiles on a different timing structure from the training mix."""
 
 from .charts import Chart, Note
-from .mobile_charts import QUARTET_LANES
+from .mobile_charts import QUARTET_LANES, mobile_chart
 from .model import MOBILE_LANE_COUNT
 
 
@@ -175,3 +175,22 @@ def counterstep_chart(rng, bpm, phrases=5):
         time = tail + max(.267, .62 * beat)
         bank = 1 - bank
     return Chart("Counterstep", tuple(notes), bpm, MOBILE_LANE_COUNT)
+
+
+def medley_chart(rng, bpm):
+    """Play different chart families and tempos without resetting the hand."""
+    sections = (
+        (mobile_chart, .79, 5), (relay_chart, .94, 5), (wide_chart, .88, 6),
+        (sprint_chart, 1.24, 4), (bridge_chart, 1., 7), (counterstep_chart, 1.08, 7),
+        (transfer_chart, .83, 6), (span_chart, 1., 6), (quartet_chart, 1.15, 5),
+    )
+    notes = []
+    start = .59
+    for generator, rate, phrases in sections:
+        section_bpm = max(85, min(220, round(bpm * rate)))
+        section = generator(rng, section_bpm, phrases=phrases)
+        origin = section.notes[0].time
+        notes.extend(Note(start + note.time - origin, note.lane, note.kind, note.duration, note.direction)
+                     for note in section.notes)
+        start += max(note.end for note in section.notes) - origin + .28
+    return Chart("Circuit Set", tuple(notes), lane_count=MOBILE_LANE_COUNT)

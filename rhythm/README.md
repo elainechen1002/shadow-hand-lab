@@ -37,7 +37,7 @@ Cross-entropy reinforcement learning tuned the finger and slide timing. The cont
 
 **Counterstep** asks one finger to reverse flick direction twice before the hand moves across the panel again. The controller estimates whether the current swipe can finish before the next press and retracts when it needs time for a fresh touch. Across 32 new Counterstep charts per physics setting, the repeat recovery scored 810/892 nominal, 756/892 grippy/soft, and 716/892 at a 0.25 ms step under grippy/soft physics. The earlier Bridge checkpoint scored 812, 720, and 642. The recorded 145 BPM replay hit 28/29 with no extra touches. [Counterstep replay](counterstep-preview.mp4) · [Counterstep results](experiments/mobile_counterstep_results.json)
 
-**Circuit Set** plays nine chart families back to back with changing tempos and a single hand and scoring session. Use `--chart medley` to play it.
+**Circuit Set** plays nine chart families back to back with changing tempos and a single hand and scoring session. Its mount-randomized checkpoint completed the documented 37.52-second replay with 326/330 hits, 64 carriage crossings, and no extra touches or broken holds. Disabling fingertip contact scored zero on the same replay. Use `--chart medley` to play it. [Sustained-play and training results](experiments/mobile_counterstep_results.json)
 
 ```sh
 .venv/bin/python -m rhythm.mobile_evaluate --checkpoint rhythm/checkpoint_mobile.json --seed 19012700 --per-tempo 8 --perturb --mechanics rhythm/experiments/mobile_contact_mechanics.json --sprint --wide --quartets --span --transfer

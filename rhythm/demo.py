@@ -25,6 +25,7 @@ from .train import MOBILE_CHECKPOINT, load_policy
 
 BRIDGE_CHECKPOINT = Path(__file__).with_name("checkpoint_bridge.json")
 COUNTERSTEP_CHECKPOINT = Path(__file__).with_name("checkpoint_counterstep.json")
+MEDLEY_CHECKPOINT = Path(__file__).with_name("checkpoint_medley.json")
 WIDTH, HEIGHT = 1180, 740
 HAND_RECT = (26, 125, 674, 444)
 LANE_TOP, HIT_LINE = 169, 593
@@ -292,7 +293,7 @@ def main():
     mobile = chart.lane_count == MOBILE_LANE_COUNT
     if policy is None and mobile and not args.scripted:
         checkpoint = {"bridge": BRIDGE_CHECKPOINT, "bridge-mix": BRIDGE_CHECKPOINT,
-                      "counterstep": COUNTERSTEP_CHECKPOINT, "medley": COUNTERSTEP_CHECKPOINT}.get(args.chart, MOBILE_CHECKPOINT)
+                      "counterstep": COUNTERSTEP_CHECKPOINT, "medley": MEDLEY_CHECKPOINT}.get(args.chart, MOBILE_CHECKPOINT)
         if not checkpoint.exists():
             checkpoint = MOBILE_CHECKPOINT
         if checkpoint.exists():

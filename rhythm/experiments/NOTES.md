@@ -1574,3 +1574,39 @@ run=rhythm/experiments/runs/mobile-counterstep-train-confirm
 Fresh Counterstep charts scored 810, 756, and 716 out of 892 with the selected repeat controller. The preceding Bridge model scored 812, 720, and 642. Across the 96-chart matched bank including the other families, the repeat controller gained 108 hits. The paired chart bootstrap places the hit-rate improvement between +0.764 and +2.073 percentage points. Neither policy broke a hold in this bank.
 
 The 145 BPM replay uses seed 31974500 and scores 28/29 without extra touches or broken holds. The selected checkpoint and clip are in the project. The transfer and Bridge checkpoints remain available. Progress-reward training has a common saved source snapshot at `rhythm/experiments/runs/mobile-progress-shared-source`.
+
+### Motion-matched audit of the released repeat policy started
+
+Give the deterministic finger weights the same stance selection, repeat release, and force feedback used by the released checkpoint. This preserves the distinction between the improvements due to control design and those due to learned timing and feedback weights. Use fresh Counterstep, Bridge, and transfer seeds.
+
+```sh
+run=rhythm/experiments/runs/mobile-counterstep-script
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-counterstep-reserve/lift_16_switch_25.json --motion-matched-script \
+  --cases rhythm/experiments/mobile_counterstep_script_cases.json --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --perturb --bridge --workers 4 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Sustained release check after the mount comparison
+
+Mount variation did not consistently improve all three training seeds. The strongest varied seed, 72139, gained nine hits over the warm start across 4,692 opportunities, and the raised-mount score increased from 724 to 738 out of 782. It reduced effective extra touches from 205 to 184 and broken holds from three to one. Its matched chart bootstrap crosses zero overall. The other varied seeds gained four and lost 37 hits. Run a small independent continuous-play check with the strongest raised-mount policy, the best fixed-mount policy, and the warm start before making a release decision. Keep all six learned weights and their optimizer states.
+
+```sh
+run=rhythm/experiments/runs/mobile-medley-final
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-counterstep-reserve/lift_16_switch_25.json \
+  --checkpoint rhythm/experiments/runs/mobile-counterstep-train-fixed-72541/checkpoint.json \
+  --checkpoint rhythm/experiments/runs/mobile-counterstep-train-height-72139/checkpoint.json \
+  --cases rhythm/experiments/mobile_medley_final_cases.json --mechanics rhythm/experiments/mobile_counterstep_training_mechanics.json \
+  --workers 4 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Final release and training comparison
+
+The 72139 mount-randomized checkpoint scored 642/651 nominal on two continuous sets, 634/651 with the mount raised, and 621/651 under grippy/soft quarter-step physics. The repeat-recovery reference scored 637, 631, and 623 respectively. The mount-randomized policy reduced mean timing error in all three settings. Ship it for Circuit Set and keep the stronger verified repeat checkpoint for Counterstep. On the standard 37.52-second Circuit Set replay the selected checkpoint scored 326/330, made 64 measured carriage crossings, and started none with a loaded fingertip. With fingertip contact disabled on that set, the controller still moved and scored zero.
+
+Across 54 fresh Counterstep, Bridge, and transfer trials, the trained repeat controller scored 385/408 nominal compared with 384/408 from the same motion settings with scripted finger weights. Mean timing error fell from 8.263 to 4.548 ms. Under grippy/soft mechanics it scored 375 versus 370. At quarter step the script landed 13 more notes, while the trained timing stayed lower at 4.320 versus 7.653 ms. The main residual failure is lost or insufficient travel during fast away flicks.
+
+The solver check produced 476–478 hits out of 505 under all five configurations, with no MuJoCo warnings. Reusing the tangential feedback did not consistently improve that bank, so the release uses the existing feedback. The mount-randomized training resume reproduced the complete checkpoint weights and validation data exactly from the saved state. All six seed checkpoints and their common source are recorded in `rhythm/experiments/runs/mobile-counterstep-shared-source`. Hand-height training varied only the mount draws. The paired validation draws and the training draws for friction, stiffness, and timestep matched exactly.

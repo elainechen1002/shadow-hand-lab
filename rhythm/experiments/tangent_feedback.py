@@ -37,7 +37,7 @@ class TangentFeedback:
         targets = np.asarray(self.policy.action(observation)).ravel()
         command = targets[:12].reshape(4, 3)
         for finger, lane in enumerate(observation.contacts):
-            if lane < 0 or command[finger, 1] < .30:
+            if lane < 0 or (not self.game.mobile and lane != finger) or command[finger, 1] < .30:
                 continue
             state = away_contact(observation, finger, observation.preview[lane], lane)
             if state is None:

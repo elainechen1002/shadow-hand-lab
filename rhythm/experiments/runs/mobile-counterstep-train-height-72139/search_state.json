@@ -1,0 +1,1555 @@
+{
+  "config": {
+    "seed": 72139,
+    "iterations": 7,
+    "population": 10,
+    "cases": 12,
+    "motion": {
+      "toward_min_s": 0.07,
+      "away_start_tendon_rad": 1.0999723648971655,
+      "flick_release_m": 0.007,
+      "hold_flick_preload_rad": 0.1,
+      "hold_preload_end_s": 0.12,
+      "hold_preload_away_only": true,
+      "opposed_toward_wrist_gain": 3.6,
+      "away_delay_s": 0.008,
+      "repeat_away_wait_s": 0.037,
+      "repeat_toward_pressure_rad": 0.015,
+      "hold_velocity_gain_s": 0.05,
+      "opposed_support_window_s": 0.036,
+      "flick_retract_rad": 0.0,
+      "early_toward_delay_s": 0.024,
+      "two_hold_toward_delay_s": 0.016,
+      "away_wait_s": 0.045,
+      "parallel_toward_wrist_gain": 2.0,
+      "parallel_away_stagger_s": 0.024,
+      "parallel_away_requires_hold": true,
+      "shift_lead_s": 0.15929365638090703,
+      "settle_tolerance_m": 0.0041470433753562986,
+      "settle_speed_mps": 0.1841125268862605,
+      "shift_lift_rad": 0.06070754368533479,
+      "shift_after_tap": true,
+      "spread_outer_chords": true,
+      "spread_center_chords": true,
+      "toward_contact_pressure_rad": 0.03689090464032211,
+      "spread_outer_holds": true,
+      "hold_transfer_s": 0.105,
+      "hold_route_lookahead_s": 0.9,
+      "away_prep_recovery_rad": 0.05,
+      "flick_transfer_s": 0.06,
+      "toward_loaded_feedback_scale": 0.0,
+      "retract_after_flick_contact": true,
+      "outer_toward_inset_rad": 0.062,
+      "toward_wait_s": 0.045,
+      "toward_force_target_n": 10.0,
+      "toward_force_gain_rad_per_n": 0.012,
+      "toward_end_flexion_rad": 0.54,
+      "toward_end_tendon_rad": 1.28,
+      "repeat_lift_lead_s": 0.016,
+      "repeat_switch_time_s": 0.025,
+      "tap_late_flexion_rad": 0.062,
+      "away_end_tendon_rad": 0.34,
+      "hold_flexion_rad": 0.085
+    },
+    "suite": "mobile",
+    "start_weights": [
+      -0.42389102154412894,
+      -0.5272502982681826,
+      -0.32307500337397144,
+      -0.5168441780303237,
+      -0.4217323698464106,
+      0.14691443129751874,
+      0.42672325401231226,
+      -0.48902910650467046,
+      -0.5624196937084576,
+      0.592794201908226,
+      0.5000000000000002,
+      0.11070170218023145,
+      -2.220446049250313e-16,
+      -0.28888888888888886,
+      -0.33333333333333337,
+      -0.5555555555555554,
+      0.015873015873015817,
+      0.09090909090909194,
+      -0.04761904761904656,
+      0.06666666666666665
+    ],
+    "tempos": [
+      106,
+      130,
+      155,
+      172,
+      195,
+      214
+    ],
+    "validation_seed": 1072139,
+    "mujoco": "3.1.6",
+    "numpy": "1.26.4",
+    "source_sha256": {
+      "train.py": "1543f15cbaa45d1db70fb24610c4f445b9fe9652b87fc46fbe1e2fcd449a3eb8",
+      "play.py": "70786730cb40e27b637da090ae3a91c652d93a42bfcf58bcaee723ea98a6a628",
+      "charts.py": "00d69984821ae3459fc594324221b8e75994dc9d24647b775220d765e7079044",
+      "model.py": "7571b20e761e1435a5f9a0f6b677a42c3b86e911b033c0627bd9ddb2d4d10711",
+      "judge.py": "15fa49e36f489f8e19ab2a73641cdf2de8cf066b97a175a528107f50ac12f3ce",
+      "parallel_feedback.py": "3af38735d8d331b9fe568817cd6b2404444f240a036f264309bd3d990ac78e3e",
+      "stress_charts.py": "6022e4e27272ce9b8fc9331609a6f2eb25330e676568b3560ddaa461ab0054da",
+      "mobile_charts.py": "7b80cacbbb29decaa0677d5e38433515257713dc86e14da3ac38ad16e6254685",
+      "mobile_control.py": "947ef049049247927cec6f965a9870e7eea7213b6a4747addb84c32c0f366687",
+      "mobile_holdout.py": "1702a0d36c874e188c2fe58738c76e03ec8c8e1b188daeb2c1e3ade4f2319ba5",
+      "motion_search.py": "ea005a044fe9b74ac22d7eef6e770976c0016cfc2489bdc46fad532b910930be",
+      "dynamics.py": "c2f800da132a72840e21f22f0ffdde7f909420ac05386814ef6c3b1db6ef9f34",
+      "training_domain.py": "1f4c0d4db7e89cf91a8afde94d905036f697e372b9e5c103974f94e8f31379f0"
+    },
+    "mobile_sprints": false,
+    "mobile_validation_sprints": false,
+    "mobile_relays": false,
+    "mobile_mix": {
+      "training": [
+        "mix",
+        "bridge",
+        "counterstep",
+        "counterstep",
+        "relay",
+        "transfer"
+      ],
+      "validation": [
+        "mix",
+        "bridge",
+        "counterstep",
+        "counterstep",
+        "relay",
+        "transfer"
+      ]
+    },
+    "motion_bounds": {
+      "repeat_lift_lead_s": [
+        0.007,
+        0.034
+      ],
+      "repeat_switch_time_s": [
+        0.019,
+        0.046
+      ],
+      "tap_late_flexion_rad": [
+        0.03,
+        0.093
+      ],
+      "away_start_tendon_rad": [
+        1.025,
+        1.16
+      ],
+      "away_wait_s": [
+        0.029,
+        0.061
+      ],
+      "away_end_tendon_rad": [
+        0.19,
+        0.39
+      ],
+      "toward_end_flexion_rad": [
+        0.48,
+        0.59
+      ],
+      "toward_end_tendon_rad": [
+        1.18,
+        1.39
+      ],
+      "toward_force_gain_rad_per_n": [
+        0.004,
+        0.019
+      ],
+      "hold_flexion_rad": [
+        0.069,
+        0.114
+      ]
+    },
+    "domain": {
+      "randomize_training": true,
+      "friction": [
+        0.76,
+        1.31
+      ],
+      "wrist_stiffness": [
+        0.75,
+        1.21
+      ],
+      "nominal_fraction": 0.25,
+      "physics_timesteps_s": [
+        0.00025,
+        0.0005,
+        0.001
+      ],
+      "randomize_timestep": true,
+      "mount_height_m": [
+        -0.001,
+        0.001
+      ],
+      "randomize_mount_height": true
+    },
+    "validation_factors": [
+      {
+        "friction": 0.797035272937878,
+        "wrist_stiffness": 0.9181499865165712,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.00025,
+        "hand_height_m": -0.0005702113544985572,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 1.1656287071610059,
+        "wrist_stiffness": 0.8204857616296353,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.001,
+        "hand_height_m": 0.00019841551734044952,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 1.0649885101070735,
+        "wrist_stiffness": 0.8526101382550328,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.0005,
+        "hand_height_m": 0.0004941542273335592,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": null,
+        "hand_height_m": 0.0,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 0.9965914745403357,
+        "wrist_stiffness": 0.7993706380604506,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.0005,
+        "hand_height_m": 0.0009078942641115759,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 0.8349049476374761,
+        "wrist_stiffness": 1.0080046240904144,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.0005,
+        "hand_height_m": -0.0005873695117888236,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 0.8322181429129388,
+        "wrist_stiffness": 0.9282596928145945,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.00025,
+        "hand_height_m": 0.0007686580332159317,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 1.084097903126827,
+        "wrist_stiffness": 1.1005807643252248,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.0005,
+        "hand_height_m": -0.0004896789835592912,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": null,
+        "hand_height_m": 0.0,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 0.8918753663017134,
+        "wrist_stiffness": 0.9545852747631711,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.001,
+        "hand_height_m": -0.0006430197568264963,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": null,
+        "hand_height_m": 0.0,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": null,
+        "hand_height_m": 0.0,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 1.1028715866469003,
+        "wrist_stiffness": 0.9182269688108298,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.001,
+        "hand_height_m": 0.00046255543980752256,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": null,
+        "hand_height_m": 0.0,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 1.0791883137532623,
+        "wrist_stiffness": 0.8871757982569749,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.0005,
+        "hand_height_m": -0.0007296208161554805,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": null,
+        "hand_height_m": 0.0,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 0.7898557566986942,
+        "wrist_stiffness": 1.0187372614796355,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.001,
+        "hand_height_m": 0.00012521013520647118,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 1.2451419848887766,
+        "wrist_stiffness": 0.7787551216865999,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.001,
+        "hand_height_m": 0.0004869788141045612,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 0.9586787732896005,
+        "wrist_stiffness": 1.1007392040492778,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.00025,
+        "hand_height_m": 0.0007515949564120676,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 1.0338684700301801,
+        "wrist_stiffness": 0.8318493008340888,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.001,
+        "hand_height_m": 0.00019116475834569566,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 0.8693243019527787,
+        "wrist_stiffness": 1.0557405869718344,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.00025,
+        "hand_height_m": 0.0007497766144286115,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 0.8213268564354133,
+        "wrist_stiffness": 0.8246736457420316,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.0005,
+        "hand_height_m": -0.0005219923445254895,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 1.025416945099276,
+        "wrist_stiffness": 0.8171554688816989,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.001,
+        "hand_height_m": 0.0006911387347852491,
+        "solver": null,
+        "solver_iterations": null
+      },
+      {
+        "friction": 1.036798159663133,
+        "wrist_stiffness": 0.8468570904091807,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.0005,
+        "hand_height_m": -0.00025686160053466447,
+        "solver": null,
+        "solver_iterations": null
+      }
+    ]
+  },
+  "rng": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": 317598527958252513182432282231355527214,
+      "inc": 299388271365988758485069437052380381959
+    },
+    "has_uint32": 0,
+    "uinteger": 3542491454
+  },
+  "evaluations": 840,
+  "log": [
+    {
+      "iteration": 1,
+      "stage": 2,
+      "best_reward_per_note": 1.96597,
+      "factors": [
+        {
+          "friction": 1.1314717454882108,
+          "wrist_stiffness": 0.7834247173852626,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": 0.0008514158742136662,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.2348081836923421,
+          "wrist_stiffness": 1.1225080002942154,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": 0.0001760931954790123,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.9408241187322398,
+          "wrist_stiffness": 1.008676900375738,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": -0.0003873085640014167,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0031948192048485,
+          "wrist_stiffness": 1.1602082087086847,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": -0.0007572064314916849,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.8731126552127362,
+          "wrist_stiffness": 1.0882370412430915,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": 0.0004001334572240696,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.9623400335023833,
+          "wrist_stiffness": 1.0822379481760853,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": 0.0009022153264368821,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.9487324114070153,
+          "wrist_stiffness": 0.9673641306193557,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": 0.00021653906379072224,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.2918538500243422,
+          "wrist_stiffness": 0.9204233968392989,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": -0.00019320110644590628,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.9791795731436337,
+          "wrist_stiffness": 0.8986480726659343,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": -0.00014802930833671926,
+          "solver": null,
+          "solver_iterations": null
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "stage": 2,
+      "best_reward_per_note": 1.96672,
+      "factors": [
+        {
+          "friction": 1.0239791469815125,
+          "wrist_stiffness": 0.8549171477626735,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": 0.0005187787019481078,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.8487591699508517,
+          "wrist_stiffness": 0.8366763710950231,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": -0.0002831501901529545,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.8416501749232633,
+          "wrist_stiffness": 1.1989894097103613,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": 0.00031152446699766437,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0963881445075028,
+          "wrist_stiffness": 0.9601034010753029,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": 0.0005415317785722558,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.2637339678195278,
+          "wrist_stiffness": 0.8211316804320901,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": -0.0006019617913707522,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0974706546007589,
+          "wrist_stiffness": 0.8543109899513537,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": -0.0007881627093790928,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.7995406351723696,
+          "wrist_stiffness": 0.837666827728741,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": -0.0005462058872954083,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.2514813398796645,
+          "wrist_stiffness": 1.00780246788402,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": 0.0006485342676827873,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.8329559738780576,
+          "wrist_stiffness": 1.1050646194597116,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": -0.000281724023767103,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "stage": 3,
+      "best_reward_per_note": 1.74341,
+      "factors": [
+        {
+          "friction": 1.2400305818923405,
+          "wrist_stiffness": 1.1988304221581787,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": -0.0003926916973441936,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.7637337653386252,
+          "wrist_stiffness": 1.0340366916736703,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": -4.75347945388103e-06,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.2088410834513148,
+          "wrist_stiffness": 1.1111060938376058,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": 0.000727765117567026,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.2649655586718047,
+          "wrist_stiffness": 1.038145660349391,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": 0.0009877939437520928,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.2826834416119273,
+          "wrist_stiffness": 1.1417429574794253,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": -0.0005837873696569445,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.8939586076346189,
+          "wrist_stiffness": 1.070363907237058,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": 0.0009090784700998293,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0258133328130028,
+          "wrist_stiffness": 1.118126119296984,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": -0.0002397561735664204,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.9074387243477694,
+          "wrist_stiffness": 1.060602168988408,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": 0.00044913165227473094,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.1446133960513718,
+          "wrist_stiffness": 0.9254288346653101,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": 0.0003717246857093937,
+          "solver": null,
+          "solver_iterations": null
+        }
+      ]
+    },
+    {
+      "iteration": 4,
+      "stage": 3,
+      "best_reward_per_note": 1.75371,
+      "factors": [
+        {
+          "friction": 1.1437824214807588,
+          "wrist_stiffness": 1.085118355941673,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": 0.0005407535006790214,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.7678938722464951,
+          "wrist_stiffness": 1.2000119503875526,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": -0.00025038773704892626,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.9037317297192271,
+          "wrist_stiffness": 1.0106367064945074,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": -2.4514505557611077e-05,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0535519970846603,
+          "wrist_stiffness": 0.7565530930116906,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": -0.0007306446596954956,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.2439495566304475,
+          "wrist_stiffness": 1.1893099462228205,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": -0.0006956824682726752,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.8744258771913921,
+          "wrist_stiffness": 0.8503241087100954,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": -0.0007317256771894778,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.2156739677278519,
+          "wrist_stiffness": 1.1498877020229978,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": -1.7214367427069877e-06,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.9430336930939519,
+          "wrist_stiffness": 1.075243590730788,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": 0.0001741595551051499,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.1855050864113887,
+          "wrist_stiffness": 0.9553321250389508,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": -0.0001409484539828718,
+          "solver": null,
+          "solver_iterations": null
+        }
+      ]
+    },
+    {
+      "iteration": 5,
+      "stage": 3,
+      "best_reward_per_note": 1.76837,
+      "factors": [
+        {
+          "friction": 1.285084470132165,
+          "wrist_stiffness": 0.9270743222822171,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": -0.0007391972523994552,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.8054959747661309,
+          "wrist_stiffness": 0.8280770243276175,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": 0.0005243969790669101,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.2184540343195542,
+          "wrist_stiffness": 1.0593215171254533,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": -0.0002988926127484772,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.9757258406039819,
+          "wrist_stiffness": 0.7679916111735002,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": -0.0002608492789908925,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.1896440790511376,
+          "wrist_stiffness": 1.020436614588861,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": -0.0003858439610752285,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.8448729375949157,
+          "wrist_stiffness": 0.8055821450615995,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": -0.0007405520763717379,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.9783744487891959,
+          "wrist_stiffness": 0.9949586190534966,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": 0.0005007958794057399,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.202471293318162,
+          "wrist_stiffness": 0.9248809566587664,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": 6.663922281631126e-05,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.2920918345229042,
+          "wrist_stiffness": 1.1548002595328386,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": -0.0007634977068920843,
+          "solver": null,
+          "solver_iterations": null
+        }
+      ]
+    },
+    {
+      "iteration": 6,
+      "stage": 3,
+      "best_reward_per_note": 1.7806,
+      "factors": [
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.8541898225175091,
+          "wrist_stiffness": 0.9384569971337884,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": 0.0007045732884799997,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.2899626505257649,
+          "wrist_stiffness": 0.8022826108839818,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": -0.0005226932107499545,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.1701632226704606,
+          "wrist_stiffness": 0.9339658345321336,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": -0.00038649380903698943,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.2677615867131236,
+          "wrist_stiffness": 0.8400242705673081,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": 0.00024834057373003234,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.2330299152791993,
+          "wrist_stiffness": 1.072269343698443,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": 0.000374559217294602,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.186701478391789,
+          "wrist_stiffness": 1.1610698106111415,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": -0.00010929799708459843,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.9791453192664251,
+          "wrist_stiffness": 0.862712968328045,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": 0.0008114420181250927,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.1304969863844723,
+          "wrist_stiffness": 0.9387778690781707,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": 0.00039992922445271774,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.1384422457891372,
+          "wrist_stiffness": 0.9983398181191994,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": 0.00034486541140866275,
+          "solver": null,
+          "solver_iterations": null
+        }
+      ]
+    },
+    {
+      "iteration": 7,
+      "stage": 3,
+      "best_reward_per_note": 1.73895,
+      "factors": [
+        {
+          "friction": 0.958938722756852,
+          "wrist_stiffness": 0.8521721020215265,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": 0.0006460246239740179,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.8255849014931433,
+          "wrist_stiffness": 1.0713284596196098,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": 3.435249844103245e-05,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.9011940729830195,
+          "wrist_stiffness": 1.0809250064632576,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": 0.0008981257460315905,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.287316655997114,
+          "wrist_stiffness": 0.8058583618855656,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": -0.0009350228027739649,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.1620786145929922,
+          "wrist_stiffness": 0.7785684754898216,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": -0.0005720000289301129,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.1027781765868045,
+          "wrist_stiffness": 1.1798480748378326,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.001,
+          "hand_height_m": -0.0007458153229997058,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.8737931280333899,
+          "wrist_stiffness": 0.8123681329587077,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": -0.0004877285344065832,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 0.9413541840868076,
+          "wrist_stiffness": 1.0162275550557127,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.0005,
+          "hand_height_m": 0.0007988751842197186,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.0,
+          "wrist_stiffness": 1.0,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": null,
+          "hand_height_m": 0.0,
+          "solver": null,
+          "solver_iterations": null
+        },
+        {
+          "friction": 1.1666095131851373,
+          "wrist_stiffness": 0.9738063521449569,
+          "finger_gain": 1.0,
+          "control_steps": null,
+          "timestep_s": 0.00025,
+          "hand_height_m": 0.0008016205773878663,
+          "solver": null,
+          "solver_iterations": null
+        }
+      ]
+    }
+  ],
+  "center": [
+    -0.37517243954183954,
+    -0.4421897444904959,
+    -0.3860564722216149,
+    -0.49039637106848255,
+    -0.4262605403652274,
+    0.1131787616627721,
+    0.4703433081798828,
+    -0.47022392685655817,
+    -0.7231968606596901,
+    0.5415599066466517,
+    0.6528825687329578,
+    0.18128180131255964,
+    -0.022771464685817096,
+    -0.3105784951795001,
+    -0.4544517417653331,
+    -0.5640414887953983,
+    0.1631819190821419,
+    0.14035524856610143,
+    -0.0654730958926455,
+    -0.08418193864037522
+  ],
+  "spread": [
+    0.07,
+    0.07,
+    0.07,
+    0.07,
+    0.07,
+    0.07,
+    0.07,
+    0.07,
+    0.07,
+    0.07,
+    0.07254632381025508,
+    0.07,
+    0.0703763267604645,
+    0.07,
+    0.07,
+    0.07,
+    0.07,
+    0.07,
+    0.07,
+    0.07
+  ],
+  "champions": [
+    [
+      -0.42389102154412894,
+      -0.5272502982681826,
+      -0.32307500337397144,
+      -0.5168441780303237,
+      -0.4217323698464106,
+      0.14691443129751874,
+      0.42672325401231226,
+      -0.48902910650467046,
+      -0.5624196937084576,
+      0.592794201908226,
+      0.5000000000000002,
+      0.11070170218023145,
+      -2.220446049250313e-16,
+      -0.28888888888888886,
+      -0.33333333333333337,
+      -0.5555555555555554,
+      0.015873015873015817,
+      0.09090909090909194,
+      -0.04761904761904656,
+      0.06666666666666665
+    ],
+    [
+      -0.42389102154412894,
+      -0.5272502982681826,
+      -0.32307500337397144,
+      -0.5168441780303237,
+      -0.4217323698464106,
+      0.14691443129751874,
+      0.42672325401231226,
+      -0.48902910650467046,
+      -0.5624196937084576,
+      0.592794201908226,
+      0.5000000000000002,
+      0.11070170218023145,
+      -2.220446049250313e-16,
+      -0.28888888888888886,
+      -0.33333333333333337,
+      -0.5555555555555554,
+      0.015873015873015817,
+      0.09090909090909194,
+      -0.04761904761904656,
+      0.06666666666666665
+    ],
+    [
+      -0.42389102154412894,
+      -0.5272502982681826,
+      -0.32307500337397144,
+      -0.5168441780303237,
+      -0.4217323698464106,
+      0.14691443129751874,
+      0.42672325401231226,
+      -0.48902910650467046,
+      -0.5624196937084576,
+      0.592794201908226,
+      0.5000000000000002,
+      0.11070170218023145,
+      -2.220446049250313e-16,
+      -0.28888888888888886,
+      -0.33333333333333337,
+      -0.5555555555555554,
+      0.015873015873015817,
+      0.09090909090909194,
+      -0.04761904761904656,
+      0.06666666666666665
+    ],
+    [
+      -0.40838165297297413,
+      -0.5064101952279954,
+      -0.2852860578613645,
+      -0.5234311139028531,
+      -0.4466196756595891,
+      0.18588628444775307,
+      0.5074140794454967,
+      -0.499530926901196,
+      -0.6379089414769415,
+      0.5262136549755405,
+      0.6558590540349917,
+      0.1479918582167947,
+      -0.09782115902573078,
+      -0.20941517001031704,
+      -0.5055895190430036,
+      -0.5743844743358936,
+      0.07480186244182097,
+      0.18841024099923115,
+      -0.06986126370102361,
+      0.04623385661275099
+    ],
+    [
+      -0.40838165297297413,
+      -0.5064101952279954,
+      -0.2852860578613645,
+      -0.5234311139028531,
+      -0.4466196756595891,
+      0.18588628444775307,
+      0.5074140794454967,
+      -0.499530926901196,
+      -0.6379089414769415,
+      0.5262136549755405,
+      0.6558590540349917,
+      0.1479918582167947,
+      -0.09782115902573078,
+      -0.20941517001031704,
+      -0.5055895190430036,
+      -0.5743844743358936,
+      0.07480186244182097,
+      0.18841024099923115,
+      -0.06986126370102361,
+      0.04623385661275099
+    ],
+    [
+      -0.3932885658695676,
+      -0.4516617406076203,
+      -0.2881409694183314,
+      -0.4905356912556209,
+      -0.5243574850437811,
+      -0.0026654542417684224,
+      0.5068183341167881,
+      -0.5390060950736013,
+      -0.5692649317761567,
+      0.6382299069443639,
+      0.5644051308589818,
+      0.15839444166839478,
+      -0.008130522203543794,
+      -0.3315305492758716,
+      -0.45871675810271634,
+      -0.5186371641648174,
+      0.10347086345102785,
+      0.1146802815956677,
+      -0.012100587552217802,
+      -0.02248951892468208
+    ],
+    [
+      -0.3631846669467755,
+      -0.3983216528522821,
+      -0.3535325533969086,
+      -0.52766674767432,
+      -0.3719557456187681,
+      0.21471764131567556,
+      0.496216213069848,
+      -0.4696961747363937,
+      -0.7310765378481417,
+      0.4905515830483236,
+      0.49342178380475443,
+      0.161206061630923,
+      0.07870224517121699,
+      -0.4041203917924179,
+      -0.42207940905389185,
+      -0.6336448196748449,
+      0.19082431254254706,
+      0.11015892969624452,
+      -0.034119133647912525,
+      0.012868301883776582
+    ],
+    [
+      -0.36000515627372687,
+      -0.47333298126126616,
+      -0.4134259232323392,
+      -0.47225017911041767,
+      -0.4933476588864325,
+      0.08577679479888056,
+      0.4899974299835743,
+      -0.43882387471517015,
+      -0.7626713452509,
+      0.5124056978401117,
+      0.7293042357001533,
+      0.1944497495117551,
+      0.03997147548819101,
+      -0.27713543184577405,
+      -0.4839421279760299,
+      -0.5497845060653543,
+      0.20493135572759696,
+      0.1449826014954264,
+      -0.07476442523536511,
+      -0.16437767781996496
+    ]
+  ]
+}

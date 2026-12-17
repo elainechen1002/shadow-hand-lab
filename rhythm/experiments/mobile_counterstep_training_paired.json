@@ -1,0 +1,909 @@
+{
+  "report": "rhythm/experiments/runs/mobile-counterstep-train-confirm/results.json",
+  "reference_report": "rhythm/experiments/runs/mobile-counterstep-train-confirm/results.json",
+  "reference": "trained_1",
+  "bootstrap_seed": 32129,
+  "samples": 2000,
+  "comparisons": {
+    "trained_2": {
+      "matched_charts": 33,
+      "matched_trials": 198,
+      "reference": {
+        "hits": 4340,
+        "notes": 4692,
+        "extra_touches": 205,
+        "broken_holds": 3,
+        "failed_flicks": 345,
+        "outer_flick_pairs_hit": 223,
+        "timing_mae_ms": 4.646638098107303
+      },
+      "candidate": {
+        "hits": 4331,
+        "notes": 4692,
+        "extra_touches": 211,
+        "broken_holds": 6,
+        "failed_flicks": 351,
+        "outer_flick_pairs_hit": 219,
+        "timing_mae_ms": 4.489437918733094
+      },
+      "hit_delta": -9,
+      "hit_rate_delta_percentage_points": -0.1918158567774936,
+      "chart_bootstrap_interval_95_percentage_points": [
+        -0.5335040546308152,
+        0.1331781039043562
+      ],
+      "by_condition": {
+        "nominal": {
+          "reference": {
+            "hits": 735,
+            "notes": 782,
+            "extra_touches": 39,
+            "broken_holds": 0,
+            "failed_flicks": 47,
+            "outer_flick_pairs_hit": 37,
+            "timing_mae_ms": 4.376985805079387
+          },
+          "candidate": {
+            "hits": 736,
+            "notes": 782,
+            "extra_touches": 39,
+            "broken_holds": 0,
+            "failed_flicks": 46,
+            "outer_flick_pairs_hit": 37,
+            "timing_mae_ms": 4.172643775708019
+          }
+        },
+        "grippy_soft": {
+          "reference": {
+            "hits": 723,
+            "notes": 782,
+            "extra_touches": 31,
+            "broken_holds": 0,
+            "failed_flicks": 58,
+            "outer_flick_pairs_hit": 42,
+            "timing_mae_ms": 4.511166347128674
+          },
+          "candidate": {
+            "hits": 720,
+            "notes": 782,
+            "extra_touches": 32,
+            "broken_holds": 0,
+            "failed_flicks": 61,
+            "outer_flick_pairs_hit": 39,
+            "timing_mae_ms": 4.390981510868711
+          }
+        },
+        "quarter_step_grippy_soft": {
+          "reference": {
+            "hits": 689,
+            "notes": 782,
+            "extra_touches": 27,
+            "broken_holds": 0,
+            "failed_flicks": 91,
+            "outer_flick_pairs_hit": 26,
+            "timing_mae_ms": 4.189735008513891
+          },
+          "candidate": {
+            "hits": 692,
+            "notes": 782,
+            "extra_touches": 26,
+            "broken_holds": 0,
+            "failed_flicks": 88,
+            "outer_flick_pairs_hit": 26,
+            "timing_mae_ms": 4.135114851552173
+          }
+        },
+        "raised_mount": {
+          "reference": {
+            "hits": 724,
+            "notes": 782,
+            "extra_touches": 22,
+            "broken_holds": 3,
+            "failed_flicks": 55,
+            "outer_flick_pairs_hit": 35,
+            "timing_mae_ms": 5.756349999867152
+          },
+          "candidate": {
+            "hits": 719,
+            "notes": 782,
+            "extra_touches": 29,
+            "broken_holds": 6,
+            "failed_flicks": 57,
+            "outer_flick_pairs_hit": 38,
+            "timing_mae_ms": 5.652040268377926
+          }
+        },
+        "lowered_mount": {
+          "reference": {
+            "hits": 755,
+            "notes": 782,
+            "extra_touches": 48,
+            "broken_holds": 0,
+            "failed_flicks": 27,
+            "outer_flick_pairs_hit": 43,
+            "timing_mae_ms": 3.677183461163264
+          },
+          "candidate": {
+            "hits": 750,
+            "notes": 782,
+            "extra_touches": 58,
+            "broken_holds": 0,
+            "failed_flicks": 32,
+            "outer_flick_pairs_hit": 42,
+            "timing_mae_ms": 3.3783905587706617
+          }
+        },
+        "raised_grippy_soft": {
+          "reference": {
+            "hits": 714,
+            "notes": 782,
+            "extra_touches": 38,
+            "broken_holds": 0,
+            "failed_flicks": 67,
+            "outer_flick_pairs_hit": 40,
+            "timing_mae_ms": 5.402175316708908
+          },
+          "candidate": {
+            "hits": 714,
+            "notes": 782,
+            "extra_touches": 27,
+            "broken_holds": 0,
+            "failed_flicks": 67,
+            "outer_flick_pairs_hit": 37,
+            "timing_mae_ms": 5.2550052800709
+          }
+        }
+      }
+    },
+    "trained_3": {
+      "matched_charts": 33,
+      "matched_trials": 198,
+      "reference": {
+        "hits": 4340,
+        "notes": 4692,
+        "extra_touches": 205,
+        "broken_holds": 3,
+        "failed_flicks": 345,
+        "outer_flick_pairs_hit": 223,
+        "timing_mae_ms": 4.646638098107303
+      },
+      "candidate": {
+        "hits": 4345,
+        "notes": 4692,
+        "extra_touches": 198,
+        "broken_holds": 2,
+        "failed_flicks": 341,
+        "outer_flick_pairs_hit": 220,
+        "timing_mae_ms": 4.429602551384522
+      },
+      "hit_delta": 5,
+      "hit_rate_delta_percentage_points": 0.10656436487638533,
+      "chart_bootstrap_interval_95_percentage_points": [
+        -0.17501868557821,
+        0.41126878106722053
+      ],
+      "by_condition": {
+        "nominal": {
+          "reference": {
+            "hits": 735,
+            "notes": 782,
+            "extra_touches": 39,
+            "broken_holds": 0,
+            "failed_flicks": 47,
+            "outer_flick_pairs_hit": 37,
+            "timing_mae_ms": 4.376985805079387
+          },
+          "candidate": {
+            "hits": 737,
+            "notes": 782,
+            "extra_touches": 45,
+            "broken_holds": 0,
+            "failed_flicks": 45,
+            "outer_flick_pairs_hit": 39,
+            "timing_mae_ms": 4.136780420433763
+          }
+        },
+        "grippy_soft": {
+          "reference": {
+            "hits": 723,
+            "notes": 782,
+            "extra_touches": 31,
+            "broken_holds": 0,
+            "failed_flicks": 58,
+            "outer_flick_pairs_hit": 42,
+            "timing_mae_ms": 4.511166347128674
+          },
+          "candidate": {
+            "hits": 719,
+            "notes": 782,
+            "extra_touches": 33,
+            "broken_holds": 0,
+            "failed_flicks": 62,
+            "outer_flick_pairs_hit": 39,
+            "timing_mae_ms": 4.223035966856652
+          }
+        },
+        "quarter_step_grippy_soft": {
+          "reference": {
+            "hits": 689,
+            "notes": 782,
+            "extra_touches": 27,
+            "broken_holds": 0,
+            "failed_flicks": 91,
+            "outer_flick_pairs_hit": 26,
+            "timing_mae_ms": 4.189735008513891
+          },
+          "candidate": {
+            "hits": 690,
+            "notes": 782,
+            "extra_touches": 27,
+            "broken_holds": 0,
+            "failed_flicks": 90,
+            "outer_flick_pairs_hit": 26,
+            "timing_mae_ms": 4.009562484087387
+          }
+        },
+        "raised_mount": {
+          "reference": {
+            "hits": 724,
+            "notes": 782,
+            "extra_touches": 22,
+            "broken_holds": 3,
+            "failed_flicks": 55,
+            "outer_flick_pairs_hit": 35,
+            "timing_mae_ms": 5.756349999867152
+          },
+          "candidate": {
+            "hits": 727,
+            "notes": 782,
+            "extra_touches": 21,
+            "broken_holds": 2,
+            "failed_flicks": 53,
+            "outer_flick_pairs_hit": 36,
+            "timing_mae_ms": 5.575046136872775
+          }
+        },
+        "lowered_mount": {
+          "reference": {
+            "hits": 755,
+            "notes": 782,
+            "extra_touches": 48,
+            "broken_holds": 0,
+            "failed_flicks": 27,
+            "outer_flick_pairs_hit": 43,
+            "timing_mae_ms": 3.677183461163264
+          },
+          "candidate": {
+            "hits": 753,
+            "notes": 782,
+            "extra_touches": 47,
+            "broken_holds": 0,
+            "failed_flicks": 29,
+            "outer_flick_pairs_hit": 42,
+            "timing_mae_ms": 3.4714366037449134
+          }
+        },
+        "raised_grippy_soft": {
+          "reference": {
+            "hits": 714,
+            "notes": 782,
+            "extra_touches": 38,
+            "broken_holds": 0,
+            "failed_flicks": 67,
+            "outer_flick_pairs_hit": 40,
+            "timing_mae_ms": 5.402175316708908
+          },
+          "candidate": {
+            "hits": 719,
+            "notes": 782,
+            "extra_touches": 25,
+            "broken_holds": 0,
+            "failed_flicks": 62,
+            "outer_flick_pairs_hit": 38,
+            "timing_mae_ms": 5.184707423629216
+          }
+        }
+      }
+    },
+    "trained_4": {
+      "matched_charts": 33,
+      "matched_trials": 198,
+      "reference": {
+        "hits": 4340,
+        "notes": 4692,
+        "extra_touches": 205,
+        "broken_holds": 3,
+        "failed_flicks": 345,
+        "outer_flick_pairs_hit": 223,
+        "timing_mae_ms": 4.646638098107303
+      },
+      "candidate": {
+        "hits": 4319,
+        "notes": 4692,
+        "extra_touches": 236,
+        "broken_holds": 6,
+        "failed_flicks": 364,
+        "outer_flick_pairs_hit": 218,
+        "timing_mae_ms": 4.102270660647226
+      },
+      "hit_delta": -21,
+      "hit_rate_delta_percentage_points": -0.4475703324808184,
+      "chart_bootstrap_interval_95_percentage_points": [
+        -0.7346842292115204,
+        -0.15009775003429854
+      ],
+      "by_condition": {
+        "nominal": {
+          "reference": {
+            "hits": 735,
+            "notes": 782,
+            "extra_touches": 39,
+            "broken_holds": 0,
+            "failed_flicks": 47,
+            "outer_flick_pairs_hit": 37,
+            "timing_mae_ms": 4.376985805079387
+          },
+          "candidate": {
+            "hits": 738,
+            "notes": 782,
+            "extra_touches": 47,
+            "broken_holds": 0,
+            "failed_flicks": 44,
+            "outer_flick_pairs_hit": 38,
+            "timing_mae_ms": 3.815805197807467
+          }
+        },
+        "grippy_soft": {
+          "reference": {
+            "hits": 723,
+            "notes": 782,
+            "extra_touches": 31,
+            "broken_holds": 0,
+            "failed_flicks": 58,
+            "outer_flick_pairs_hit": 42,
+            "timing_mae_ms": 4.511166347128674
+          },
+          "candidate": {
+            "hits": 712,
+            "notes": 782,
+            "extra_touches": 40,
+            "broken_holds": 0,
+            "failed_flicks": 69,
+            "outer_flick_pairs_hit": 40,
+            "timing_mae_ms": 4.056531734965253
+          }
+        },
+        "quarter_step_grippy_soft": {
+          "reference": {
+            "hits": 689,
+            "notes": 782,
+            "extra_touches": 27,
+            "broken_holds": 0,
+            "failed_flicks": 91,
+            "outer_flick_pairs_hit": 26,
+            "timing_mae_ms": 4.189735008513891
+          },
+          "candidate": {
+            "hits": 686,
+            "notes": 782,
+            "extra_touches": 25,
+            "broken_holds": 0,
+            "failed_flicks": 95,
+            "outer_flick_pairs_hit": 24,
+            "timing_mae_ms": 3.899599208914874
+          }
+        },
+        "raised_mount": {
+          "reference": {
+            "hits": 724,
+            "notes": 782,
+            "extra_touches": 22,
+            "broken_holds": 3,
+            "failed_flicks": 55,
+            "outer_flick_pairs_hit": 35,
+            "timing_mae_ms": 5.756349999867152
+          },
+          "candidate": {
+            "hits": 724,
+            "notes": 782,
+            "extra_touches": 27,
+            "broken_holds": 6,
+            "failed_flicks": 52,
+            "outer_flick_pairs_hit": 36,
+            "timing_mae_ms": 4.666383756060148
+          }
+        },
+        "lowered_mount": {
+          "reference": {
+            "hits": 755,
+            "notes": 782,
+            "extra_touches": 48,
+            "broken_holds": 0,
+            "failed_flicks": 27,
+            "outer_flick_pairs_hit": 43,
+            "timing_mae_ms": 3.677183461163264
+          },
+          "candidate": {
+            "hits": 756,
+            "notes": 782,
+            "extra_touches": 51,
+            "broken_holds": 0,
+            "failed_flicks": 26,
+            "outer_flick_pairs_hit": 43,
+            "timing_mae_ms": 3.6774498153867365
+          }
+        },
+        "raised_grippy_soft": {
+          "reference": {
+            "hits": 714,
+            "notes": 782,
+            "extra_touches": 38,
+            "broken_holds": 0,
+            "failed_flicks": 67,
+            "outer_flick_pairs_hit": 40,
+            "timing_mae_ms": 5.402175316708908
+          },
+          "candidate": {
+            "hits": 703,
+            "notes": 782,
+            "extra_touches": 46,
+            "broken_holds": 0,
+            "failed_flicks": 78,
+            "outer_flick_pairs_hit": 37,
+            "timing_mae_ms": 4.5229775176709435
+          }
+        }
+      }
+    },
+    "trained_5": {
+      "matched_charts": 33,
+      "matched_trials": 198,
+      "reference": {
+        "hits": 4340,
+        "notes": 4692,
+        "extra_touches": 205,
+        "broken_holds": 3,
+        "failed_flicks": 345,
+        "outer_flick_pairs_hit": 223,
+        "timing_mae_ms": 4.646638098107303
+      },
+      "candidate": {
+        "hits": 4349,
+        "notes": 4692,
+        "extra_touches": 184,
+        "broken_holds": 1,
+        "failed_flicks": 329,
+        "outer_flick_pairs_hit": 222,
+        "timing_mae_ms": 4.569309099836811
+      },
+      "hit_delta": 9,
+      "hit_rate_delta_percentage_points": 0.1918158567774936,
+      "chart_bootstrap_interval_95_percentage_points": [
+        -0.27050366729088643,
+        0.6458883910490074
+      ],
+      "by_condition": {
+        "nominal": {
+          "reference": {
+            "hits": 735,
+            "notes": 782,
+            "extra_touches": 39,
+            "broken_holds": 0,
+            "failed_flicks": 47,
+            "outer_flick_pairs_hit": 37,
+            "timing_mae_ms": 4.376985805079387
+          },
+          "candidate": {
+            "hits": 743,
+            "notes": 782,
+            "extra_touches": 36,
+            "broken_holds": 0,
+            "failed_flicks": 37,
+            "outer_flick_pairs_hit": 39,
+            "timing_mae_ms": 4.350491240348989
+          }
+        },
+        "grippy_soft": {
+          "reference": {
+            "hits": 723,
+            "notes": 782,
+            "extra_touches": 31,
+            "broken_holds": 0,
+            "failed_flicks": 58,
+            "outer_flick_pairs_hit": 42,
+            "timing_mae_ms": 4.511166347128674
+          },
+          "candidate": {
+            "hits": 717,
+            "notes": 782,
+            "extra_touches": 31,
+            "broken_holds": 0,
+            "failed_flicks": 62,
+            "outer_flick_pairs_hit": 37,
+            "timing_mae_ms": 4.379838157453679
+          }
+        },
+        "quarter_step_grippy_soft": {
+          "reference": {
+            "hits": 689,
+            "notes": 782,
+            "extra_touches": 27,
+            "broken_holds": 0,
+            "failed_flicks": 91,
+            "outer_flick_pairs_hit": 26,
+            "timing_mae_ms": 4.189735008513891
+          },
+          "candidate": {
+            "hits": 687,
+            "notes": 782,
+            "extra_touches": 21,
+            "broken_holds": 0,
+            "failed_flicks": 92,
+            "outer_flick_pairs_hit": 26,
+            "timing_mae_ms": 4.345230803143834
+          }
+        },
+        "raised_mount": {
+          "reference": {
+            "hits": 724,
+            "notes": 782,
+            "extra_touches": 22,
+            "broken_holds": 3,
+            "failed_flicks": 55,
+            "outer_flick_pairs_hit": 35,
+            "timing_mae_ms": 5.756349999867152
+          },
+          "candidate": {
+            "hits": 738,
+            "notes": 782,
+            "extra_touches": 18,
+            "broken_holds": 1,
+            "failed_flicks": 43,
+            "outer_flick_pairs_hit": 40,
+            "timing_mae_ms": 5.541985682942176
+          }
+        },
+        "lowered_mount": {
+          "reference": {
+            "hits": 755,
+            "notes": 782,
+            "extra_touches": 48,
+            "broken_holds": 0,
+            "failed_flicks": 27,
+            "outer_flick_pairs_hit": 43,
+            "timing_mae_ms": 3.677183461163264
+          },
+          "candidate": {
+            "hits": 755,
+            "notes": 782,
+            "extra_touches": 48,
+            "broken_holds": 0,
+            "failed_flicks": 26,
+            "outer_flick_pairs_hit": 44,
+            "timing_mae_ms": 3.817968605994612
+          }
+        },
+        "raised_grippy_soft": {
+          "reference": {
+            "hits": 714,
+            "notes": 782,
+            "extra_touches": 38,
+            "broken_holds": 0,
+            "failed_flicks": 67,
+            "outer_flick_pairs_hit": 40,
+            "timing_mae_ms": 5.402175316708908
+          },
+          "candidate": {
+            "hits": 709,
+            "notes": 782,
+            "extra_touches": 30,
+            "broken_holds": 0,
+            "failed_flicks": 69,
+            "outer_flick_pairs_hit": 36,
+            "timing_mae_ms": 4.994980298194124
+          }
+        }
+      }
+    },
+    "trained_6": {
+      "matched_charts": 33,
+      "matched_trials": 198,
+      "reference": {
+        "hits": 4340,
+        "notes": 4692,
+        "extra_touches": 205,
+        "broken_holds": 3,
+        "failed_flicks": 345,
+        "outer_flick_pairs_hit": 223,
+        "timing_mae_ms": 4.646638098107303
+      },
+      "candidate": {
+        "hits": 4344,
+        "notes": 4692,
+        "extra_touches": 192,
+        "broken_holds": 5,
+        "failed_flicks": 336,
+        "outer_flick_pairs_hit": 225,
+        "timing_mae_ms": 4.3039175362316096
+      },
+      "hit_delta": 4,
+      "hit_rate_delta_percentage_points": 0.08525149190110827,
+      "chart_bootstrap_interval_95_percentage_points": [
+        -0.3058405762111701,
+        0.4762059570252027
+      ],
+      "by_condition": {
+        "nominal": {
+          "reference": {
+            "hits": 735,
+            "notes": 782,
+            "extra_touches": 39,
+            "broken_holds": 0,
+            "failed_flicks": 47,
+            "outer_flick_pairs_hit": 37,
+            "timing_mae_ms": 4.376985805079387
+          },
+          "candidate": {
+            "hits": 740,
+            "notes": 782,
+            "extra_touches": 26,
+            "broken_holds": 0,
+            "failed_flicks": 41,
+            "outer_flick_pairs_hit": 42,
+            "timing_mae_ms": 4.071862793955202
+          }
+        },
+        "grippy_soft": {
+          "reference": {
+            "hits": 723,
+            "notes": 782,
+            "extra_touches": 31,
+            "broken_holds": 0,
+            "failed_flicks": 58,
+            "outer_flick_pairs_hit": 42,
+            "timing_mae_ms": 4.511166347128674
+          },
+          "candidate": {
+            "hits": 725,
+            "notes": 782,
+            "extra_touches": 30,
+            "broken_holds": 0,
+            "failed_flicks": 55,
+            "outer_flick_pairs_hit": 40,
+            "timing_mae_ms": 4.203094999671887
+          }
+        },
+        "quarter_step_grippy_soft": {
+          "reference": {
+            "hits": 689,
+            "notes": 782,
+            "extra_touches": 27,
+            "broken_holds": 0,
+            "failed_flicks": 91,
+            "outer_flick_pairs_hit": 26,
+            "timing_mae_ms": 4.189735008513891
+          },
+          "candidate": {
+            "hits": 698,
+            "notes": 782,
+            "extra_touches": 23,
+            "broken_holds": 0,
+            "failed_flicks": 83,
+            "outer_flick_pairs_hit": 28,
+            "timing_mae_ms": 4.065464356500572
+          }
+        },
+        "raised_mount": {
+          "reference": {
+            "hits": 724,
+            "notes": 782,
+            "extra_touches": 22,
+            "broken_holds": 3,
+            "failed_flicks": 55,
+            "outer_flick_pairs_hit": 35,
+            "timing_mae_ms": 5.756349999867152
+          },
+          "candidate": {
+            "hits": 715,
+            "notes": 782,
+            "extra_touches": 27,
+            "broken_holds": 5,
+            "failed_flicks": 62,
+            "outer_flick_pairs_hit": 35,
+            "timing_mae_ms": 5.194553071447371
+          }
+        },
+        "lowered_mount": {
+          "reference": {
+            "hits": 755,
+            "notes": 782,
+            "extra_touches": 48,
+            "broken_holds": 0,
+            "failed_flicks": 27,
+            "outer_flick_pairs_hit": 43,
+            "timing_mae_ms": 3.677183461163264
+          },
+          "candidate": {
+            "hits": 747,
+            "notes": 782,
+            "extra_touches": 59,
+            "broken_holds": 0,
+            "failed_flicks": 34,
+            "outer_flick_pairs_hit": 41,
+            "timing_mae_ms": 3.429436838248724
+          }
+        },
+        "raised_grippy_soft": {
+          "reference": {
+            "hits": 714,
+            "notes": 782,
+            "extra_touches": 38,
+            "broken_holds": 0,
+            "failed_flicks": 67,
+            "outer_flick_pairs_hit": 40,
+            "timing_mae_ms": 5.402175316708908
+          },
+          "candidate": {
+            "hits": 719,
+            "notes": 782,
+            "extra_touches": 27,
+            "broken_holds": 0,
+            "failed_flicks": 61,
+            "outer_flick_pairs_hit": 39,
+            "timing_mae_ms": 4.898757371358942
+          }
+        }
+      }
+    },
+    "trained_7": {
+      "matched_charts": 33,
+      "matched_trials": 198,
+      "reference": {
+        "hits": 4340,
+        "notes": 4692,
+        "extra_touches": 205,
+        "broken_holds": 3,
+        "failed_flicks": 345,
+        "outer_flick_pairs_hit": 223,
+        "timing_mae_ms": 4.646638098107303
+      },
+      "candidate": {
+        "hits": 4303,
+        "notes": 4692,
+        "extra_touches": 191,
+        "broken_holds": 2,
+        "failed_flicks": 387,
+        "outer_flick_pairs_hit": 221,
+        "timing_mae_ms": 4.46034641169647
+      },
+      "hit_delta": -37,
+      "hit_rate_delta_percentage_points": -0.7885763000852515,
+      "chart_bootstrap_interval_95_percentage_points": [
+        -1.4264113120571964,
+        -0.1964546585302743
+      ],
+      "by_condition": {
+        "nominal": {
+          "reference": {
+            "hits": 735,
+            "notes": 782,
+            "extra_touches": 39,
+            "broken_holds": 0,
+            "failed_flicks": 47,
+            "outer_flick_pairs_hit": 37,
+            "timing_mae_ms": 4.376985805079387
+          },
+          "candidate": {
+            "hits": 728,
+            "notes": 782,
+            "extra_touches": 28,
+            "broken_holds": 0,
+            "failed_flicks": 54,
+            "outer_flick_pairs_hit": 39,
+            "timing_mae_ms": 4.144661329954358
+          }
+        },
+        "grippy_soft": {
+          "reference": {
+            "hits": 723,
+            "notes": 782,
+            "extra_touches": 31,
+            "broken_holds": 0,
+            "failed_flicks": 58,
+            "outer_flick_pairs_hit": 42,
+            "timing_mae_ms": 4.511166347128674
+          },
+          "candidate": {
+            "hits": 724,
+            "notes": 782,
+            "extra_touches": 33,
+            "broken_holds": 0,
+            "failed_flicks": 58,
+            "outer_flick_pairs_hit": 40,
+            "timing_mae_ms": 4.415761912109615
+          }
+        },
+        "quarter_step_grippy_soft": {
+          "reference": {
+            "hits": 689,
+            "notes": 782,
+            "extra_touches": 27,
+            "broken_holds": 0,
+            "failed_flicks": 91,
+            "outer_flick_pairs_hit": 26,
+            "timing_mae_ms": 4.189735008513891
+          },
+          "candidate": {
+            "hits": 693,
+            "notes": 782,
+            "extra_touches": 26,
+            "broken_holds": 0,
+            "failed_flicks": 89,
+            "outer_flick_pairs_hit": 26,
+            "timing_mae_ms": 4.3168054399035185
+          }
+        },
+        "raised_mount": {
+          "reference": {
+            "hits": 724,
+            "notes": 782,
+            "extra_touches": 22,
+            "broken_holds": 3,
+            "failed_flicks": 55,
+            "outer_flick_pairs_hit": 35,
+            "timing_mae_ms": 5.756349999867152
+          },
+          "candidate": {
+            "hits": 701,
+            "notes": 782,
+            "extra_touches": 21,
+            "broken_holds": 2,
+            "failed_flicks": 79,
+            "outer_flick_pairs_hit": 33,
+            "timing_mae_ms": 5.391281277751408
+          }
+        },
+        "lowered_mount": {
+          "reference": {
+            "hits": 755,
+            "notes": 782,
+            "extra_touches": 48,
+            "broken_holds": 0,
+            "failed_flicks": 27,
+            "outer_flick_pairs_hit": 43,
+            "timing_mae_ms": 3.677183461163264
+          },
+          "candidate": {
+            "hits": 743,
+            "notes": 782,
+            "extra_touches": 55,
+            "broken_holds": 0,
+            "failed_flicks": 39,
+            "outer_flick_pairs_hit": 44,
+            "timing_mae_ms": 3.4373431584209224
+          }
+        },
+        "raised_grippy_soft": {
+          "reference": {
+            "hits": 714,
+            "notes": 782,
+            "extra_touches": 38,
+            "broken_holds": 0,
+            "failed_flicks": 67,
+            "outer_flick_pairs_hit": 40,
+            "timing_mae_ms": 5.402175316708908
+          },
+          "candidate": {
+            "hits": 714,
+            "notes": 782,
+            "extra_touches": 28,
+            "broken_holds": 0,
+            "failed_flicks": 68,
+            "outer_flick_pairs_hit": 39,
+            "timing_mae_ms": 5.117318241865764
+          }
+        }
+      }
+    }
+  }
+}

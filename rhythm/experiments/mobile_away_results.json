@@ -33591,5 +33591,2968 @@
     "seed": 38203717,
     "tempo": 145,
     "identical": true
+  },
+  "fast_stress_check": {
+    "seed_base": 3104600,
+    "per_tempo": 6,
+    "controls": {
+      "trained_1": {
+        "checkpoint": "rhythm/experiments/runs/mobile-away-ablation/reference.json",
+        "crossfade": {
+          "hits": 15,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.0,
+          "return": 29.7,
+          "notes": 15,
+          "tile_hits": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [
+              "little"
+            ],
+            [
+              "little",
+              "ring"
+            ],
+            [
+              "middle",
+              "ring"
+            ],
+            [
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {},
+          "touches": 30,
+          "crossings": 4,
+          "slide_path_mm": 99.986,
+          "slide_range_mm": [
+            -12.168,
+            13.164
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 15.000000000701341,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null,
+          "outer_flick_pairs": 0,
+          "outer_flick_pairs_hit": 0,
+          "mujoco_warnings": {}
+        },
+        "contact_disabled": {
+          "hits": 0,
+          "misses": 15,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": null,
+          "return": -15.0,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "failures": {
+            "tap/miss": 12,
+            "hold/miss": 1,
+            "toward/no onset": 1,
+            "away/no onset": 1
+          },
+          "touches": 0,
+          "crossings": 4,
+          "slide_path_mm": 90.756,
+          "slide_range_mm": [
+            -11.336,
+            11.336
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 0.0,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null,
+          "outer_flick_pairs": 0,
+          "outer_flick_pairs_hit": 0,
+          "mujoco_warnings": {}
+        },
+        "parked": {
+          "hits": 12,
+          "misses": 3,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 0.917,
+          "return": 20.78,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [],
+            [
+              "little"
+            ],
+            [
+              "ring"
+            ],
+            [
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {
+            "tap/miss": 2,
+            "toward/no onset": 1
+          },
+          "touches": 24,
+          "crossings": 0,
+          "slide_path_mm": 8.111,
+          "slide_range_mm": [
+            10.963,
+            13.161
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 11.000000000484844,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null,
+          "outer_flick_pairs": 0,
+          "outer_flick_pairs_hit": 0,
+          "mujoco_warnings": {}
+        }
+      },
+      "trained_2": {
+        "checkpoint": "rhythm/checkpoint_counterstep.json",
+        "crossfade": {
+          "hits": 15,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.0,
+          "return": 29.7,
+          "notes": 15,
+          "tile_hits": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [
+              "little"
+            ],
+            [
+              "little",
+              "ring"
+            ],
+            [
+              "middle",
+              "ring"
+            ],
+            [
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {},
+          "touches": 30,
+          "crossings": 4,
+          "slide_path_mm": 99.986,
+          "slide_range_mm": [
+            -12.168,
+            13.164
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 15.000000000701341,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null,
+          "outer_flick_pairs": 0,
+          "outer_flick_pairs_hit": 0,
+          "mujoco_warnings": {}
+        },
+        "contact_disabled": {
+          "hits": 0,
+          "misses": 15,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": null,
+          "return": -15.0,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "failures": {
+            "tap/miss": 12,
+            "hold/miss": 1,
+            "toward/no onset": 1,
+            "away/no onset": 1
+          },
+          "touches": 0,
+          "crossings": 4,
+          "slide_path_mm": 90.756,
+          "slide_range_mm": [
+            -11.336,
+            11.336
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 0.0,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null,
+          "outer_flick_pairs": 0,
+          "outer_flick_pairs_hit": 0,
+          "mujoco_warnings": {}
+        },
+        "parked": {
+          "hits": 12,
+          "misses": 3,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 0.917,
+          "return": 20.78,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [],
+            [
+              "little"
+            ],
+            [
+              "ring"
+            ],
+            [
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {
+            "tap/miss": 2,
+            "toward/no onset": 1
+          },
+          "touches": 24,
+          "crossings": 0,
+          "slide_path_mm": 8.111,
+          "slide_range_mm": [
+            10.963,
+            13.161
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 11.000000000484844,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null,
+          "outer_flick_pairs": 0,
+          "outer_flick_pairs_hit": 0,
+          "mujoco_warnings": {}
+        }
+      },
+      "trained_3": {
+        "checkpoint": "rhythm/checkpoint_counterstep_precision.json",
+        "crossfade": {
+          "hits": 15,
+          "misses": 0,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 1.0,
+          "return": 29.7,
+          "notes": 15,
+          "tile_hits": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [
+              "little"
+            ],
+            [
+              "little",
+              "ring"
+            ],
+            [
+              "middle",
+              "ring"
+            ],
+            [
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {},
+          "touches": 30,
+          "crossings": 4,
+          "slide_path_mm": 99.986,
+          "slide_range_mm": [
+            -12.168,
+            13.164
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 15.000000000701341,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null,
+          "outer_flick_pairs": 0,
+          "outer_flick_pairs_hit": 0,
+          "mujoco_warnings": {}
+        },
+        "contact_disabled": {
+          "hits": 0,
+          "misses": 15,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": null,
+          "return": -15.0,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "failures": {
+            "tap/miss": 12,
+            "hold/miss": 1,
+            "toward/no onset": 1,
+            "away/no onset": 1
+          },
+          "touches": 0,
+          "crossings": 4,
+          "slide_path_mm": 90.756,
+          "slide_range_mm": [
+            -11.336,
+            11.336
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 0.0,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null,
+          "outer_flick_pairs": 0,
+          "outer_flick_pairs_hit": 0,
+          "mujoco_warnings": {}
+        },
+        "parked": {
+          "hits": 12,
+          "misses": 3,
+          "extra_touches": 0,
+          "broken_holds": 0,
+          "failed_flicks": 0,
+          "timing_mae_ms": 0.917,
+          "return": 20.78,
+          "notes": 15,
+          "tile_hits": [
+            0,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_notes": [
+            3,
+            4,
+            3,
+            2,
+            3
+          ],
+          "tile_fingers": [
+            [],
+            [
+              "little"
+            ],
+            [
+              "ring"
+            ],
+            [
+              "middle"
+            ],
+            [
+              "index"
+            ]
+          ],
+          "failures": {
+            "tap/miss": 2,
+            "toward/no onset": 1
+          },
+          "touches": 24,
+          "crossings": 0,
+          "slide_path_mm": 8.111,
+          "slide_range_mm": [
+            10.963,
+            13.161
+          ],
+          "loaded_shifts": 0,
+          "abs_timing_error_sum_ms": 11.000000000484844,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "outer_chord_max_gap_ms": null,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "quartet_max_gap_ms": null,
+          "outer_flick_pairs": 0,
+          "outer_flick_pairs_hit": 0,
+          "mujoco_warnings": {}
+        }
+      }
+    },
+    "conditions": {
+      "nominal": {
+        "friction": 1.0,
+        "wrist_stiffness": 1.0,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": null,
+        "hand_height_m": 0.0,
+        "solver": null,
+        "solver_iterations": null
+      },
+      "quarter_step_grippy_soft": {
+        "friction": 1.25,
+        "wrist_stiffness": 0.8,
+        "finger_gain": 1.0,
+        "control_steps": null,
+        "timestep_s": 0.00025,
+        "hand_height_m": 0.0,
+        "solver": null,
+        "solver_iterations": null
+      }
+    },
+    "summary": {
+      "nominal": {
+        "scripted": {
+          "hits": 130,
+          "notes": 295,
+          "extra_touches": 113,
+          "broken_holds": 9,
+          "failed_flicks": 64,
+          "crossings": 73,
+          "loaded_shifts": 0,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "outer_flick_pairs": 36,
+          "outer_flick_pairs_hit": 0,
+          "timing_mae_ms": 6.724,
+          "tile_hits": [
+            37,
+            13,
+            17,
+            22,
+            41
+          ],
+          "tile_notes": [
+            97,
+            28,
+            33,
+            32,
+            105
+          ],
+          "outer_chord_max_gap_ms": null,
+          "quartet_max_gap_ms": null,
+          "failures": {
+            "away/no onset": 43,
+            "toward/contact lost": 35,
+            "hold/broken_hold": 9,
+            "away/contact lost": 12,
+            "toward/no onset": 46,
+            "away/timed out": 17,
+            "tap/miss": 3
+          },
+          "mujoco_warnings": {}
+        },
+        "warm": {
+          "hits": 167,
+          "notes": 295,
+          "extra_touches": 71,
+          "broken_holds": 8,
+          "failed_flicks": 55,
+          "crossings": 73,
+          "loaded_shifts": 0,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "outer_flick_pairs": 36,
+          "outer_flick_pairs_hit": 0,
+          "timing_mae_ms": 3.759,
+          "tile_hits": [
+            44,
+            17,
+            21,
+            23,
+            62
+          ],
+          "tile_notes": [
+            97,
+            28,
+            33,
+            32,
+            105
+          ],
+          "outer_chord_max_gap_ms": null,
+          "quartet_max_gap_ms": null,
+          "failures": {
+            "away/no onset": 30,
+            "toward/contact lost": 33,
+            "hold/broken_hold": 8,
+            "toward/no onset": 34,
+            "away/contact lost": 15,
+            "away/timed out": 7,
+            "tap/miss": 1
+          },
+          "mujoco_warnings": {}
+        },
+        "trained_1": {
+          "hits": 266,
+          "notes": 295,
+          "extra_touches": 14,
+          "broken_holds": 0,
+          "failed_flicks": 29,
+          "crossings": 58,
+          "loaded_shifts": 0,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "outer_flick_pairs": 36,
+          "outer_flick_pairs_hit": 25,
+          "timing_mae_ms": 6.761,
+          "tile_hits": [
+            87,
+            26,
+            31,
+            30,
+            92
+          ],
+          "tile_notes": [
+            97,
+            28,
+            33,
+            32,
+            105
+          ],
+          "outer_chord_max_gap_ms": null,
+          "quartet_max_gap_ms": null,
+          "failures": {
+            "toward/contact lost": 6,
+            "away/contact lost": 23
+          },
+          "mujoco_warnings": {}
+        },
+        "trained_2": {
+          "hits": 266,
+          "notes": 295,
+          "extra_touches": 17,
+          "broken_holds": 0,
+          "failed_flicks": 29,
+          "crossings": 58,
+          "loaded_shifts": 0,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "outer_flick_pairs": 36,
+          "outer_flick_pairs_hit": 25,
+          "timing_mae_ms": 6.7,
+          "tile_hits": [
+            86,
+            26,
+            31,
+            30,
+            93
+          ],
+          "tile_notes": [
+            97,
+            28,
+            33,
+            32,
+            105
+          ],
+          "outer_chord_max_gap_ms": null,
+          "quartet_max_gap_ms": null,
+          "failures": {
+            "toward/contact lost": 6,
+            "away/contact lost": 23
+          },
+          "mujoco_warnings": {}
+        },
+        "trained_3": {
+          "hits": 263,
+          "notes": 295,
+          "extra_touches": 21,
+          "broken_holds": 0,
+          "failed_flicks": 32,
+          "crossings": 58,
+          "loaded_shifts": 0,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "outer_flick_pairs": 36,
+          "outer_flick_pairs_hit": 25,
+          "timing_mae_ms": 7.312,
+          "tile_hits": [
+            85,
+            25,
+            31,
+            29,
+            93
+          ],
+          "tile_notes": [
+            97,
+            28,
+            33,
+            32,
+            105
+          ],
+          "outer_chord_max_gap_ms": null,
+          "quartet_max_gap_ms": null,
+          "failures": {
+            "toward/contact lost": 6,
+            "away/contact lost": 26
+          },
+          "mujoco_warnings": {}
+        }
+      },
+      "quarter_step_grippy_soft": {
+        "scripted": {
+          "hits": 137,
+          "notes": 295,
+          "extra_touches": 101,
+          "broken_holds": 8,
+          "failed_flicks": 54,
+          "crossings": 76,
+          "loaded_shifts": 0,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "outer_flick_pairs": 36,
+          "outer_flick_pairs_hit": 0,
+          "timing_mae_ms": 6.43,
+          "tile_hits": [
+            39,
+            11,
+            17,
+            19,
+            51
+          ],
+          "tile_notes": [
+            97,
+            28,
+            33,
+            32,
+            105
+          ],
+          "outer_chord_max_gap_ms": null,
+          "quartet_max_gap_ms": null,
+          "failures": {
+            "away/no onset": 42,
+            "toward/contact lost": 21,
+            "hold/broken_hold": 8,
+            "away/timed out": 26,
+            "away/contact lost": 7,
+            "toward/no onset": 46,
+            "tap/miss": 8
+          },
+          "mujoco_warnings": {}
+        },
+        "warm": {
+          "hits": 168,
+          "notes": 295,
+          "extra_touches": 62,
+          "broken_holds": 8,
+          "failed_flicks": 47,
+          "crossings": 73,
+          "loaded_shifts": 0,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "outer_flick_pairs": 36,
+          "outer_flick_pairs_hit": 0,
+          "timing_mae_ms": 5.04,
+          "tile_hits": [
+            48,
+            16,
+            19,
+            21,
+            64
+          ],
+          "tile_notes": [
+            97,
+            28,
+            33,
+            32,
+            105
+          ],
+          "outer_chord_max_gap_ms": null,
+          "quartet_max_gap_ms": null,
+          "failures": {
+            "away/no onset": 32,
+            "toward/contact lost": 24,
+            "hold/broken_hold": 8,
+            "toward/no onset": 34,
+            "away/contact lost": 12,
+            "away/timed out": 10,
+            "tap/miss": 6,
+            "toward/timed out": 1
+          },
+          "mujoco_warnings": {}
+        },
+        "trained_1": {
+          "hits": 238,
+          "notes": 295,
+          "extra_touches": 15,
+          "broken_holds": 1,
+          "failed_flicks": 56,
+          "crossings": 58,
+          "loaded_shifts": 0,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "outer_flick_pairs": 36,
+          "outer_flick_pairs_hit": 20,
+          "timing_mae_ms": 7.276,
+          "tile_hits": [
+            79,
+            24,
+            29,
+            28,
+            78
+          ],
+          "tile_notes": [
+            97,
+            28,
+            33,
+            32,
+            105
+          ],
+          "outer_chord_max_gap_ms": null,
+          "quartet_max_gap_ms": null,
+          "failures": {
+            "toward/contact lost": 6,
+            "away/timed out": 15,
+            "away/contact lost": 35,
+            "hold/broken_hold": 1
+          },
+          "mujoco_warnings": {}
+        },
+        "trained_2": {
+          "hits": 240,
+          "notes": 295,
+          "extra_touches": 14,
+          "broken_holds": 0,
+          "failed_flicks": 55,
+          "crossings": 58,
+          "loaded_shifts": 0,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "outer_flick_pairs": 36,
+          "outer_flick_pairs_hit": 20,
+          "timing_mae_ms": 7.236,
+          "tile_hits": [
+            80,
+            24,
+            29,
+            29,
+            78
+          ],
+          "tile_notes": [
+            97,
+            28,
+            33,
+            32,
+            105
+          ],
+          "outer_chord_max_gap_ms": null,
+          "quartet_max_gap_ms": null,
+          "failures": {
+            "toward/contact lost": 6,
+            "away/timed out": 14,
+            "away/contact lost": 35
+          },
+          "mujoco_warnings": {}
+        },
+        "trained_3": {
+          "hits": 241,
+          "notes": 295,
+          "extra_touches": 18,
+          "broken_holds": 1,
+          "failed_flicks": 52,
+          "crossings": 58,
+          "loaded_shifts": 0,
+          "outer_chords": 0,
+          "outer_chords_hit": 0,
+          "quartets": 0,
+          "quartets_hit": 0,
+          "outer_flick_pairs": 36,
+          "outer_flick_pairs_hit": 21,
+          "timing_mae_ms": 7.529,
+          "tile_hits": [
+            81,
+            24,
+            29,
+            28,
+            79
+          ],
+          "tile_notes": [
+            97,
+            28,
+            33,
+            32,
+            105
+          ],
+          "outer_chord_max_gap_ms": null,
+          "quartet_max_gap_ms": null,
+          "failures": {
+            "toward/contact lost": 7,
+            "away/timed out": 10,
+            "away/contact lost": 35,
+            "away/no onset": 1,
+            "hold/broken_hold": 1
+          },
+          "mujoco_warnings": {}
+        }
+      }
+    },
+    "by_tempo": {
+      "nominal": {
+        "195": {
+          "scripted": {
+            "hits": 47,
+            "notes": 101,
+            "extra_touches": 46,
+            "broken_holds": 3,
+            "failed_flicks": 22,
+            "crossings": 26,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 6.862,
+            "tile_hits": [
+              11,
+              5,
+              9,
+              7,
+              15
+            ],
+            "tile_notes": [
+              29,
+              8,
+              13,
+              11,
+              40
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/no onset": 15,
+              "toward/contact lost": 14,
+              "hold/broken_hold": 3,
+              "away/contact lost": 2,
+              "toward/no onset": 14,
+              "away/timed out": 6
+            },
+            "mujoco_warnings": {}
+          },
+          "warm": {
+            "hits": 60,
+            "notes": 101,
+            "extra_touches": 23,
+            "broken_holds": 3,
+            "failed_flicks": 15,
+            "crossings": 26,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 4.169,
+            "tile_hits": [
+              14,
+              6,
+              9,
+              7,
+              24
+            ],
+            "tile_notes": [
+              29,
+              8,
+              13,
+              11,
+              40
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/no onset": 12,
+              "toward/contact lost": 10,
+              "hold/broken_hold": 3,
+              "toward/no onset": 11,
+              "away/contact lost": 4,
+              "away/timed out": 1
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_1": {
+            "hits": 92,
+            "notes": 101,
+            "extra_touches": 5,
+            "broken_holds": 0,
+            "failed_flicks": 9,
+            "crossings": 19,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 8,
+            "timing_mae_ms": 6.534,
+            "tile_hits": [
+              28,
+              8,
+              13,
+              10,
+              33
+            ],
+            "tile_notes": [
+              29,
+              8,
+              13,
+              11,
+              40
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 2,
+              "away/contact lost": 7
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_2": {
+            "hits": 93,
+            "notes": 101,
+            "extra_touches": 5,
+            "broken_holds": 0,
+            "failed_flicks": 8,
+            "crossings": 19,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 8,
+            "timing_mae_ms": 6.698,
+            "tile_hits": [
+              28,
+              8,
+              13,
+              10,
+              34
+            ],
+            "tile_notes": [
+              29,
+              8,
+              13,
+              11,
+              40
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 2,
+              "away/contact lost": 6
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_3": {
+            "hits": 93,
+            "notes": 101,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 8,
+            "crossings": 19,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 8,
+            "timing_mae_ms": 7.872,
+            "tile_hits": [
+              27,
+              8,
+              13,
+              10,
+              35
+            ],
+            "tile_notes": [
+              29,
+              8,
+              13,
+              11,
+              40
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 2,
+              "away/contact lost": 6
+            },
+            "mujoco_warnings": {}
+          }
+        },
+        "210": {
+          "scripted": {
+            "hits": 38,
+            "notes": 96,
+            "extra_touches": 35,
+            "broken_holds": 4,
+            "failed_flicks": 21,
+            "crossings": 23,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 7.423,
+            "tile_hits": [
+              13,
+              3,
+              2,
+              7,
+              13
+            ],
+            "tile_notes": [
+              36,
+              14,
+              7,
+              10,
+              29
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 11,
+              "toward/no onset": 18,
+              "hold/broken_hold": 4,
+              "away/no onset": 13,
+              "away/contact lost": 4,
+              "away/timed out": 6,
+              "tap/miss": 2
+            },
+            "mujoco_warnings": {}
+          },
+          "warm": {
+            "hits": 53,
+            "notes": 96,
+            "extra_touches": 24,
+            "broken_holds": 3,
+            "failed_flicks": 21,
+            "crossings": 23,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 3.418,
+            "tile_hits": [
+              16,
+              6,
+              5,
+              8,
+              18
+            ],
+            "tile_notes": [
+              36,
+              14,
+              7,
+              10,
+              29
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 12,
+              "toward/no onset": 13,
+              "hold/broken_hold": 3,
+              "away/no onset": 6,
+              "away/contact lost": 6,
+              "away/timed out": 3
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_1": {
+            "hits": 87,
+            "notes": 96,
+            "extra_touches": 2,
+            "broken_holds": 0,
+            "failed_flicks": 9,
+            "crossings": 21,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 12,
+            "timing_mae_ms": 6.483,
+            "tile_hits": [
+              30,
+              12,
+              7,
+              10,
+              28
+            ],
+            "tile_notes": [
+              36,
+              14,
+              7,
+              10,
+              29
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 2,
+              "away/contact lost": 7
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_2": {
+            "hits": 87,
+            "notes": 96,
+            "extra_touches": 2,
+            "broken_holds": 0,
+            "failed_flicks": 9,
+            "crossings": 21,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 12,
+            "timing_mae_ms": 6.456,
+            "tile_hits": [
+              30,
+              12,
+              7,
+              10,
+              28
+            ],
+            "tile_notes": [
+              36,
+              14,
+              7,
+              10,
+              29
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 2,
+              "away/contact lost": 7
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_3": {
+            "hits": 86,
+            "notes": 96,
+            "extra_touches": 5,
+            "broken_holds": 0,
+            "failed_flicks": 10,
+            "crossings": 21,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 12,
+            "timing_mae_ms": 7.03,
+            "tile_hits": [
+              31,
+              11,
+              7,
+              9,
+              28
+            ],
+            "tile_notes": [
+              36,
+              14,
+              7,
+              10,
+              29
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 2,
+              "away/contact lost": 8
+            },
+            "mujoco_warnings": {}
+          }
+        },
+        "220": {
+          "scripted": {
+            "hits": 45,
+            "notes": 98,
+            "extra_touches": 32,
+            "broken_holds": 2,
+            "failed_flicks": 21,
+            "crossings": 24,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 5.99,
+            "tile_hits": [
+              13,
+              5,
+              6,
+              8,
+              13
+            ],
+            "tile_notes": [
+              32,
+              6,
+              13,
+              11,
+              36
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/no onset": 14,
+              "away/contact lost": 6,
+              "away/no onset": 15,
+              "toward/contact lost": 10,
+              "hold/broken_hold": 2,
+              "away/timed out": 5,
+              "tap/miss": 1
+            },
+            "mujoco_warnings": {}
+          },
+          "warm": {
+            "hits": 54,
+            "notes": 98,
+            "extra_touches": 24,
+            "broken_holds": 2,
+            "failed_flicks": 19,
+            "crossings": 24,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 3.638,
+            "tile_hits": [
+              14,
+              5,
+              7,
+              8,
+              20
+            ],
+            "tile_notes": [
+              32,
+              6,
+              13,
+              11,
+              36
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/no onset": 10,
+              "away/no onset": 12,
+              "toward/contact lost": 11,
+              "away/contact lost": 5,
+              "hold/broken_hold": 2,
+              "tap/miss": 1,
+              "away/timed out": 3
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_1": {
+            "hits": 87,
+            "notes": 98,
+            "extra_touches": 7,
+            "broken_holds": 0,
+            "failed_flicks": 11,
+            "crossings": 18,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 5,
+            "timing_mae_ms": 7.28,
+            "tile_hits": [
+              29,
+              6,
+              11,
+              10,
+              31
+            ],
+            "tile_notes": [
+              32,
+              6,
+              13,
+              11,
+              36
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/contact lost": 9,
+              "toward/contact lost": 2
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_2": {
+            "hits": 86,
+            "notes": 98,
+            "extra_touches": 10,
+            "broken_holds": 0,
+            "failed_flicks": 12,
+            "crossings": 18,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 5,
+            "timing_mae_ms": 6.95,
+            "tile_hits": [
+              28,
+              6,
+              11,
+              10,
+              31
+            ],
+            "tile_notes": [
+              32,
+              6,
+              13,
+              11,
+              36
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/contact lost": 10,
+              "toward/contact lost": 2
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_3": {
+            "hits": 84,
+            "notes": 98,
+            "extra_touches": 12,
+            "broken_holds": 0,
+            "failed_flicks": 14,
+            "crossings": 18,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 5,
+            "timing_mae_ms": 6.982,
+            "tile_hits": [
+              27,
+              6,
+              11,
+              10,
+              30
+            ],
+            "tile_notes": [
+              32,
+              6,
+              13,
+              11,
+              36
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/contact lost": 12,
+              "toward/contact lost": 2
+            },
+            "mujoco_warnings": {}
+          }
+        }
+      },
+      "quarter_step_grippy_soft": {
+        "195": {
+          "scripted": {
+            "hits": 52,
+            "notes": 101,
+            "extra_touches": 38,
+            "broken_holds": 3,
+            "failed_flicks": 14,
+            "crossings": 28,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 6.379,
+            "tile_hits": [
+              14,
+              4,
+              9,
+              6,
+              19
+            ],
+            "tile_notes": [
+              29,
+              8,
+              13,
+              11,
+              40
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/no onset": 16,
+              "toward/contact lost": 7,
+              "hold/broken_hold": 3,
+              "away/timed out": 6,
+              "away/contact lost": 1,
+              "toward/no onset": 14,
+              "tap/miss": 2
+            },
+            "mujoco_warnings": {}
+          },
+          "warm": {
+            "hits": 59,
+            "notes": 101,
+            "extra_touches": 24,
+            "broken_holds": 3,
+            "failed_flicks": 14,
+            "crossings": 26,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 4.7,
+            "tile_hits": [
+              14,
+              4,
+              9,
+              7,
+              25
+            ],
+            "tile_notes": [
+              29,
+              8,
+              13,
+              11,
+              40
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/no onset": 13,
+              "toward/contact lost": 9,
+              "hold/broken_hold": 3,
+              "toward/no onset": 11,
+              "away/contact lost": 3,
+              "tap/miss": 1,
+              "away/timed out": 2
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_1": {
+            "hits": 81,
+            "notes": 101,
+            "extra_touches": 6,
+            "broken_holds": 0,
+            "failed_flicks": 20,
+            "crossings": 19,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 5,
+            "timing_mae_ms": 6.902,
+            "tile_hits": [
+              26,
+              7,
+              12,
+              10,
+              26
+            ],
+            "tile_notes": [
+              29,
+              8,
+              13,
+              11,
+              40
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 2,
+              "away/timed out": 6,
+              "away/contact lost": 12
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_2": {
+            "hits": 81,
+            "notes": 101,
+            "extra_touches": 6,
+            "broken_holds": 0,
+            "failed_flicks": 20,
+            "crossings": 19,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 5,
+            "timing_mae_ms": 6.914,
+            "tile_hits": [
+              26,
+              7,
+              12,
+              10,
+              26
+            ],
+            "tile_notes": [
+              29,
+              8,
+              13,
+              11,
+              40
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 2,
+              "away/timed out": 6,
+              "away/contact lost": 12
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_3": {
+            "hits": 81,
+            "notes": 101,
+            "extra_touches": 8,
+            "broken_holds": 0,
+            "failed_flicks": 20,
+            "crossings": 19,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 5,
+            "timing_mae_ms": 7.192,
+            "tile_hits": [
+              25,
+              7,
+              12,
+              10,
+              27
+            ],
+            "tile_notes": [
+              29,
+              8,
+              13,
+              11,
+              40
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 3,
+              "away/timed out": 4,
+              "away/contact lost": 13
+            },
+            "mujoco_warnings": {}
+          }
+        },
+        "210": {
+          "scripted": {
+            "hits": 38,
+            "notes": 96,
+            "extra_touches": 28,
+            "broken_holds": 3,
+            "failed_flicks": 22,
+            "crossings": 24,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 5.359,
+            "tile_hits": [
+              13,
+              2,
+              2,
+              6,
+              15
+            ],
+            "tile_notes": [
+              36,
+              14,
+              7,
+              10,
+              29
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 8,
+              "toward/no onset": 18,
+              "away/timed out": 11,
+              "hold/broken_hold": 3,
+              "away/no onset": 10,
+              "away/contact lost": 3,
+              "tap/miss": 5
+            },
+            "mujoco_warnings": {}
+          },
+          "warm": {
+            "hits": 53,
+            "notes": 96,
+            "extra_touches": 22,
+            "broken_holds": 3,
+            "failed_flicks": 17,
+            "crossings": 23,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 5.017,
+            "tile_hits": [
+              18,
+              7,
+              3,
+              6,
+              19
+            ],
+            "tile_notes": [
+              36,
+              14,
+              7,
+              10,
+              29
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 8,
+              "toward/no onset": 13,
+              "hold/broken_hold": 3,
+              "away/no onset": 7,
+              "away/contact lost": 5,
+              "tap/miss": 3,
+              "away/timed out": 4
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_1": {
+            "hits": 78,
+            "notes": 96,
+            "extra_touches": 5,
+            "broken_holds": 0,
+            "failed_flicks": 18,
+            "crossings": 21,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 7,
+            "timing_mae_ms": 7.824,
+            "tile_hits": [
+              28,
+              11,
+              6,
+              9,
+              24
+            ],
+            "tile_notes": [
+              36,
+              14,
+              7,
+              10,
+              29
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/timed out": 4,
+              "toward/contact lost": 2,
+              "away/contact lost": 12
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_2": {
+            "hits": 78,
+            "notes": 96,
+            "extra_touches": 5,
+            "broken_holds": 0,
+            "failed_flicks": 18,
+            "crossings": 21,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 7,
+            "timing_mae_ms": 7.795,
+            "tile_hits": [
+              28,
+              11,
+              6,
+              9,
+              24
+            ],
+            "tile_notes": [
+              36,
+              14,
+              7,
+              10,
+              29
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/timed out": 4,
+              "toward/contact lost": 2,
+              "away/contact lost": 12
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_3": {
+            "hits": 79,
+            "notes": 96,
+            "extra_touches": 5,
+            "broken_holds": 0,
+            "failed_flicks": 17,
+            "crossings": 21,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 8,
+            "timing_mae_ms": 7.978,
+            "tile_hits": [
+              29,
+              11,
+              6,
+              9,
+              24
+            ],
+            "tile_notes": [
+              36,
+              14,
+              7,
+              10,
+              29
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/timed out": 3,
+              "toward/contact lost": 2,
+              "away/contact lost": 12
+            },
+            "mujoco_warnings": {}
+          }
+        },
+        "220": {
+          "scripted": {
+            "hits": 47,
+            "notes": 98,
+            "extra_touches": 35,
+            "broken_holds": 2,
+            "failed_flicks": 18,
+            "crossings": 24,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 7.35,
+            "tile_hits": [
+              12,
+              5,
+              6,
+              7,
+              17
+            ],
+            "tile_notes": [
+              32,
+              6,
+              13,
+              11,
+              36
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/no onset": 14,
+              "away/timed out": 9,
+              "away/no onset": 16,
+              "away/contact lost": 3,
+              "toward/contact lost": 6,
+              "hold/broken_hold": 2,
+              "tap/miss": 1
+            },
+            "mujoco_warnings": {}
+          },
+          "warm": {
+            "hits": 56,
+            "notes": 98,
+            "extra_touches": 16,
+            "broken_holds": 2,
+            "failed_flicks": 16,
+            "crossings": 24,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 5.42,
+            "tile_hits": [
+              16,
+              5,
+              7,
+              8,
+              20
+            ],
+            "tile_notes": [
+              32,
+              6,
+              13,
+              11,
+              36
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/no onset": 10,
+              "away/no onset": 12,
+              "away/timed out": 4,
+              "toward/contact lost": 7,
+              "hold/broken_hold": 2,
+              "away/contact lost": 4,
+              "toward/timed out": 1,
+              "tap/miss": 2
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_1": {
+            "hits": 79,
+            "notes": 98,
+            "extra_touches": 4,
+            "broken_holds": 1,
+            "failed_flicks": 18,
+            "crossings": 18,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 8,
+            "timing_mae_ms": 7.12,
+            "tile_hits": [
+              25,
+              6,
+              11,
+              9,
+              28
+            ],
+            "tile_notes": [
+              32,
+              6,
+              13,
+              11,
+              36
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/timed out": 5,
+              "away/contact lost": 11,
+              "toward/contact lost": 2,
+              "hold/broken_hold": 1
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_2": {
+            "hits": 81,
+            "notes": 98,
+            "extra_touches": 3,
+            "broken_holds": 0,
+            "failed_flicks": 17,
+            "crossings": 18,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 8,
+            "timing_mae_ms": 7.021,
+            "tile_hits": [
+              26,
+              6,
+              11,
+              10,
+              28
+            ],
+            "tile_notes": [
+              32,
+              6,
+              13,
+              11,
+              36
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/timed out": 4,
+              "away/contact lost": 11,
+              "toward/contact lost": 2
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_3": {
+            "hits": 81,
+            "notes": 98,
+            "extra_touches": 5,
+            "broken_holds": 1,
+            "failed_flicks": 15,
+            "crossings": 18,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 12,
+            "outer_flick_pairs_hit": 8,
+            "timing_mae_ms": 7.428,
+            "tile_hits": [
+              27,
+              6,
+              11,
+              9,
+              28
+            ],
+            "tile_notes": [
+              32,
+              6,
+              13,
+              11,
+              36
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/timed out": 3,
+              "away/no onset": 1,
+              "toward/contact lost": 2,
+              "hold/broken_hold": 1,
+              "away/contact lost": 10
+            },
+            "mujoco_warnings": {}
+          }
+        }
+      }
+    },
+    "by_family": {
+      "nominal": {
+        "bridge_chart": {
+          "scripted": {
+            "hits": 50,
+            "notes": 128,
+            "extra_touches": 31,
+            "broken_holds": 8,
+            "failed_flicks": 34,
+            "crossings": 48,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 36,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 4.24,
+            "tile_hits": [
+              19,
+              1,
+              8,
+              3,
+              19
+            ],
+            "tile_notes": [
+              54,
+              5,
+              9,
+              6,
+              54
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/no onset": 20,
+              "toward/contact lost": 21,
+              "hold/broken_hold": 8,
+              "away/contact lost": 12,
+              "toward/no onset": 16,
+              "away/timed out": 1
+            },
+            "mujoco_warnings": {}
+          },
+          "warm": {
+            "hits": 67,
+            "notes": 128,
+            "extra_touches": 12,
+            "broken_holds": 8,
+            "failed_flicks": 17,
+            "crossings": 48,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 36,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 2.224,
+            "tile_hits": [
+              24,
+              1,
+              8,
+              3,
+              31
+            ],
+            "tile_notes": [
+              54,
+              5,
+              9,
+              6,
+              54
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/no onset": 20,
+              "toward/contact lost": 13,
+              "hold/broken_hold": 8,
+              "toward/no onset": 16,
+              "away/contact lost": 4
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_1": {
+            "hits": 117,
+            "notes": 128,
+            "extra_touches": 9,
+            "broken_holds": 0,
+            "failed_flicks": 11,
+            "crossings": 33,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 36,
+            "outer_flick_pairs_hit": 25,
+            "timing_mae_ms": 4.761,
+            "tile_hits": [
+              50,
+              5,
+              9,
+              6,
+              47
+            ],
+            "tile_notes": [
+              54,
+              5,
+              9,
+              6,
+              54
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 4,
+              "away/contact lost": 7
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_2": {
+            "hits": 117,
+            "notes": 128,
+            "extra_touches": 9,
+            "broken_holds": 0,
+            "failed_flicks": 11,
+            "crossings": 33,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 36,
+            "outer_flick_pairs_hit": 25,
+            "timing_mae_ms": 4.769,
+            "tile_hits": [
+              50,
+              5,
+              9,
+              6,
+              47
+            ],
+            "tile_notes": [
+              54,
+              5,
+              9,
+              6,
+              54
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 4,
+              "away/contact lost": 7
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_3": {
+            "hits": 117,
+            "notes": 128,
+            "extra_touches": 10,
+            "broken_holds": 0,
+            "failed_flicks": 11,
+            "crossings": 33,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 36,
+            "outer_flick_pairs_hit": 25,
+            "timing_mae_ms": 5.35,
+            "tile_hits": [
+              50,
+              5,
+              9,
+              6,
+              47
+            ],
+            "tile_notes": [
+              54,
+              5,
+              9,
+              6,
+              54
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 4,
+              "away/contact lost": 7
+            },
+            "mujoco_warnings": {}
+          }
+        },
+        "counterstep_chart": {
+          "scripted": {
+            "hits": 80,
+            "notes": 167,
+            "extra_touches": 82,
+            "broken_holds": 1,
+            "failed_flicks": 30,
+            "crossings": 25,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 0,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 8.277,
+            "tile_hits": [
+              18,
+              12,
+              9,
+              19,
+              22
+            ],
+            "tile_notes": [
+              43,
+              23,
+              24,
+              26,
+              51
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/timed out": 16,
+              "toward/no onset": 30,
+              "away/no onset": 23,
+              "toward/contact lost": 14,
+              "tap/miss": 3,
+              "hold/broken_hold": 1
+            },
+            "mujoco_warnings": {}
+          },
+          "warm": {
+            "hits": 100,
+            "notes": 167,
+            "extra_touches": 59,
+            "broken_holds": 0,
+            "failed_flicks": 38,
+            "crossings": 25,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 0,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 4.787,
+            "tile_hits": [
+              20,
+              16,
+              13,
+              20,
+              31
+            ],
+            "tile_notes": [
+              43,
+              23,
+              24,
+              26,
+              51
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/contact lost": 11,
+              "toward/contact lost": 20,
+              "away/no onset": 10,
+              "toward/no onset": 18,
+              "away/timed out": 7,
+              "tap/miss": 1
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_1": {
+            "hits": 149,
+            "notes": 167,
+            "extra_touches": 5,
+            "broken_holds": 0,
+            "failed_flicks": 18,
+            "crossings": 25,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 0,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 8.332,
+            "tile_hits": [
+              37,
+              21,
+              22,
+              24,
+              45
+            ],
+            "tile_notes": [
+              43,
+              23,
+              24,
+              26,
+              51
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/contact lost": 16,
+              "toward/contact lost": 2
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_2": {
+            "hits": 149,
+            "notes": 167,
+            "extra_touches": 8,
+            "broken_holds": 0,
+            "failed_flicks": 18,
+            "crossings": 25,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 0,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 8.217,
+            "tile_hits": [
+              36,
+              21,
+              22,
+              24,
+              46
+            ],
+            "tile_notes": [
+              43,
+              23,
+              24,
+              26,
+              51
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/contact lost": 16,
+              "toward/contact lost": 2
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_3": {
+            "hits": 146,
+            "notes": 167,
+            "extra_touches": 11,
+            "broken_holds": 0,
+            "failed_flicks": 21,
+            "crossings": 25,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 0,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 8.885,
+            "tile_hits": [
+              35,
+              20,
+              22,
+              23,
+              46
+            ],
+            "tile_notes": [
+              43,
+              23,
+              24,
+              26,
+              51
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/contact lost": 19,
+              "toward/contact lost": 2
+            },
+            "mujoco_warnings": {}
+          }
+        }
+      },
+      "quarter_step_grippy_soft": {
+        "bridge_chart": {
+          "scripted": {
+            "hits": 60,
+            "notes": 128,
+            "extra_touches": 17,
+            "broken_holds": 8,
+            "failed_flicks": 24,
+            "crossings": 51,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 36,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 4.887,
+            "tile_hits": [
+              21,
+              1,
+              8,
+              3,
+              27
+            ],
+            "tile_notes": [
+              54,
+              5,
+              9,
+              6,
+              54
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/no onset": 20,
+              "toward/contact lost": 11,
+              "hold/broken_hold": 8,
+              "away/timed out": 6,
+              "away/contact lost": 7,
+              "toward/no onset": 16
+            },
+            "mujoco_warnings": {}
+          },
+          "warm": {
+            "hits": 68,
+            "notes": 128,
+            "extra_touches": 8,
+            "broken_holds": 8,
+            "failed_flicks": 16,
+            "crossings": 48,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 36,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 2.239,
+            "tile_hits": [
+              24,
+              1,
+              8,
+              3,
+              32
+            ],
+            "tile_notes": [
+              54,
+              5,
+              9,
+              6,
+              54
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/no onset": 20,
+              "toward/contact lost": 12,
+              "hold/broken_hold": 8,
+              "toward/no onset": 16,
+              "away/contact lost": 3,
+              "away/timed out": 1
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_1": {
+            "hits": 107,
+            "notes": 128,
+            "extra_touches": 11,
+            "broken_holds": 1,
+            "failed_flicks": 20,
+            "crossings": 33,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 36,
+            "outer_flick_pairs_hit": 20,
+            "timing_mae_ms": 4.22,
+            "tile_hits": [
+              47,
+              5,
+              9,
+              5,
+              41
+            ],
+            "tile_notes": [
+              54,
+              5,
+              9,
+              6,
+              54
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 4,
+              "away/timed out": 15,
+              "away/contact lost": 1,
+              "hold/broken_hold": 1
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_2": {
+            "hits": 109,
+            "notes": 128,
+            "extra_touches": 10,
+            "broken_holds": 0,
+            "failed_flicks": 19,
+            "crossings": 33,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 36,
+            "outer_flick_pairs_hit": 20,
+            "timing_mae_ms": 4.227,
+            "tile_hits": [
+              48,
+              5,
+              9,
+              6,
+              41
+            ],
+            "tile_notes": [
+              54,
+              5,
+              9,
+              6,
+              54
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 4,
+              "away/timed out": 14,
+              "away/contact lost": 1
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_3": {
+            "hits": 110,
+            "notes": 128,
+            "extra_touches": 14,
+            "broken_holds": 1,
+            "failed_flicks": 16,
+            "crossings": 33,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 36,
+            "outer_flick_pairs_hit": 21,
+            "timing_mae_ms": 4.764,
+            "tile_hits": [
+              49,
+              5,
+              9,
+              5,
+              42
+            ],
+            "tile_notes": [
+              54,
+              5,
+              9,
+              6,
+              54
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "toward/contact lost": 5,
+              "away/timed out": 10,
+              "away/contact lost": 1,
+              "away/no onset": 1,
+              "hold/broken_hold": 1
+            },
+            "mujoco_warnings": {}
+          }
+        },
+        "counterstep_chart": {
+          "scripted": {
+            "hits": 77,
+            "notes": 167,
+            "extra_touches": 84,
+            "broken_holds": 0,
+            "failed_flicks": 30,
+            "crossings": 25,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 0,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 7.631,
+            "tile_hits": [
+              18,
+              10,
+              9,
+              16,
+              24
+            ],
+            "tile_notes": [
+              43,
+              23,
+              24,
+              26,
+              51
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/timed out": 20,
+              "toward/no onset": 30,
+              "away/no onset": 22,
+              "tap/miss": 8,
+              "toward/contact lost": 10
+            },
+            "mujoco_warnings": {}
+          },
+          "warm": {
+            "hits": 100,
+            "notes": 167,
+            "extra_touches": 54,
+            "broken_holds": 0,
+            "failed_flicks": 31,
+            "crossings": 25,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 0,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 6.944,
+            "tile_hits": [
+              24,
+              15,
+              11,
+              18,
+              32
+            ],
+            "tile_notes": [
+              43,
+              23,
+              24,
+              26,
+              51
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/contact lost": 9,
+              "toward/contact lost": 12,
+              "away/no onset": 12,
+              "toward/no onset": 18,
+              "tap/miss": 6,
+              "away/timed out": 9,
+              "toward/timed out": 1
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_1": {
+            "hits": 131,
+            "notes": 167,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 36,
+            "crossings": 25,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 0,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 9.773,
+            "tile_hits": [
+              32,
+              19,
+              20,
+              23,
+              37
+            ],
+            "tile_notes": [
+              43,
+              23,
+              24,
+              26,
+              51
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/contact lost": 34,
+              "toward/contact lost": 2
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_2": {
+            "hits": 131,
+            "notes": 167,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 36,
+            "crossings": 25,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 0,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 9.74,
+            "tile_hits": [
+              32,
+              19,
+              20,
+              23,
+              37
+            ],
+            "tile_notes": [
+              43,
+              23,
+              24,
+              26,
+              51
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/contact lost": 34,
+              "toward/contact lost": 2
+            },
+            "mujoco_warnings": {}
+          },
+          "trained_3": {
+            "hits": 131,
+            "notes": 167,
+            "extra_touches": 4,
+            "broken_holds": 0,
+            "failed_flicks": 36,
+            "crossings": 25,
+            "loaded_shifts": 0,
+            "outer_chords": 0,
+            "outer_chords_hit": 0,
+            "quartets": 0,
+            "quartets_hit": 0,
+            "outer_flick_pairs": 0,
+            "outer_flick_pairs_hit": 0,
+            "timing_mae_ms": 9.851,
+            "tile_hits": [
+              32,
+              19,
+              20,
+              23,
+              37
+            ],
+            "tile_notes": [
+              43,
+              23,
+              24,
+              26,
+              51
+            ],
+            "outer_chord_max_gap_ms": null,
+            "quartet_max_gap_ms": null,
+            "failures": {
+              "away/contact lost": 34,
+              "toward/contact lost": 2
+            },
+            "mujoco_warnings": {}
+          }
+        }
+      }
+    }
   }
 }

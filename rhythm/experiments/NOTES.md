@@ -1677,3 +1677,20 @@ run=rhythm/experiments/runs/mobile-away-medley
 The shorter sweep gained 12 hits across 36 held-out chart seeds repeated under four conditions. It reduced game-counted extras from 134 to 117 and recorded no broken holds. The new default uses this change. The combined pitch rule and shorter sweep gained 23 hits. Its paired chart bootstrap interval was +0.295 to +1.179 percentage points. At 0.25 ms it raised hits from 693 to 705 out of 792, and away timeouts fell from 46 to 24. It also increased mean timing error from 4.72 to 5.10 ms, added six extra touches at that step size, and broke one hold in the raised grippy/soft setup. The combined policy ships as an explicit precision option with the full tradeoff recorded.
 
 The continuous-set trial gained four nominal and two fine-step hits and lost two grippy/soft hits with the combined option. Across the three conditions it added twelve extra touches. Circuit Set uses the original continuous-play checkpoint. Source and score controls for both variants are saved, including repeat reuse and contact-off checks. The default Counterstep demo reproduced 28/29 at 145 BPM with zero extras and broken holds.
+
+### High-tempo release check started
+
+The selection bank used 100–185 BPM. Before stopping, compare the previous, shipped, and optional precision profiles on fresh Bridge and Counterstep seeds at 195, 210, and 220 BPM. This is a stress check, with no further selection or training on those seeds.
+
+```sh
+run=rhythm/experiments/runs/mobile-away-fast
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint rhythm/experiments/runs/mobile-away-ablation/reference.json \
+  --checkpoint rhythm/checkpoint_counterstep.json --checkpoint rhythm/checkpoint_counterstep_precision.json \
+  --cases rhythm/experiments/mobile_away_fast_cases.json --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --workers 4 --output "$run/results.json"
+```
+
+### High-tempo release check completed
+
+Across the 195, 210, and 220 BPM bank, the shipped checkpoint and previous release each hit 266/295 nominal. At 0.25 ms under grippy/soft mechanics they hit 240 and 238. The shipped controller had zero broken holds in both settings. The optional precision profile hit 263 and 241, with one broken hold at the finer step. Very fast reversals remain the main limitation.

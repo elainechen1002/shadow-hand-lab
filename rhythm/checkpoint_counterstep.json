@@ -910,7 +910,7 @@
     "velocity_feedback": 0.42672325401231226,
     "contact_feedback": -0.48902910650467046,
     "toward_sweep": -0.5624196937084576,
-    "away_sweep": 0.592794201908226
+    "away_sweep": 0.0
   },
   "motion": {
     "toward_min_s": 0.07,
@@ -1693,5 +1693,9 @@
   "mobile_sprints": true,
   "mobile_validation_sprints": true,
   "mobile_relays": true,
-  "command": "/Users/elainechen/Documents/dial-hand-mujoco/.venv/bin/python -m rhythm.train --suite mobile --mobile-sprints --mobile-relays --seed 41989 --iterations 7 --population 12 --cases 12 --tempos 104 126 154 174 198 216 --profile rhythm/experiments/mobile_robust_profile.json --motion-bounds rhythm/experiments/mobile_robust_bounds.json --domain rhythm/experiments/mobile_robust_domain_varied.json --warm-start rhythm/experiments/runs/mobile-contact-candidates/pressure_and_settle.json --state rhythm/experiments/runs/mobile-robust-varied-41989/search_state.json --output rhythm/experiments/runs/mobile-robust-varied-41989/checkpoint.json"
+  "command": "/Users/elainechen/Documents/dial-hand-mujoco/.venv/bin/python -m rhythm.train --suite mobile --mobile-sprints --mobile-relays --seed 41989 --iterations 7 --population 12 --cases 12 --tempos 104 126 154 174 198 216 --profile rhythm/experiments/mobile_robust_profile.json --motion-bounds rhythm/experiments/mobile_robust_bounds.json --domain rhythm/experiments/mobile_robust_domain_varied.json --warm-start rhythm/experiments/runs/mobile-contact-candidates/pressure_and_settle.json --state rhythm/experiments/runs/mobile-robust-varied-41989/search_state.json --output rhythm/experiments/runs/mobile-robust-varied-41989/checkpoint.json",
+  "release_adjustment": {
+    "reference_commit": "8eea8ba",
+    "validation": "rhythm/experiments/mobile_away_results.json"
+  }
 }

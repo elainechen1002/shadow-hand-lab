@@ -1,0 +1,12 @@
+{
+  "quarter_step_grippy_soft": {
+    "timestep_s": 0.00025,
+    "friction": 1.25,
+    "wrist_stiffness": 0.8
+  },
+  "raised_grippy_soft": {
+    "hand_height_m": 0.00075,
+    "friction": 1.25,
+    "wrist_stiffness": 0.8
+  }
+}

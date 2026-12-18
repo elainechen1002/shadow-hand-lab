@@ -104,6 +104,9 @@ class FingerPolicy:
         self.last_action_time = -np.inf
         self.away_release = .143
         self.away_delay = 0.
+        self.away_wrist_lead_reduction = 0.
+        self.away_wrist_pitch_threshold = .017
+        self.away_approach_reduction = [{} for _ in FINGERS]
         self.toward_delay = 0.
         self.hold_flexion = HOLD_FLEXION_OFFSET
         self.hold_wrist_gain = 0.
@@ -152,6 +155,8 @@ class FingerPolicy:
                    "away_late_unload_rad": "away_late_unload",
                    "away_force_limit_n": "away_force_limit",
                    "away_force_gain_rad_per_n": "away_force_gain",
+                   "away_wrist_lead_reduction_s": "away_wrist_lead_reduction",
+                   "away_wrist_pitch_threshold_rad": "away_wrist_pitch_threshold",
                    "clearance_gain_rad_per_m": "clearance_gain",
                    "repeat_lift_lead_s": "repeat_lift_lead",
                    "repeat_switch_time_s": "repeat_switch_time",
@@ -286,10 +291,12 @@ class FingerPolicy:
                    for other, notes in enumerate(observation.preview) if other != lane)
 
     def action(self, observation):
-        if self.repeat_lift_lead:
+        if self.repeat_lift_lead or self.away_wrist_lead_reduction:
             if observation.time <= self.last_action_time:
                 self.yielded_flick.fill(-np.inf)
                 self.repeat_lifting.fill(False)
+                for approach in self.away_approach_reduction:
+                    approach.clear()
             self.last_action_time = observation.time
         if self.parallel_control is not None:
             return self.parallel_control.action(observation)
@@ -364,6 +371,17 @@ class FingerPolicy:
                         if self.two_hold_toward_delay and self.other_holds(observation, lane, note.time) >= 2:
                             age -= self.two_hold_toward_delay
                     lead = self.toward_lead if note.direction == 1 else self.away_lead
+                    if (note.direction == -1 and self.away_wrist_lead_reduction
+                            and observation.time >= note.time - .026):
+                        # Choose the approach before contact so the resulting wrist
+                        # movement cannot change the same fingertip's start time.
+                        approach = self.away_approach_reduction[lane]
+                        if note.time not in approach:
+                            approach[note.time] = (
+                                self.away_wrist_lead_reduction
+                                if observation.wrist_pitch < -self.away_wrist_pitch_threshold else 0.
+                            )
+                        lead -= approach[note.time]
                     end = .143 if note.direction == 1 else self.away_release
                 lead += .013 * self.joint_feedback * (observation.position[lane, 1] - REST[1])
                 lead += .0015 * self.velocity_feedback * np.clip(observation.velocity[lane, 1], -6, 6)

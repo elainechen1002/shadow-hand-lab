@@ -1,0 +1,19 @@
+{
+  "reference": {},
+  "later_lead": {
+    "away_lead": -0.96
+  },
+  "faster_sweep": {
+    "away_sweep": 0.0
+  },
+  "later_and_faster": {
+    "away_lead": -0.96,
+    "away_sweep": 0.0
+  },
+  "neutral_feedback": {
+    "contact_feedback": 0.0
+  },
+  "moderate_sweep": {
+    "away_sweep": 0.28
+  }
+}

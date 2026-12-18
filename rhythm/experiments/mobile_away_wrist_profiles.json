@@ -1,0 +1,22 @@
+{
+  "pitch_06": {
+    "away_wrist_pitch_threshold_rad": 0.0105,
+    "away_wrist_lead_reduction_s": 0.011
+  },
+  "pitch_10": {
+    "away_wrist_pitch_threshold_rad": 0.0175,
+    "away_wrist_lead_reduction_s": 0.011
+  },
+  "pitch_15": {
+    "away_wrist_pitch_threshold_rad": 0.0262,
+    "away_wrist_lead_reduction_s": 0.011
+  },
+  "short_delay": {
+    "away_wrist_pitch_threshold_rad": 0.0175,
+    "away_wrist_lead_reduction_s": 0.007
+  },
+  "pitch_and_sweep": {
+    "away_wrist_pitch_threshold_rad": 0.0175,
+    "away_wrist_lead_reduction_s": 0.011
+  }
+}

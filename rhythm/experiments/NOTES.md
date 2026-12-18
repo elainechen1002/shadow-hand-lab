@@ -1610,3 +1610,70 @@ The 72139 mount-randomized checkpoint scored 642/651 nominal on two continuous s
 Across 54 fresh Counterstep, Bridge, and transfer trials, the trained repeat controller scored 385/408 nominal compared with 384/408 from the same motion settings with scripted finger weights. Mean timing error fell from 8.263 to 4.548 ms. Under grippy/soft mechanics it scored 375 versus 370. At quarter step the script landed 13 more notes, while the trained timing stayed lower at 4.320 versus 7.653 ms. The main residual failure is lost or insufficient travel during fast away flicks.
 
 The solver check produced 476–478 hits out of 505 under all five configurations, with no MuJoCo warnings. Reusing the tangential feedback did not consistently improve that bank, so the release uses the existing feedback. The mount-randomized training resume reproduced the complete checkpoint weights and validation data exactly from the saved state. All six seed checkpoints and their common source are recorded in `rhythm/experiments/runs/mobile-counterstep-shared-source`. Hand-height training varied only the mount draws. The paired validation draws and the training draws for friction, stiffness, and timestep matched exactly.
+
+## Follow-up on away flicks at finer timesteps
+
+### Directional timing ablation started
+
+Freeze the published Counterstep checkpoint from `8eea8ba`. On the archived motion-matched bank at 0.25 ms, the trained weights missed 28 away flicks by timeout and 18 by lost contact. The scripted weights missed two by timeout and 36 by lost contact. Compare the away approach lead and tendon sweep rate from those weights separately and together, with a middle sweep rate and the original trainable contact response as controls. Replay the same cases in each arm. The game requires the same 7 mm of physical travel and fresh contact.
+
+```sh
+run=rhythm/experiments/runs/mobile-away-ablation
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$run/reference.json" --checkpoint "$run/later_lead.json" --checkpoint "$run/faster_sweep.json" \
+  --checkpoint "$run/later_and_faster.json" --checkpoint "$run/neutral_feedback.json" --checkpoint "$run/moderate_sweep.json" \
+  --cases rhythm/experiments/mobile_counterstep_script_cases.json --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --perturb --bridge --span --quartets --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Measured wrist pitch approach experiment started
+
+Delaying every away approach recovered seven hits at 0.25 ms but lost two nominal and four grippy/soft hits. Faster tendon movement alone gained two fine-step hits and removed a broken hold. In the affected Bridge traces most of the rescued fine-step notes began with the wrist already pitched down by 1.3–2.3 degrees. Several losses occurred near a neutral wrist. Test delaying the approach only for an observed downward pitch, sampled once about 26 ms before each note. The offset is latched through the approach so the finger's own motion cannot change the decision. The rule uses the same sensor observations at every resolution. Use the ablation cases for threshold selection and freeze one candidate for evaluation on fresh seeds.
+
+```sh
+run=rhythm/experiments/runs/mobile-away-wrist
+ablation=rhythm/experiments/runs/mobile-away-ablation
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$ablation/reference.json" --checkpoint "$ablation/faster_sweep.json" \
+  --checkpoint "$run/pitch_06.json" --checkpoint "$run/pitch_10.json" \
+  --checkpoint "$run/pitch_15.json" --checkpoint "$run/short_delay.json" --checkpoint "$run/pitch_and_sweep.json" \
+  --cases rhythm/experiments/mobile_counterstep_script_cases.json --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --perturb --bridge --span --quartets --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Independent away-flick confirmation started
+
+The one-degree pitch trigger plus the shorter sweep scored 387, 376, and 364 out of 408 in development, versus 385, 375, and 351 for the released weights. Fine-step away timeouts fell from 28 to nine, with no broken hold in the combined arm. Its nominal timing MAE increased from 4.55 to 5.26 ms. Compare the two changes and their combination on separate chart seeds. Include the raised grippy/soft setup to check whether the same sensed pitch is informative on a different mount height.
+
+```sh
+run=rhythm/experiments/runs/mobile-away-holdout
+ablation=rhythm/experiments/runs/mobile-away-ablation
+wrist=rhythm/experiments/runs/mobile-away-wrist
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$ablation/reference.json" --checkpoint "$ablation/faster_sweep.json" \
+  --checkpoint "$wrist/pitch_10.json" --checkpoint "$wrist/pitch_and_sweep.json" \
+  --cases rhythm/experiments/mobile_away_holdout_cases.json --mechanics rhythm/experiments/mobile_away_holdout_mechanics.json \
+  --perturb --bridge --span --quartets --workers 6 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Continuous-set preservation trial started
+
+Apply the frozen combined variant to the separate Circuit Set checkpoint and replay the established long-chart seed list. This checks shared-state behavior during continuous play and whether the change transfers between the two sets of learned weights. The nominal replay was identical before and after a fine-step trial when the same controller object was reused, confirming that the approach latches reset between episodes.
+
+```sh
+run=rhythm/experiments/runs/mobile-away-medley
+.venv/bin/python -u -m rhythm.mobile_evaluate \
+  --checkpoint "$run/reference.json" --checkpoint "$run/candidate.json" \
+  --cases rhythm/experiments/mobile_medley_cases.json --mechanics rhythm/experiments/mobile_contact_mechanics.json \
+  --perturb --workers 4 --output "$run/results.json"
+.venv/bin/python -m rhythm.experiments.resume "$run/results.manifest.json"
+```
+
+### Away-flick release decision
+
+The shorter sweep gained 12 hits across 36 held-out chart seeds repeated under four conditions. It reduced game-counted extras from 134 to 117 and recorded no broken holds. The new default uses this change. The combined pitch rule and shorter sweep gained 23 hits. Its paired chart bootstrap interval was +0.295 to +1.179 percentage points. At 0.25 ms it raised hits from 693 to 705 out of 792, and away timeouts fell from 46 to 24. It also increased mean timing error from 4.72 to 5.10 ms, added six extra touches at that step size, and broke one hold in the raised grippy/soft setup. The combined policy ships as an explicit precision option with the full tradeoff recorded.
+
+The continuous-set trial gained four nominal and two fine-step hits and lost two grippy/soft hits with the combined option. Across the three conditions it added twelve extra touches. Circuit Set uses the original continuous-play checkpoint. Source and score controls for both variants are saved, including repeat reuse and contact-off checks. The default Counterstep demo reproduced 28/29 at 145 BPM with zero extras and broken holds.
